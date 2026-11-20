@@ -1,0 +1,54 @@
+{
+  "name": "machine-learning-frontend",
+  "version": "1.0.0",
+  "private": true,
+  "packageManager": "pnpm@11.5.2",
+  "description": "Frontend (Next.js) del pronóstico del consumo eléctrico residencial por distrito con aprendizaje automático y los datos abiertos de ENOSA (ODS 7). UNMSM, Sistemas Inteligentes, Grupo 6.",
+  "engines": {
+    "node": ">=22.0.0 <25.0.0"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint --max-warnings=0",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "e2e": "playwright test",
+    "format": "prettier --write ."
+  },
+  "dependencies": {
+    "@tanstack/react-query": "5.62.16",
+    "framer-motion": "11.18.2",
+    "next": "15.5.18",
+    "next-themes": "0.4.4",
+    "react": "19.0.6",
+    "react-dom": "19.0.6",
+    "recharts": "2.15.0",
+    "sonner": "1.7.2",
+    "zod": "3.24.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.51.1",
+    "@testing-library/jest-dom": "6.6.3",
+    "@testing-library/react": "16.1.0",
+    "@testing-library/user-event": "14.5.2",
+    "@types/node": "22.10.5",
+    "@types/react": "19.0.2",
+    "@types/react-dom": "19.0.2",
+    "@typescript-eslint/eslint-plugin": "8.19.1",
+    "@typescript-eslint/parser": "8.19.1",
+    "@vitejs/plugin-react": "4.3.4",
+    "autoprefixer": "10.4.20",
+    "eslint": "8.57.1",
+    "eslint-config-next": "15.5.18",
+    "eslint-config-prettier": "10.1.8",
+    "eslint-plugin-jsx-a11y": "6.10.2",
+    "jsdom": "25.0.1",
+    "postcss": "8.4.49",
+    "prettier": "3.4.2",
+    "tailwindcss": "3.4.17",
+    "typescript": "5.7.3",
+    "vitest": "2.1.8"
+  }
+}
