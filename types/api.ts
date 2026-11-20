@@ -1,0 +1,205 @@
+/**
+ * Contrato del backend (machine-learning-backend, schemas/ml.py). Todas las cifras de consumo
+ * están en kWh por suministro activo y mes; los periodos son «AAAAMM».
+ */
+
+export interface HealthResponse {
+  status: 'ok' | 'degraded';
+  version: string;
+}
+
+export interface ErrorResponse {
+  detail: string;
+  error_code: string;
+  errors?: { campo: string; mensaje: string; tipo: string }[];
+}
+
+export interface ValidationErrorItem {
+  loc: (string | number)[];
+  msg: string;
+  type: string;
+}
+
+export interface ValidationErrorResponse {
+  detail: ValidationErrorItem[];
+}
+
+export interface Fuente {
+  conjunto: string;
+  publicador: string;
+  licencia: string;
+  url: string;
+}
+
+export interface PasoFiltrado {
+  paso: string;
+  registros: number;
+}
+
+export interface Resumen {
+  fuente: Fuente;
+  periodos: string[];
+  registros_descargados: number;
+  filtrado: PasoFiltrado[];
+  recibos_activos_limpios: number;
+  proporcion_recibos_cero: number;
+  limites_tukey_kwh: { inferior: number; superior: number };
+  distritos: number;
+  celdas: number;
+  modelo_adoptado: string;
+  mae_modelo: number;
+  mae_ingenuo: number;
+  mejora_frente_ingenuo: number;
+}
+
+export interface Distrito {
+  ubigeo: string;
+  distrito: string;
+  provincia: string;
+  departamento: string;
+  /** Grupo k-means: 1 = menor consumo, 3 = mayor consumo. */
+  grupo: number;
+  ultimo_periodo: string;
+  ultimo_consumo: number;
+  suministros: number;
+}
+
+export interface PuntoSerie {
+  periodo: string;
+  consumo: number | null;
+  mediana: number | null;
+  suministros: number;
+  activos: number | null;
+  proporcion_cero: number;
+  dias: number;
+  /** Ruido según DBSCAN. */
+  atipico: boolean;
+}
+
+export interface PuntoPrueba {
+  periodo: string;
+  real: number;
+  pronostico: number;
+  ingenuo: number;
+}
+
+export interface Pronostico {
+  ubigeo: string;
+  distrito: string;
+  periodo: string;
+  ultimo_periodo: string;
+  ultimo_consumo: number;
+  consumo: number;
+  /** Variación relativa frente al último mes (0,014 = +1,4 %). */
+  variacion: number;
+  dias_ultimo: number;
+  dias_supuestos: number;
+  supuestos: string[];
+}
+
+export interface DistritoDetalle extends Distrito {
+  serie: PuntoSerie[];
+  prueba_2026: PuntoPrueba[];
+  pronostico: Pronostico;
+}
+
+export interface Grupo {
+  grupo: number;
+  n_distritos: number;
+  consumo_medio: number;
+  /** kWh medios de enero a diciembre (2024-2025). */
+  perfil: number[];
+  max_mes: number;
+  min_mes: number;
+  amplitud: number;
+  suministros_dic2025: number;
+  distritos: string[];
+  provincias: Record<string, number>;
+}
+
+export interface Grupos {
+  k: number;
+  silueta: Record<string, number>;
+  codo: Record<string, number>;
+  grupos: Grupo[];
+}
+
+export interface Atipico {
+  ubigeo: string;
+  distrito: string;
+  provincia: string;
+  periodo: string;
+  y: number;
+  lag1: number;
+  lag12: number;
+  var_mes: number;
+  var_anio: number;
+  n_act: number;
+  grupo: number;
+}
+
+export interface Atipicos {
+  eps: number;
+  min_samples: number;
+  evaluados: number;
+  clusters: number;
+  atipicos: Atipico[];
+  por_periodo: Record<string, number>;
+}
+
+export interface Metrica {
+  modelo: string;
+  MAE: number;
+  RMSE: number;
+  R2: number;
+  params: Record<string, string | number | null> | null;
+}
+
+export interface Gradiente {
+  final: Record<string, number | null>;
+  iter_diverge: Record<string, number | null>;
+  mse_ne: number;
+  dif_max_theta: number;
+  'iter_converge_0.1': number | null;
+  n_parametros: number;
+}
+
+export interface Corrida {
+  corrida: 1 | 2;
+  esquema: 'A' | 'B';
+  descripcion: string;
+  entrenamiento: number;
+  prueba: number;
+  prueba_metricas: Metrica[];
+  validacion_cruzada: Metrica[];
+  gradiente: Gradiente;
+}
+
+export interface Importancia {
+  variable: string;
+  media: number;
+  sd: number;
+}
+
+export interface Modelos {
+  corridas: Corrida[];
+  adoptado: string;
+  importancia: Importancia[];
+  mae_por_grupo: Record<string, { modelo: number; ingenuo: number }>;
+  mae_por_periodo: Record<string, { modelo: number; ingenuo: number }>;
+  mape: { modelo: number; ingenuo: number };
+}
+
+export interface PuntoRegional {
+  periodo: string;
+  media: number;
+  mediana: number;
+  recibos_activos: number;
+  gwh: number;
+  pronostico: number | null;
+  ingenuo: number | null;
+}
+
+export interface Regional {
+  serie: PuntoRegional[];
+}
