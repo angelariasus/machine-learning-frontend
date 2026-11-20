@@ -1,0 +1,1172 @@
+[
+  {
+    "ubigeo": "200101",
+    "distrito": "PIURA",
+    "periodo": "202611",
+    "ultimo_periodo": "202610",
+    "ultimo_consumo": 189.29275053436223,
+    "consumo": 192.0030588197199,
+    "variacion": 0.014318077568774568,
+    "dias_ultimo": 30.395605271851185,
+    "dias_supuestos": 30.395605271851185,
+    "supuestos": [
+      "Los días facturados del mes pronosticado son los indicados o, si no se indican, los del último mes.",
+      "El número de suministros del mes pronosticado es el del último mes."
+    ]
+  },
+  {
+    "ubigeo": "200104",
+    "distrito": "CASTILLA",
+    "periodo": "202611",
+    "ultimo_periodo": "202610",
+    "ultimo_consumo": 156.73789563890432,
+    "consumo": 161.8167320176783,
+    "variacion": 0.03240337225449741,
+    "dias_ultimo": 29.99686615683248,
+    "dias_supuestos": 29.99686615683248,
+    "supuestos": [
+      "Los días facturados del mes pronosticado son los indicados o, si no se indican, los del último mes.",
+      "El número de suministros del mes pronosticado es el del último mes."
+    ]
+  },
+  {
+    "ubigeo": "200105",
+    "distrito": "CATACAOS",
+    "periodo": "202611",
+    "ultimo_periodo": "202610",
+    "ultimo_consumo": 116.94969670559526,
+    "consumo": 117.6596324505141,
+    "variacion": 0.006070436819566982,
+    "dias_ultimo": 30.46523250760539,
+    "dias_supuestos": 30.46523250760539,
+    "supuestos": [
+      "Los días facturados del mes pronosticado son los indicados o, si no se indican, los del último mes.",
+      "El número de suministros del mes pronosticado es el del último mes."
+    ]
+  },
+  {
+    "ubigeo": "200107",
+    "distrito": "CURA MORI",
+    "periodo": "202611",
+    "ultimo_periodo": "202610",
+    "ultimo_consumo": 69.1697704364601,
+    "consumo": 70.14060107986579,
+    "variacion": 0.014035475862935076,
+    "dias_ultimo": 29.99977588525325,
+    "dias_supuestos": 29.99977588525325,
+    "supuestos": [
+      "Los días facturados del mes pronosticado son los indicados o, si no se indican, los del último mes.",
+      "El número de suministros del mes pronosticado es el del último mes."
+    ]
+  },
+  {
+    "ubigeo": "200108",
+    "distrito": "EL TALLAN",
+    "periodo": "202611",
+    "ultimo_periodo": "202610",
+    "ultimo_consumo": 61.137034013605444,
+    "consumo": 60.85622564861797,
+    "variacion": -0.004593097612896613,
+    "dias_ultimo": 30.955223880597014,
+    "dias_supuestos": 30.955223880597014,
+    "supuestos": [
+      "Los días facturados del mes pronosticado son los indicados o, si no se indican, los del último mes.",
+      "El número de suministros del mes pronosticado es el del último mes."
+    ]
+  },
+  {
+    "ubigeo": "200109",
+    "distrito": "LA ARENA",
+    "periodo": "202611",
+    "ultimo_periodo": "202610",
+    "ultimo_consumo": 62.11493194145942,
+    "consumo": 62.69271497448973,
+    "variacion": 0.009301837979551308,
+    "dias_ultimo": 30.084981755329363,
+    "dias_supuestos": 30.084981755329363,
+    "supuestos": [
+      "Los días facturados del mes pronosticado son los indicados o, si no se indican, los del último mes.",
+      "El número de suministros del mes pronosticado es el del último mes."
+    ]
+  },
+  {
+    "ubigeo": "200110",
+    "distrito": "LA UNION",
+    "periodo": "202611",
+    "ultimo_periodo": "202610",
+    "ultimo_consumo": 79.17140040915008,
+    "consumo": 80.55099951348224,
+    "variacion": 0.01742547305216946,
+    "dias_ultimo": 29.553816560286787,
+    "dias_supuestos": 29.553816560286787,
+    "supuestos": [
+      "Los días facturados del mes pronosticado son los indicados o, si no se indican, los del último mes.",
+      "El número de suministros del mes pronosticado es el del último mes."
+    ]
+  },
+  {
+    "ubigeo": "200111",
+    "distrito": "LAS LOMAS",
+    "periodo": "202611",
+    "ultimo_periodo": "202610",
+    "ultimo_consumo": 74.7215056944239,
+    "consumo": 77.44353562439575,
+    "variacion": 0.036429002663619814,
+    "dias_ultimo": 29.447454095585364,
+    "dias_supuestos": 29.447454095585364,
+    "supuestos": [
+      "Los días facturados del mes pronosticado son los indicados o, si no se indican, los del último mes.",
+      "El número de suministros del mes pronosticado es el del último mes."
+    ]
+  },
+  {
+    "ubigeo": "200114",
+    "distrito": "TAMBOGRANDE",
+    "periodo": "202611",
+    "ultimo_periodo": "202610",
+    "ultimo_consumo": 72.3759078714912,
+    "consumo": 74.82982060854354,
+    "variacion": 0.03390510474023278,
+    "dias_ultimo": 29.329980973090514,
+    "dias_supuestos": 29.329980973090514,
+    "supuestos": [
+      "Los días facturados del mes pronosticado son los indicados o, si no se indican, los del último mes.",
+      "El número de suministros del mes pronosticado es el del último mes."
+    ]
+  },
+  {
+    "ubigeo": "200115",
+    "distrito": "26 DE OCTUBRE",
+    "periodo": "202611",
+    "ultimo_periodo": "202610",
+    "ultimo_consumo": 97.0345275889328,
+    "consumo": 97.54524565074468,
+    "variacion": 0.0052632611762220005,
+    "dias_ultimo": 30.71014492753623,
+    "dias_supuestos": 30.71014492753623,
+    "supuestos": [
+      "Los días facturados del mes pronosticado son los indicados o, si no se indican, los del último mes.",
+      "El número de suministros del mes pronosticado es el del último mes."
+    ]
+  },
+  {
+    "ubigeo": "200201",
+    "distrito": "AYABACA",
+    "periodo": "202611",
+    "ultimo_periodo": "202610",
+    "ultimo_consumo": 34.21319237255156,
+    "consumo": 35.38791903045802,
+    "variacion": 0.03433548805135511,
+    "dias_ultimo": 29.016258376359442,
+    "dias_supuestos": 29.016258376359442,
+    "supuestos": [
+      "Los días facturados del mes pronosticado son los indicados o, si no se indican, los del último mes.",
+      "El número de suministros del mes pronosticado es el del último mes."
+    ]
+  },
+  {
+    "ubigeo": "200202",
+    "distrito": "FRIAS",
+    "periodo": "202611",
+    "ultimo_periodo": "202610",
+    "ultimo_consumo": 27.70420028967515,
+    "consumo": 29.38030914940937,
+    "variacion": 0.0605001711729205,
+    "dias_ultimo": 29.423321554770318,
+    "dias_supuestos": 29.423321554770318,
+    "supuestos": [
+      "Los días facturados del mes pronosticado son los indicados o, si no se indican, los del último mes.",
+      "El número de suministros del mes pronosticado es el del último mes."
+    ]
+  },
+  {
+    "ubigeo": "200203",
+    "distrito": "JILILI",
+    "periodo": "202611",
+    "ultimo_periodo": "202610",
+    "ultimo_consumo": 52.71120689655172,
+    "consumo": 53.95387219507068,
+    "variacion": 0.023574973363022167,
+    "dias_ultimo": 29.48828125,
+    "dias_supuestos": 29.48828125,
+    "supuestos": [
+      "Los días facturados del mes pronosticado son los indicados o, si no se indican, los del último mes.",
+      "El número de suministros del mes pronosticado es el del último mes."
+    ]
+  },
+  {
+    "ubigeo": "200204",
+    "distrito": "LAGUNAS",
+    "periodo": "202611",
+    "ultimo_periodo": "202610",
+    "ultimo_consumo": 24.051677243880327,
+    "consumo": 24.693308475580803,
+    "variacion": 0.026677192829191565,
+    "dias_ultimo": 29.100411522633745,
+    "dias_supuestos": 29.100411522633745,
+    "supuestos": [
+      "Los días facturados del mes pronosticado son los indicados o, si no se indican, los del último mes.",
+      "El número de suministros del mes pronosticado es el del último mes."
+    ]
+  },
+  {
+    "ubigeo": "200205",
+    "distrito": "MONTERO",
+    "periodo": "202611",
+    "ultimo_periodo": "202610",
+    "ultimo_consumo": 37.71252105558675,
+    "consumo": 39.18464840409593,
+    "variacion": 0.03903550617417828,
+    "dias_ultimo": 29.527413876758853,
+    "dias_supuestos": 29.527413876758853,
+    "supuestos": [
+      "Los días facturados del mes pronosticado son los indicados o, si no se indican, los del último mes.",
+      "El número de suministros del mes pronosticado es el del último mes."
+    ]
+  },
+  {
+    "ubigeo": "200206",
+    "distrito": "PACAIPAMPA",
+    "periodo": "202611",
+    "ultimo_periodo": "202610",
+    "ultimo_consumo": 25.45326652534207,
+    "consumo": 26.35081518660292,
+    "variacion": 0.035262611986057735,
+    "dias_ultimo": 29.350696748506966,
+    "dias_supuestos": 29.350696748506966,
+    "supuestos": [
+      "Los días facturados del mes pronosticado son los indicados o, si no se indican, los del último mes.",
+      "El número de suministros del mes pronosticado es el del último mes."
+    ]
+  },
+  {
+    "ubigeo": "200207",
+    "distrito": "PAIMAS",
+    "periodo": "202611",
+    "ultimo_periodo": "202610",
+    "ultimo_consumo": 51.02703304864463,
+    "consumo": 53.37461119530866,
+    "variacion": 0.04600655782643792,
+    "dias_ultimo": 29.131346216835897,
+    "dias_supuestos": 29.131346216835897,
+    "supuestos": [
+      "Los días facturados del mes pronosticado son los indicados o, si no se indican, los del último mes.",
+      "El número de suministros del mes pronosticado es el del último mes."
+    ]
+  },
+  {
+    "ubigeo": "200208",
+    "distrito": "SAPILLICA",
+    "periodo": "202611",
+    "ultimo_periodo": "202610",
+    "ultimo_consumo": 30.393975903614457,
+    "consumo": 30.708121668276046,
+    "variacion": 0.010335790409843337,
+    "dias_ultimo": 29.01675442795596,
+    "dias_supuestos": 29.01675442795596,
+    "supuestos": [
+      "Los días facturados del mes pronosticado son los indicados o, si no se indican, los del último mes.",
+      "El número de suministros del mes pronosticado es el del último mes."
+    ]
+  },
+  {
+    "ubigeo": "200209",
+    "distrito": "SICCHEZ",
+    "periodo": "202611",
+    "ultimo_periodo": "202610",
+    "ultimo_consumo": 32.0234375,
+    "consumo": 36.656726337289875,
+    "variacion": 0.14468430621446782,
+    "dias_ultimo": 29.176848874598072,
+    "dias_supuestos": 29.176848874598072,
+    "supuestos": [
+      "Los días facturados del mes pronosticado son los indicados o, si no se indican, los del último mes.",
+      "El número de suministros del mes pronosticado es el del último mes."
+    ]
+  },
+  {
+    "ubigeo": "200210",
+    "distrito": "SUYO",
+    "periodo": "202611",
+    "ultimo_periodo": "202610",
+    "ultimo_consumo": 59.85692771084337,
+    "consumo": 61.24748113092073,
+    "variacion": 0.02323128622295556,
+    "dias_ultimo": 29.568351063829788,
+    "dias_supuestos": 29.568351063829788,
+    "supuestos": [
+      "Los días facturados del mes pronosticado son los indicados o, si no se indican, los del último mes.",
+      "El número de suministros del mes pronosticado es el del último mes."
+    ]
+  },
+  {
+    "ubigeo": "200301",
+    "distrito": "HUANCABAMBA",
+    "periodo": "202611",
+    "ultimo_periodo": "202610",
+    "ultimo_consumo": 54.63776477146042,
+    "consumo": 56.57903544900343,
+    "variacion": 0.03552983336091775,
+    "dias_ultimo": 29.599574681010758,
+    "dias_supuestos": 29.599574681010758,
+    "supuestos": [
+      "Los días facturados del mes pronosticado son los indicados o, si no se indican, los del último mes.",
+      "El número de suministros del mes pronosticado es el del último mes."
+    ]
+  },
+  {
+    "ubigeo": "200302",
+    "distrito": "CANCHAQUE",
+    "periodo": "202611",
+    "ultimo_periodo": "202610",
+    "ultimo_consumo": 40.90468409586057,
+    "consumo": 42.05144135844068,
+    "variacion": 0.028034864170877638,
+    "dias_ultimo": 29.3040625,
+    "dias_supuestos": 29.3040625,
+    "supuestos": [
+      "Los días facturados del mes pronosticado son los indicados o, si no se indican, los del último mes.",
+      "El número de suministros del mes pronosticado es el del último mes."
+    ]
+  },
+  {
+    "ubigeo": "200303",
+    "distrito": "EL CARMEN DE LA FRONTERA",
+    "periodo": "202611",
+    "ultimo_periodo": "202610",
+    "ultimo_consumo": 30.112418300653594,
+    "consumo": 30.77811109492553,
+    "variacion": 0.02210691906659279,
+    "dias_ultimo": 29.424163027656476,
+    "dias_supuestos": 29.424163027656476,
+    "supuestos": [
+      "Los días facturados del mes pronosticado son los indicados o, si no se indican, los del último mes.",
+      "El número de suministros del mes pronosticado es el del último mes."
+    ]
+  },
+  {
+    "ubigeo": "200304",
+    "distrito": "HUARMACA",
+    "periodo": "202611",
+    "ultimo_periodo": "202610",
+    "ultimo_consumo": 24.66446212952799,
+    "consumo": 25.32559152355037,
+    "variacion": 0.026804938642099208,
+    "dias_ultimo": 29.30214608433735,
+    "dias_supuestos": 29.30214608433735,
+    "supuestos": [
+      "Los días facturados del mes pronosticado son los indicados o, si no se indican, los del último mes.",
+      "El número de suministros del mes pronosticado es el del último mes."
+    ]
+  },
+  {
+    "ubigeo": "200305",
+    "distrito": "LALAQUIZ",
+    "periodo": "202611",
+    "ultimo_periodo": "202610",
+    "ultimo_consumo": 23.37841726618705,
+    "consumo": 24.07970940435284,
+    "variacion": 0.02999741728367944,
+    "dias_ultimo": 29.715936739659366,
+    "dias_supuestos": 29.715936739659366,
+    "supuestos": [
+      "Los días facturados del mes pronosticado son los indicados o, si no se indican, los del último mes.",
+      "El número de suministros del mes pronosticado es el del último mes."
+    ]
+  },
+  {
+    "ubigeo": "200306",
+    "distrito": "SAN MIGUEL DE EL FAIQUE",
+    "periodo": "202611",
+    "ultimo_periodo": "202610",
+    "ultimo_consumo": 38.291282689912826,
+    "consumo": 38.349873744608,
+    "variacion": 0.0015301408200307787,
+    "dias_ultimo": 29.339506172839506,
+    "dias_supuestos": 29.339506172839506,
+    "supuestos": [
+      "Los días facturados del mes pronosticado son los indicados o, si no se indican, los del último mes.",
+      "El número de suministros del mes pronosticado es el del último mes."
+    ]
+  },
+  {
+    "ubigeo": "200307",
+    "distrito": "SONDOR",
+    "periodo": "202611",
+    "ultimo_periodo": "202610",
+    "ultimo_consumo": 39.840618955512575,
+    "consumo": 43.34691610096534,
+    "variacion": 0.08800809920568797,
+    "dias_ultimo": 29.409248554913294,
+    "dias_supuestos": 29.409248554913294,
+    "supuestos": [
+      "Los días facturados del mes pronosticado son los indicados o, si no se indican, los del último mes.",
+      "El número de suministros del mes pronosticado es el del último mes."
+    ]
+  },
+  {
+    "ubigeo": "200308",
+    "distrito": "SONDORILLO",
+    "periodo": "202611",
+    "ultimo_periodo": "202610",
+    "ultimo_consumo": 32.60158013544018,
+    "consumo": 32.08410797163583,
+    "variacion": -0.01587260990585604,
+    "dias_ultimo": 29.33108108108108,
+    "dias_supuestos": 29.33108108108108,
+    "supuestos": [
+      "Los días facturados del mes pronosticado son los indicados o, si no se indican, los del último mes.",
+      "El número de suministros del mes pronosticado es el del último mes."
+    ]
+  },
+  {
+    "ubigeo": "200401",
+    "distrito": "CHULUCANAS",
+    "periodo": "202611",
+    "ultimo_periodo": "202610",
+    "ultimo_consumo": 91.13598791924973,
+    "consumo": 94.25164152024755,
+    "variacion": 0.03418686374210833,
+    "dias_ultimo": 29.49012474012474,
+    "dias_supuestos": 29.49012474012474,
+    "supuestos": [
+      "Los días facturados del mes pronosticado son los indicados o, si no se indican, los del último mes.",
+      "El número de suministros del mes pronosticado es el del último mes."
+    ]
+  },
+  {
+    "ubigeo": "200402",
+    "distrito": "BUENOS AIRES",
+    "periodo": "202611",
+    "ultimo_periodo": "202610",
+    "ultimo_consumo": 64.42832405689549,
+    "consumo": 66.74764881208753,
+    "variacion": 0.03599852687684213,
+    "dias_ultimo": 29.211586206896552,
+    "dias_supuestos": 29.211586206896552,
+    "supuestos": [
+      "Los días facturados del mes pronosticado son los indicados o, si no se indican, los del último mes.",
+      "El número de suministros del mes pronosticado es el del último mes."
+    ]
+  },
+  {
+    "ubigeo": "200403",
+    "distrito": "CHALACO",
+    "periodo": "202611",
+    "ultimo_periodo": "202610",
+    "ultimo_consumo": 25.787174504469487,
+    "consumo": 27.67506958869271,
+    "variacion": 0.07321062196620298,
+    "dias_ultimo": 29.35955435516543,
+    "dias_supuestos": 29.35955435516543,
+    "supuestos": [
+      "Los días facturados del mes pronosticado son los indicados o, si no se indican, los del último mes.",
+      "El número de suministros del mes pronosticado es el del último mes."
+    ]
+  },
+  {
+    "ubigeo": "200404",
+    "distrito": "LA MATANZA",
+    "periodo": "202611",
+    "ultimo_periodo": "202610",
+    "ultimo_consumo": 69.22577542678529,
+    "consumo": 73.09185907416533,
+    "variacion": 0.05584745889150633,
+    "dias_ultimo": 29.160812900375525,
+    "dias_supuestos": 29.160812900375525,
+    "supuestos": [
+      "Los días facturados del mes pronosticado son los indicados o, si no se indican, los del último mes.",
+      "El número de suministros del mes pronosticado es el del último mes."
+    ]
+  },
+  {
+    "ubigeo": "200405",
+    "distrito": "MORROPON",
+    "periodo": "202611",
+    "ultimo_periodo": "202610",
+    "ultimo_consumo": 85.93702770780857,
+    "consumo": 90.50155940133776,
+    "variacion": 0.05311484252223497,
+    "dias_ultimo": 29.995463917525772,
+    "dias_supuestos": 29.995463917525772,
+    "supuestos": [
+      "Los días facturados del mes pronosticado son los indicados o, si no se indican, los del último mes.",
+      "El número de suministros del mes pronosticado es el del último mes."
+    ]
+  },
+  {
+    "ubigeo": "200406",
+    "distrito": "SALITRAL",
+    "periodo": "202611",
+    "ultimo_periodo": "202610",
+    "ultimo_consumo": 55.71223148148148,
+    "consumo": 58.450161175982856,
+    "variacion": 0.0491441398359973,
+    "dias_ultimo": 29.09229363387146,
+    "dias_supuestos": 29.09229363387146,
+    "supuestos": [
+      "Los días facturados del mes pronosticado son los indicados o, si no se indican, los del último mes.",
+      "El número de suministros del mes pronosticado es el del último mes."
+    ]
+  },
+  {
+    "ubigeo": "200407",
+    "distrito": "SAN JUAN DE BIGOTE",
+    "periodo": "202611",
+    "ultimo_periodo": "202610",
+    "ultimo_consumo": 44.64120247568523,
+    "consumo": 47.12575409308087,
+    "variacion": 0.05565601909466711,
+    "dias_ultimo": 29.16257088846881,
+    "dias_supuestos": 29.16257088846881,
+    "supuestos": [
+      "Los días facturados del mes pronosticado son los indicados o, si no se indican, los del último mes.",
+      "El número de suministros del mes pronosticado es el del último mes."
+    ]
+  },
+  {
+    "ubigeo": "200408",
+    "distrito": "SANTA CATALINA DE MOSSA",
+    "periodo": "202611",
+    "ultimo_periodo": "202610",
+    "ultimo_consumo": 35.4691091954023,
+    "consumo": 37.42030830549469,
+    "variacion": 0.055011223973601364,
+    "dias_ultimo": 29.512040557667934,
+    "dias_supuestos": 29.512040557667934,
+    "supuestos": [
+      "Los días facturados del mes pronosticado son los indicados o, si no se indican, los del último mes.",
+      "El número de suministros del mes pronosticado es el del último mes."
+    ]
+  },
+  {
+    "ubigeo": "200409",
+    "distrito": "SANTO DOMINGO",
+    "periodo": "202611",
+    "ultimo_periodo": "202610",
+    "ultimo_consumo": 28.404186795491142,
+    "consumo": 28.02545849160389,
+    "variacion": -0.013333537996144007,
+    "dias_ultimo": 29.545395379108363,
+    "dias_supuestos": 29.545395379108363,
+    "supuestos": [
+      "Los días facturados del mes pronosticado son los indicados o, si no se indican, los del último mes.",
+      "El número de suministros del mes pronosticado es el del último mes."
+    ]
+  },
+  {
+    "ubigeo": "200410",
+    "distrito": "YAMANGO",
+    "periodo": "202611",
+    "ultimo_periodo": "202610",
+    "ultimo_consumo": 28.002457956015522,
+    "consumo": 28.15556066865974,
+    "variacion": 0.0054674740654803156,
+    "dias_ultimo": 29.31437125748503,
+    "dias_supuestos": 29.31437125748503,
+    "supuestos": [
+      "Los días facturados del mes pronosticado son los indicados o, si no se indican, los del último mes.",
+      "El número de suministros del mes pronosticado es el del último mes."
+    ]
+  },
+  {
+    "ubigeo": "200501",
+    "distrito": "PAITA",
+    "periodo": "202611",
+    "ultimo_periodo": "202610",
+    "ultimo_consumo": 125.26604773354705,
+    "consumo": 127.89425519006882,
+    "variacion": 0.020981004063544972,
+    "dias_ultimo": 29.998865879783256,
+    "dias_supuestos": 29.998865879783256,
+    "supuestos": [
+      "Los días facturados del mes pronosticado son los indicados o, si no se indican, los del último mes.",
+      "El número de suministros del mes pronosticado es el del último mes."
+    ]
+  },
+  {
+    "ubigeo": "200502",
+    "distrito": "AMOTAPE",
+    "periodo": "202611",
+    "ultimo_periodo": "202610",
+    "ultimo_consumo": 68.85425038639876,
+    "consumo": 69.69313359103123,
+    "variacion": 0.012183462893355035,
+    "dias_ultimo": 29.998579545454547,
+    "dias_supuestos": 29.998579545454547,
+    "supuestos": [
+      "Los días facturados del mes pronosticado son los indicados o, si no se indican, los del último mes.",
+      "El número de suministros del mes pronosticado es el del último mes."
+    ]
+  },
+  {
+    "ubigeo": "200503",
+    "distrito": "ARENAL",
+    "periodo": "202611",
+    "ultimo_periodo": "202610",
+    "ultimo_consumo": 72.25824468085106,
+    "consumo": 73.30222735386786,
+    "variacion": 0.0144479384688605,
+    "dias_ultimo": 31.0,
+    "dias_supuestos": 31.0,
+    "supuestos": [
+      "Los días facturados del mes pronosticado son los indicados o, si no se indican, los del último mes.",
+      "El número de suministros del mes pronosticado es el del último mes."
+    ]
+  },
+  {
+    "ubigeo": "200504",
+    "distrito": "COLAN",
+    "periodo": "202611",
+    "ultimo_periodo": "202610",
+    "ultimo_consumo": 99.09904719698649,
+    "consumo": 99.6443456852888,
+    "variacion": 0.00550256035477692,
+    "dias_ultimo": 30.3250650130026,
+    "dias_supuestos": 30.3250650130026,
+    "supuestos": [
+      "Los días facturados del mes pronosticado son los indicados o, si no se indican, los del último mes.",
+      "El número de suministros del mes pronosticado es el del último mes."
+    ]
+  },
+  {
+    "ubigeo": "200505",
+    "distrito": "LA HUACA",
+    "periodo": "202611",
+    "ultimo_periodo": "202610",
+    "ultimo_consumo": 80.28637137989777,
+    "consumo": 81.79175561571931,
+    "variacion": 0.018750183996962377,
+    "dias_ultimo": 29.999736078120876,
+    "dias_supuestos": 29.999736078120876,
+    "supuestos": [
+      "Los días facturados del mes pronosticado son los indicados o, si no se indican, los del último mes.",
+      "El número de suministros del mes pronosticado es el del último mes."
+    ]
+  },
+  {
+    "ubigeo": "200506",
+    "distrito": "TAMARINDO",
+    "periodo": "202611",
+    "ultimo_periodo": "202610",
+    "ultimo_consumo": 70.22129629629629,
+    "consumo": 71.07347412550907,
+    "variacion": 0.012135603786307847,
+    "dias_ultimo": 30.0,
+    "dias_supuestos": 30.0,
+    "supuestos": [
+      "Los días facturados del mes pronosticado son los indicados o, si no se indican, los del último mes.",
+      "El número de suministros del mes pronosticado es el del último mes."
+    ]
+  },
+  {
+    "ubigeo": "200507",
+    "distrito": "VICHAYAL",
+    "periodo": "202611",
+    "ultimo_periodo": "202610",
+    "ultimo_consumo": 62.48181225554107,
+    "consumo": 63.21661372861112,
+    "variacion": 0.011760245846660577,
+    "dias_ultimo": 30.0,
+    "dias_supuestos": 30.0,
+    "supuestos": [
+      "Los días facturados del mes pronosticado son los indicados o, si no se indican, los del último mes.",
+      "El número de suministros del mes pronosticado es el del último mes."
+    ]
+  },
+  {
+    "ubigeo": "200601",
+    "distrito": "SULLANA",
+    "periodo": "202611",
+    "ultimo_periodo": "202610",
+    "ultimo_consumo": 133.0737909339499,
+    "consumo": 137.24257125022996,
+    "variacion": 0.0313268321810205,
+    "dias_ultimo": 29.234398719041778,
+    "dias_supuestos": 29.234398719041778,
+    "supuestos": [
+      "Los días facturados del mes pronosticado son los indicados o, si no se indican, los del último mes.",
+      "El número de suministros del mes pronosticado es el del último mes."
+    ]
+  },
+  {
+    "ubigeo": "200602",
+    "distrito": "BELLAVISTA",
+    "periodo": "202611",
+    "ultimo_periodo": "202610",
+    "ultimo_consumo": 105.38548152375516,
+    "consumo": 108.99413771994334,
+    "variacion": 0.034242441596423756,
+    "dias_ultimo": 29.0017629509086,
+    "dias_supuestos": 29.0017629509086,
+    "supuestos": [
+      "Los días facturados del mes pronosticado son los indicados o, si no se indican, los del último mes.",
+      "El número de suministros del mes pronosticado es el del último mes."
+    ]
+  },
+  {
+    "ubigeo": "200603",
+    "distrito": "IGNACIO ESCUDERO",
+    "periodo": "202611",
+    "ultimo_periodo": "202610",
+    "ultimo_consumo": 76.80754019589725,
+    "consumo": 78.25402759850955,
+    "variacion": 0.01883262240820427,
+    "dias_ultimo": 29.831335765155462,
+    "dias_supuestos": 29.831335765155462,
+    "supuestos": [
+      "Los días facturados del mes pronosticado son los indicados o, si no se indican, los del último mes.",
+      "El número de suministros del mes pronosticado es el del último mes."
+    ]
+  },
+  {
+    "ubigeo": "200604",
+    "distrito": "LANCONES",
+    "periodo": "202611",
+    "ultimo_periodo": "202610",
+    "ultimo_consumo": 56.66659809719722,
+    "consumo": 58.78645133339617,
+    "variacion": 0.03740922002345859,
+    "dias_ultimo": 29.285648040806862,
+    "dias_supuestos": 29.285648040806862,
+    "supuestos": [
+      "Los días facturados del mes pronosticado son los indicados o, si no se indican, los del último mes.",
+      "El número de suministros del mes pronosticado es el del último mes."
+    ]
+  },
+  {
+    "ubigeo": "200605",
+    "distrito": "MARCAVELICA",
+    "periodo": "202611",
+    "ultimo_periodo": "202610",
+    "ultimo_consumo": 90.52476805163371,
+    "consumo": 92.77089081201147,
+    "variacion": 0.024812245407760836,
+    "dias_ultimo": 29.60094375717383,
+    "dias_supuestos": 29.60094375717383,
+    "supuestos": [
+      "Los días facturados del mes pronosticado son los indicados o, si no se indican, los del último mes.",
+      "El número de suministros del mes pronosticado es el del último mes."
+    ]
+  },
+  {
+    "ubigeo": "200606",
+    "distrito": "MIGUEL CHECA",
+    "periodo": "202611",
+    "ultimo_periodo": "202610",
+    "ultimo_consumo": 82.1173880316146,
+    "consumo": 84.4393592384096,
+    "variacion": 0.02827624285737218,
+    "dias_ultimo": 29.032072923700202,
+    "dias_supuestos": 29.032072923700202,
+    "supuestos": [
+      "Los días facturados del mes pronosticado son los indicados o, si no se indican, los del último mes.",
+      "El número de suministros del mes pronosticado es el del último mes."
+    ]
+  },
+  {
+    "ubigeo": "200607",
+    "distrito": "QUERECOTILLO",
+    "periodo": "202611",
+    "ultimo_periodo": "202610",
+    "ultimo_consumo": 69.9586032388664,
+    "consumo": 70.5878900719722,
+    "variacion": 0.008995131463061856,
+    "dias_ultimo": 29.992888769622972,
+    "dias_supuestos": 29.992888769622972,
+    "supuestos": [
+      "Los días facturados del mes pronosticado son los indicados o, si no se indican, los del último mes.",
+      "El número de suministros del mes pronosticado es el del último mes."
+    ]
+  },
+  {
+    "ubigeo": "200608",
+    "distrito": "SALITRAL",
+    "periodo": "202611",
+    "ultimo_periodo": "202610",
+    "ultimo_consumo": 88.1872643912379,
+    "consumo": 90.49526872854277,
+    "variacion": 0.026171628672656544,
+    "dias_ultimo": 29.998557692307692,
+    "dias_supuestos": 29.998557692307692,
+    "supuestos": [
+      "Los días facturados del mes pronosticado son los indicados o, si no se indican, los del último mes.",
+      "El número de suministros del mes pronosticado es el del último mes."
+    ]
+  },
+  {
+    "ubigeo": "200701",
+    "distrito": "PARINAS",
+    "periodo": "202611",
+    "ultimo_periodo": "202610",
+    "ultimo_consumo": 133.17695434649212,
+    "consumo": 136.61138121302469,
+    "variacion": 0.025788447283432214,
+    "dias_ultimo": 30.0,
+    "dias_supuestos": 30.0,
+    "supuestos": [
+      "Los días facturados del mes pronosticado son los indicados o, si no se indican, los del último mes.",
+      "El número de suministros del mes pronosticado es el del último mes."
+    ]
+  },
+  {
+    "ubigeo": "200702",
+    "distrito": "EL ALTO",
+    "periodo": "202611",
+    "ultimo_periodo": "202610",
+    "ultimo_consumo": 129.34709446525179,
+    "consumo": 131.8263352644144,
+    "variacion": 0.019167348206871937,
+    "dias_ultimo": 30.0,
+    "dias_supuestos": 30.0,
+    "supuestos": [
+      "Los días facturados del mes pronosticado son los indicados o, si no se indican, los del último mes.",
+      "El número de suministros del mes pronosticado es el del último mes."
+    ]
+  },
+  {
+    "ubigeo": "200703",
+    "distrito": "LA BREA",
+    "periodo": "202611",
+    "ultimo_periodo": "202610",
+    "ultimo_consumo": 99.56174073100183,
+    "consumo": 102.81974022689494,
+    "variacion": 0.032723408329065284,
+    "dias_ultimo": 30.000488758553274,
+    "dias_supuestos": 30.000488758553274,
+    "supuestos": [
+      "Los días facturados del mes pronosticado son los indicados o, si no se indican, los del último mes.",
+      "El número de suministros del mes pronosticado es el del último mes."
+    ]
+  },
+  {
+    "ubigeo": "200704",
+    "distrito": "LOBITOS",
+    "periodo": "202611",
+    "ultimo_periodo": "202610",
+    "ultimo_consumo": 146.3071729957806,
+    "consumo": 146.46195219196935,
+    "variacion": 0.0010579057268313985,
+    "dias_ultimo": 29.998076923076923,
+    "dias_supuestos": 29.998076923076923,
+    "supuestos": [
+      "Los días facturados del mes pronosticado son los indicados o, si no se indican, los del último mes.",
+      "El número de suministros del mes pronosticado es el del último mes."
+    ]
+  },
+  {
+    "ubigeo": "200705",
+    "distrito": "LOS ORGANOS",
+    "periodo": "202611",
+    "ultimo_periodo": "202610",
+    "ultimo_consumo": 173.17453438195992,
+    "consumo": 177.57003690426606,
+    "variacion": 0.025381921989819034,
+    "dias_ultimo": 30.00076219512195,
+    "dias_supuestos": 30.00076219512195,
+    "supuestos": [
+      "Los días facturados del mes pronosticado son los indicados o, si no se indican, los del último mes.",
+      "El número de suministros del mes pronosticado es el del último mes."
+    ]
+  },
+  {
+    "ubigeo": "200706",
+    "distrito": "MANCORA",
+    "periodo": "202611",
+    "ultimo_periodo": "202610",
+    "ultimo_consumo": 246.239038218111,
+    "consumo": 248.55445045444338,
+    "variacion": 0.009403107862537396,
+    "dias_ultimo": 30.00022266755734,
+    "dias_supuestos": 30.00022266755734,
+    "supuestos": [
+      "Los días facturados del mes pronosticado son los indicados o, si no se indican, los del último mes.",
+      "El número de suministros del mes pronosticado es el del último mes."
+    ]
+  },
+  {
+    "ubigeo": "200801",
+    "distrito": "SECHURA",
+    "periodo": "202611",
+    "ultimo_periodo": "202610",
+    "ultimo_consumo": 119.44250479344606,
+    "consumo": 122.4733492390082,
+    "variacion": 0.02537492369909211,
+    "dias_ultimo": 29.011135143795563,
+    "dias_supuestos": 29.011135143795563,
+    "supuestos": [
+      "Los días facturados del mes pronosticado son los indicados o, si no se indican, los del último mes.",
+      "El número de suministros del mes pronosticado es el del último mes."
+    ]
+  },
+  {
+    "ubigeo": "200802",
+    "distrito": "BELLAVISTA DE LA UNION",
+    "periodo": "202611",
+    "ultimo_periodo": "202610",
+    "ultimo_consumo": 67.09658246656761,
+    "consumo": 67.36277657261657,
+    "variacion": 0.003967327340130833,
+    "dias_ultimo": 29.99933598937583,
+    "dias_supuestos": 29.99933598937583,
+    "supuestos": [
+      "Los días facturados del mes pronosticado son los indicados o, si no se indican, los del último mes.",
+      "El número de suministros del mes pronosticado es el del último mes."
+    ]
+  },
+  {
+    "ubigeo": "200803",
+    "distrito": "BERNAL",
+    "periodo": "202611",
+    "ultimo_periodo": "202610",
+    "ultimo_consumo": 82.50262881177707,
+    "consumo": 83.20633243053176,
+    "variacion": 0.008529469047103166,
+    "dias_ultimo": 29.949330783938816,
+    "dias_supuestos": 29.949330783938816,
+    "supuestos": [
+      "Los días facturados del mes pronosticado son los indicados o, si no se indican, los del último mes.",
+      "El número de suministros del mes pronosticado es el del último mes."
+    ]
+  },
+  {
+    "ubigeo": "200804",
+    "distrito": "CRISTO NOS VALGA",
+    "periodo": "202611",
+    "ultimo_periodo": "202610",
+    "ultimo_consumo": 69.70750212765958,
+    "consumo": 70.30551069896907,
+    "variacion": 0.008578826568972797,
+    "dias_ultimo": 30.2,
+    "dias_supuestos": 30.2,
+    "supuestos": [
+      "Los días facturados del mes pronosticado son los indicados o, si no se indican, los del último mes.",
+      "El número de suministros del mes pronosticado es el del último mes."
+    ]
+  },
+  {
+    "ubigeo": "200805",
+    "distrito": "VICE",
+    "periodo": "202611",
+    "ultimo_periodo": "202610",
+    "ultimo_consumo": 72.11647560650493,
+    "consumo": 72.23311107139085,
+    "variacion": 0.0016173206455945,
+    "dias_ultimo": 29.99949672873679,
+    "dias_supuestos": 29.99949672873679,
+    "supuestos": [
+      "Los días facturados del mes pronosticado son los indicados o, si no se indican, los del último mes.",
+      "El número de suministros del mes pronosticado es el del último mes."
+    ]
+  },
+  {
+    "ubigeo": "200806",
+    "distrito": "RINCONADA LLICUAR",
+    "periodo": "202611",
+    "ultimo_periodo": "202610",
+    "ultimo_consumo": 66.29383429672447,
+    "consumo": 66.83914753473367,
+    "variacion": 0.008225700682335413,
+    "dias_ultimo": 30.0,
+    "dias_supuestos": 30.0,
+    "supuestos": [
+      "Los días facturados del mes pronosticado son los indicados o, si no se indican, los del último mes.",
+      "El número de suministros del mes pronosticado es el del último mes."
+    ]
+  },
+  {
+    "ubigeo": "240101",
+    "distrito": "TUMBES",
+    "periodo": "202611",
+    "ultimo_periodo": "202610",
+    "ultimo_consumo": 156.5228280730897,
+    "consumo": 161.2737720210277,
+    "variacion": 0.03035304183054688,
+    "dias_ultimo": 29.99947039909211,
+    "dias_supuestos": 29.99947039909211,
+    "supuestos": [
+      "Los días facturados del mes pronosticado son los indicados o, si no se indican, los del último mes.",
+      "El número de suministros del mes pronosticado es el del último mes."
+    ]
+  },
+  {
+    "ubigeo": "240102",
+    "distrito": "CORRALES",
+    "periodo": "202611",
+    "ultimo_periodo": "202610",
+    "ultimo_consumo": 102.21633201864466,
+    "consumo": 103.75849997944081,
+    "variacion": 0.015087295056868788,
+    "dias_ultimo": 29.999833166499833,
+    "dias_supuestos": 29.999833166499833,
+    "supuestos": [
+      "Los días facturados del mes pronosticado son los indicados o, si no se indican, los del último mes.",
+      "El número de suministros del mes pronosticado es el del último mes."
+    ]
+  },
+  {
+    "ubigeo": "240103",
+    "distrito": "LA CRUZ",
+    "periodo": "202611",
+    "ultimo_periodo": "202610",
+    "ultimo_consumo": 119.23559829059829,
+    "consumo": 120.04236178813545,
+    "variacion": 0.0067661294873611055,
+    "dias_ultimo": 30.0,
+    "dias_supuestos": 30.0,
+    "supuestos": [
+      "Los días facturados del mes pronosticado son los indicados o, si no se indican, los del último mes.",
+      "El número de suministros del mes pronosticado es el del último mes."
+    ]
+  },
+  {
+    "ubigeo": "240104",
+    "distrito": "PAMPAS DE HOSPITAL",
+    "periodo": "202611",
+    "ultimo_periodo": "202610",
+    "ultimo_consumo": 101.95293093441671,
+    "consumo": 102.946575033575,
+    "variacion": 0.009746106267386034,
+    "dias_ultimo": 29.99838622915546,
+    "dias_supuestos": 29.99838622915546,
+    "supuestos": [
+      "Los días facturados del mes pronosticado son los indicados o, si no se indican, los del último mes.",
+      "El número de suministros del mes pronosticado es el del último mes."
+    ]
+  },
+  {
+    "ubigeo": "240105",
+    "distrito": "SAN JACINTO",
+    "periodo": "202611",
+    "ultimo_periodo": "202610",
+    "ultimo_consumo": 81.39881204921511,
+    "consumo": 83.69825826738786,
+    "variacion": 0.028249137306604277,
+    "dias_ultimo": 30.0,
+    "dias_supuestos": 30.0,
+    "supuestos": [
+      "Los días facturados del mes pronosticado son los indicados o, si no se indican, los del último mes.",
+      "El número de suministros del mes pronosticado es el del último mes."
+    ]
+  },
+  {
+    "ubigeo": "240106",
+    "distrito": "SAN JUAN DE LA VIRGEN",
+    "periodo": "202611",
+    "ultimo_periodo": "202610",
+    "ultimo_consumo": 100.12204301075269,
+    "consumo": 102.22786132462382,
+    "variacion": 0.021032514424870197,
+    "dias_ultimo": 30.0,
+    "dias_supuestos": 30.0,
+    "supuestos": [
+      "Los días facturados del mes pronosticado son los indicados o, si no se indican, los del último mes.",
+      "El número de suministros del mes pronosticado es el del último mes."
+    ]
+  },
+  {
+    "ubigeo": "240201",
+    "distrito": "ZORRITOS",
+    "periodo": "202611",
+    "ultimo_periodo": "202610",
+    "ultimo_consumo": 166.34847020933978,
+    "consumo": 168.40960931482286,
+    "variacion": 0.012390490293594292,
+    "dias_ultimo": 29.998798654493033,
+    "dias_supuestos": 29.998798654493033,
+    "supuestos": [
+      "Los días facturados del mes pronosticado son los indicados o, si no se indican, los del último mes.",
+      "El número de suministros del mes pronosticado es el del último mes."
+    ]
+  },
+  {
+    "ubigeo": "240202",
+    "distrito": "CASITAS",
+    "periodo": "202611",
+    "ultimo_periodo": "202610",
+    "ultimo_consumo": 70.59986394557824,
+    "consumo": 70.6712185611353,
+    "variacion": 0.0010106905533426858,
+    "dias_ultimo": 30.0,
+    "dias_supuestos": 30.0,
+    "supuestos": [
+      "Los días facturados del mes pronosticado son los indicados o, si no se indican, los del último mes.",
+      "El número de suministros del mes pronosticado es el del último mes."
+    ]
+  },
+  {
+    "ubigeo": "240203",
+    "distrito": "CANOAS DE PUNTA SAL",
+    "periodo": "202611",
+    "ultimo_periodo": "202610",
+    "ultimo_consumo": 191.89240851993446,
+    "consumo": 193.79599345891927,
+    "variacion": 0.009920063819445213,
+    "dias_ultimo": 29.997054491899853,
+    "dias_supuestos": 29.997054491899853,
+    "supuestos": [
+      "Los días facturados del mes pronosticado son los indicados o, si no se indican, los del último mes.",
+      "El número de suministros del mes pronosticado es el del último mes."
+    ]
+  },
+  {
+    "ubigeo": "240301",
+    "distrito": "ZARUMILLA",
+    "periodo": "202611",
+    "ultimo_periodo": "202610",
+    "ultimo_consumo": 130.46584580216125,
+    "consumo": 134.77180167288924,
+    "variacion": 0.03300446829017267,
+    "dias_ultimo": 29.998962166242098,
+    "dias_supuestos": 29.998962166242098,
+    "supuestos": [
+      "Los días facturados del mes pronosticado son los indicados o, si no se indican, los del último mes.",
+      "El número de suministros del mes pronosticado es el del último mes."
+    ]
+  },
+  {
+    "ubigeo": "240302",
+    "distrito": "AGUAS VERDES",
+    "periodo": "202611",
+    "ultimo_periodo": "202610",
+    "ultimo_consumo": 115.30076628352491,
+    "consumo": 116.46852259916719,
+    "variacion": 0.010127914612213074,
+    "dias_ultimo": 29.9983429991715,
+    "dias_supuestos": 29.9983429991715,
+    "supuestos": [
+      "Los días facturados del mes pronosticado son los indicados o, si no se indican, los del último mes.",
+      "El número de suministros del mes pronosticado es el del último mes."
+    ]
+  },
+  {
+    "ubigeo": "240303",
+    "distrito": "MATAPALO",
+    "periodo": "202611",
+    "ultimo_periodo": "202610",
+    "ultimo_consumo": 63.2364168618267,
+    "consumo": 66.19485875323505,
+    "variacion": 0.04678383182071544,
+    "dias_ultimo": 29.99561403508772,
+    "dias_supuestos": 29.99561403508772,
+    "supuestos": [
+      "Los días facturados del mes pronosticado son los indicados o, si no se indican, los del último mes.",
+      "El número de suministros del mes pronosticado es el del último mes."
+    ]
+  },
+  {
+    "ubigeo": "240304",
+    "distrito": "PAPAYAL",
+    "periodo": "202611",
+    "ultimo_periodo": "202610",
+    "ultimo_consumo": 87.78780487804877,
+    "consumo": 88.7915967915016,
+    "variacion": 0.011434297905583257,
+    "dias_ultimo": 29.996466431095406,
+    "dias_supuestos": 29.996466431095406,
+    "supuestos": [
+      "Los días facturados del mes pronosticado son los indicados o, si no se indican, los del último mes.",
+      "El número de suministros del mes pronosticado es el del último mes."
+    ]
+  }
+]

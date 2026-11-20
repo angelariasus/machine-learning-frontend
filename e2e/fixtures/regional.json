@@ -1,0 +1,310 @@
+{
+  "serie": [
+    {
+      "periodo": "202401",
+      "media": 103.3025510410382,
+      "mediana": 60.0,
+      "recibos_activos": 507186,
+      "gwh": 52.3936076523,
+      "pronostico": null,
+      "ingenuo": null
+    },
+    {
+      "periodo": "202402",
+      "media": 105.43738304590957,
+      "mediana": 60.0,
+      "recibos_activos": 506975,
+      "gwh": 53.454117269700006,
+      "pronostico": null,
+      "ingenuo": null
+    },
+    {
+      "periodo": "202403",
+      "media": 112.71652492028414,
+      "mediana": 64.0,
+      "recibos_activos": 506800,
+      "gwh": 57.12473482960001,
+      "pronostico": null,
+      "ingenuo": null
+    },
+    {
+      "periodo": "202404",
+      "media": 107.1278801032255,
+      "mediana": 61.0,
+      "recibos_activos": 506464,
+      "gwh": 54.256414668599994,
+      "pronostico": null,
+      "ingenuo": null
+    },
+    {
+      "periodo": "202405",
+      "media": 98.94466283032517,
+      "mediana": 57.0,
+      "recibos_activos": 507341,
+      "gwh": 50.198684185000005,
+      "pronostico": null,
+      "ingenuo": null
+    },
+    {
+      "periodo": "202406",
+      "media": 90.80199509296514,
+      "mediana": 52.0,
+      "recibos_activos": 508739,
+      "gwh": 46.194516181599994,
+      "pronostico": null,
+      "ingenuo": null
+    },
+    {
+      "periodo": "202407",
+      "media": 91.37732053679463,
+      "mediana": 52.0,
+      "recibos_activos": 509096,
+      "gwh": 46.51982837599999,
+      "pronostico": null,
+      "ingenuo": null
+    },
+    {
+      "periodo": "202408",
+      "media": 90.70717197648294,
+      "mediana": 52.0,
+      "recibos_activos": 512309,
+      "gwh": 46.4701005681,
+      "pronostico": null,
+      "ingenuo": null
+    },
+    {
+      "periodo": "202409",
+      "media": 88.08222341778678,
+      "mediana": 51.0,
+      "recibos_activos": 514011,
+      "gwh": 45.2752317412,
+      "pronostico": null,
+      "ingenuo": null
+    },
+    {
+      "periodo": "202410",
+      "media": 91.4347206427956,
+      "mediana": 53.0,
+      "recibos_activos": 512978,
+      "gwh": 46.9040001259,
+      "pronostico": null,
+      "ingenuo": null
+    },
+    {
+      "periodo": "202411",
+      "media": 92.46614202319175,
+      "mediana": 53.0,
+      "recibos_activos": 513545,
+      "gwh": 47.485524905300004,
+      "pronostico": null,
+      "ingenuo": null
+    },
+    {
+      "periodo": "202412",
+      "media": 97.17653055773258,
+      "mediana": 55.0,
+      "recibos_activos": 512934,
+      "gwh": 49.8451465251,
+      "pronostico": null,
+      "ingenuo": null
+    },
+    {
+      "periodo": "202501",
+      "media": 100.72936711407962,
+      "mediana": 58.0,
+      "recibos_activos": 515035,
+      "gwh": 51.8791495916,
+      "pronostico": null,
+      "ingenuo": null
+    },
+    {
+      "periodo": "202502",
+      "media": 99.67054556034071,
+      "mediana": 56.0,
+      "recibos_activos": 513857,
+      "gwh": 51.21640753,
+      "pronostico": null,
+      "ingenuo": null
+    },
+    {
+      "periodo": "202503",
+      "media": 112.78467709688522,
+      "mediana": 63.0,
+      "recibos_activos": 517148,
+      "gwh": 58.3263701913,
+      "pronostico": null,
+      "ingenuo": null
+    },
+    {
+      "periodo": "202504",
+      "media": 106.89858139753737,
+      "mediana": 60.0,
+      "recibos_activos": 517496,
+      "gwh": 55.3195882789,
+      "pronostico": null,
+      "ingenuo": null
+    },
+    {
+      "periodo": "202505",
+      "media": 99.84279241428557,
+      "mediana": 57.0,
+      "recibos_activos": 518145,
+      "gwh": 51.7330436755,
+      "pronostico": null,
+      "ingenuo": null
+    },
+    {
+      "periodo": "202506",
+      "media": 94.90966495079326,
+      "mediana": 54.0,
+      "recibos_activos": 519949,
+      "gwh": 49.3481853815,
+      "pronostico": null,
+      "ingenuo": null
+    },
+    {
+      "periodo": "202507",
+      "media": 92.42979843671496,
+      "mediana": 52.0,
+      "recibos_activos": 521466,
+      "gwh": 48.1989972716,
+      "pronostico": null,
+      "ingenuo": null
+    },
+    {
+      "periodo": "202508",
+      "media": 92.81769860533151,
+      "mediana": 53.0,
+      "recibos_activos": 524354,
+      "gwh": 48.6693315345,
+      "pronostico": null,
+      "ingenuo": null
+    },
+    {
+      "periodo": "202509",
+      "media": 91.61166615699956,
+      "mediana": 52.0,
+      "recibos_activos": 524460,
+      "gwh": 48.046654432699995,
+      "pronostico": null,
+      "ingenuo": null
+    },
+    {
+      "periodo": "202510",
+      "media": 95.14983854199592,
+      "mediana": 54.0,
+      "recibos_activos": 525170,
+      "gwh": 49.9698407071,
+      "pronostico": null,
+      "ingenuo": null
+    },
+    {
+      "periodo": "202511",
+      "media": 97.80919225187279,
+      "mediana": 56.0,
+      "recibos_activos": 528489,
+      "gwh": 51.691082204,
+      "pronostico": null,
+      "ingenuo": null
+    },
+    {
+      "periodo": "202512",
+      "media": 98.76334658857027,
+      "mediana": 57.0,
+      "recibos_activos": 529602,
+      "gwh": 52.30526587999999,
+      "pronostico": null,
+      "ingenuo": null
+    },
+    {
+      "periodo": "202601",
+      "media": 106.57017835018424,
+      "mediana": 61.0,
+      "recibos_activos": 532217,
+      "gwh": 56.718460611000005,
+      "pronostico": 102.17082117299711,
+      "ingenuo": 98.80914706162882
+    },
+    {
+      "periodo": "202602",
+      "media": 104.22630149816113,
+      "mediana": 59.0,
+      "recibos_activos": 531852,
+      "gwh": 55.4329669044,
+      "pronostico": 104.75665248448468,
+      "ingenuo": 106.67805668153925
+    },
+    {
+      "periodo": "202603",
+      "media": 117.23558020962732,
+      "mediana": 65.0,
+      "recibos_activos": 535331,
+      "gwh": 62.7598403892,
+      "pronostico": 117.30807304993257,
+      "ingenuo": 104.10111682704463
+    },
+    {
+      "periodo": "202604",
+      "media": 114.37735731138844,
+      "mediana": 65.0,
+      "recibos_activos": 536738,
+      "gwh": 61.3906740086,
+      "pronostico": 110.76291413837309,
+      "ingenuo": 117.06831837083568
+    },
+    {
+      "periodo": "202605",
+      "media": 111.78404347847085,
+      "mediana": 63.0,
+      "recibos_activos": 538363,
+      "gwh": 60.1803929992,
+      "pronostico": 111.27800256349991,
+      "ingenuo": 114.39507317913119
+    },
+    {
+      "periodo": "202606",
+      "media": 109.3396870852648,
+      "mediana": 61.0,
+      "recibos_activos": 539531,
+      "gwh": 58.992150712800004,
+      "pronostico": 107.42106808649598,
+      "ingenuo": 111.68321269004338
+    },
+    {
+      "periodo": "202607",
+      "media": 109.72856650117514,
+      "mediana": 62.0,
+      "recibos_activos": 541216,
+      "gwh": 59.3868558475,
+      "pronostico": 108.42478873987922,
+      "ingenuo": 109.334178565173
+    },
+    {
+      "periodo": "202608",
+      "media": 108.55838031821335,
+      "mediana": 61.0,
+      "recibos_activos": 544666,
+      "gwh": 59.128058774399996,
+      "pronostico": 110.8526092986199,
+      "ingenuo": 109.5524535190953
+    },
+    {
+      "periodo": "202609",
+      "media": 108.2582162620674,
+      "mediana": 61.0,
+      "recibos_activos": 545478,
+      "gwh": 59.0524752902,
+      "pronostico": 106.78419665468746,
+      "ingenuo": 108.55000267286559
+    },
+    {
+      "periodo": "202610",
+      "media": 114.71031602448974,
+      "mediana": 64.0,
+      "recibos_activos": 547331,
+      "gwh": 62.78451198,
+      "pronostico": 112.14310139958826,
+      "ingenuo": 108.22575512459062
+    }
+  ]
+}

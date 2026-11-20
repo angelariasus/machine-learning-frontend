@@ -1,0 +1,782 @@
+[
+  {
+    "ubigeo": "200101",
+    "distrito": "PIURA",
+    "provincia": "PIURA",
+    "departamento": "PIURA",
+    "grupo": 3,
+    "ultimo_periodo": "202610",
+    "ultimo_consumo": 189.29275053436223,
+    "suministros": 87787
+  },
+  {
+    "ubigeo": "200104",
+    "distrito": "CASTILLA",
+    "provincia": "PIURA",
+    "departamento": "PIURA",
+    "grupo": 3,
+    "ultimo_periodo": "202610",
+    "ultimo_consumo": 156.73789563890432,
+    "suministros": 42759
+  },
+  {
+    "ubigeo": "200105",
+    "distrito": "CATACAOS",
+    "provincia": "PIURA",
+    "departamento": "PIURA",
+    "grupo": 3,
+    "ultimo_periodo": "202610",
+    "ultimo_consumo": 116.94969670559526,
+    "suministros": 18408
+  },
+  {
+    "ubigeo": "200107",
+    "distrito": "CURA MORI",
+    "provincia": "PIURA",
+    "departamento": "PIURA",
+    "grupo": 2,
+    "ultimo_periodo": "202610",
+    "ultimo_consumo": 69.1697704364601,
+    "suministros": 4462
+  },
+  {
+    "ubigeo": "200108",
+    "distrito": "EL TALLAN",
+    "provincia": "PIURA",
+    "departamento": "PIURA",
+    "grupo": 2,
+    "ultimo_periodo": "202610",
+    "ultimo_consumo": 61.137034013605444,
+    "suministros": 804
+  },
+  {
+    "ubigeo": "200109",
+    "distrito": "LA ARENA",
+    "provincia": "PIURA",
+    "departamento": "PIURA",
+    "grupo": 2,
+    "ultimo_periodo": "202610",
+    "ultimo_consumo": 62.11493194145942,
+    "suministros": 10414
+  },
+  {
+    "ubigeo": "200110",
+    "distrito": "LA UNION",
+    "provincia": "PIURA",
+    "departamento": "PIURA",
+    "grupo": 2,
+    "ultimo_periodo": "202610",
+    "ultimo_consumo": 79.17140040915008,
+    "suministros": 11437
+  },
+  {
+    "ubigeo": "200111",
+    "distrito": "LAS LOMAS",
+    "provincia": "PIURA",
+    "departamento": "PIURA",
+    "grupo": 2,
+    "ultimo_periodo": "202610",
+    "ultimo_consumo": 74.7215056944239,
+    "suministros": 7679
+  },
+  {
+    "ubigeo": "200114",
+    "distrito": "TAMBOGRANDE",
+    "provincia": "PIURA",
+    "departamento": "PIURA",
+    "grupo": 2,
+    "ultimo_periodo": "202610",
+    "ultimo_consumo": 72.3759078714912,
+    "suministros": 33111
+  },
+  {
+    "ubigeo": "200115",
+    "distrito": "26 DE OCTUBRE",
+    "provincia": "PIURA",
+    "departamento": "PIURA",
+    "grupo": 2,
+    "ultimo_periodo": "202610",
+    "ultimo_consumo": 97.0345275889328,
+    "suministros": 7107
+  },
+  {
+    "ubigeo": "200201",
+    "distrito": "AYABACA",
+    "provincia": "AYABACA",
+    "departamento": "PIURA",
+    "grupo": 1,
+    "ultimo_periodo": "202610",
+    "ultimo_consumo": 34.21319237255156,
+    "suministros": 9103
+  },
+  {
+    "ubigeo": "200202",
+    "distrito": "FRIAS",
+    "provincia": "AYABACA",
+    "departamento": "PIURA",
+    "grupo": 1,
+    "ultimo_periodo": "202610",
+    "ultimo_consumo": 27.70420028967515,
+    "suministros": 5660
+  },
+  {
+    "ubigeo": "200203",
+    "distrito": "JILILI",
+    "provincia": "AYABACA",
+    "departamento": "PIURA",
+    "grupo": 2,
+    "ultimo_periodo": "202610",
+    "ultimo_consumo": 52.71120689655172,
+    "suministros": 256
+  },
+  {
+    "ubigeo": "200204",
+    "distrito": "LAGUNAS",
+    "provincia": "AYABACA",
+    "departamento": "PIURA",
+    "grupo": 1,
+    "ultimo_periodo": "202610",
+    "ultimo_consumo": 24.051677243880327,
+    "suministros": 1215
+  },
+  {
+    "ubigeo": "200205",
+    "distrito": "MONTERO",
+    "provincia": "AYABACA",
+    "departamento": "PIURA",
+    "grupo": 1,
+    "ultimo_periodo": "202610",
+    "ultimo_consumo": 37.71252105558675,
+    "suministros": 2061
+  },
+  {
+    "ubigeo": "200206",
+    "distrito": "PACAIPAMPA",
+    "provincia": "AYABACA",
+    "departamento": "PIURA",
+    "grupo": 1,
+    "ultimo_periodo": "202610",
+    "ultimo_consumo": 25.45326652534207,
+    "suministros": 6028
+  },
+  {
+    "ubigeo": "200207",
+    "distrito": "PAIMAS",
+    "provincia": "AYABACA",
+    "departamento": "PIURA",
+    "grupo": 2,
+    "ultimo_periodo": "202610",
+    "ultimo_consumo": 51.02703304864463,
+    "suministros": 3053
+  },
+  {
+    "ubigeo": "200208",
+    "distrito": "SAPILLICA",
+    "provincia": "AYABACA",
+    "departamento": "PIURA",
+    "grupo": 1,
+    "ultimo_periodo": "202610",
+    "ultimo_consumo": 30.393975903614457,
+    "suministros": 2089
+  },
+  {
+    "ubigeo": "200209",
+    "distrito": "SICCHEZ",
+    "provincia": "AYABACA",
+    "departamento": "PIURA",
+    "grupo": 1,
+    "ultimo_periodo": "202610",
+    "ultimo_consumo": 32.0234375,
+    "suministros": 622
+  },
+  {
+    "ubigeo": "200210",
+    "distrito": "SUYO",
+    "provincia": "AYABACA",
+    "departamento": "PIURA",
+    "grupo": 2,
+    "ultimo_periodo": "202610",
+    "ultimo_consumo": 59.85692771084337,
+    "suministros": 3760
+  },
+  {
+    "ubigeo": "200301",
+    "distrito": "HUANCABAMBA",
+    "provincia": "HUANCABAMBA",
+    "departamento": "PIURA",
+    "grupo": 2,
+    "ultimo_periodo": "202610",
+    "ultimo_consumo": 54.63776477146042,
+    "suministros": 7994
+  },
+  {
+    "ubigeo": "200302",
+    "distrito": "CANCHAQUE",
+    "provincia": "HUANCABAMBA",
+    "departamento": "PIURA",
+    "grupo": 1,
+    "ultimo_periodo": "202610",
+    "ultimo_consumo": 40.90468409586057,
+    "suministros": 3200
+  },
+  {
+    "ubigeo": "200303",
+    "distrito": "EL CARMEN DE LA FRONTERA",
+    "provincia": "HUANCABAMBA",
+    "departamento": "PIURA",
+    "grupo": 1,
+    "ultimo_periodo": "202610",
+    "ultimo_consumo": 30.112418300653594,
+    "suministros": 3435
+  },
+  {
+    "ubigeo": "200304",
+    "distrito": "HUARMACA",
+    "provincia": "HUANCABAMBA",
+    "departamento": "PIURA",
+    "grupo": 1,
+    "ultimo_periodo": "202610",
+    "ultimo_consumo": 24.66446212952799,
+    "suministros": 10624
+  },
+  {
+    "ubigeo": "200305",
+    "distrito": "LALAQUIZ",
+    "provincia": "HUANCABAMBA",
+    "departamento": "PIURA",
+    "grupo": 1,
+    "ultimo_periodo": "202610",
+    "ultimo_consumo": 23.37841726618705,
+    "suministros": 1644
+  },
+  {
+    "ubigeo": "200306",
+    "distrito": "SAN MIGUEL DE EL FAIQUE",
+    "provincia": "HUANCABAMBA",
+    "departamento": "PIURA",
+    "grupo": 1,
+    "ultimo_periodo": "202610",
+    "ultimo_consumo": 38.291282689912826,
+    "suministros": 2754
+  },
+  {
+    "ubigeo": "200307",
+    "distrito": "SONDOR",
+    "provincia": "HUANCABAMBA",
+    "departamento": "PIURA",
+    "grupo": 1,
+    "ultimo_periodo": "202610",
+    "ultimo_consumo": 39.840618955512575,
+    "suministros": 1730
+  },
+  {
+    "ubigeo": "200308",
+    "distrito": "SONDORILLO",
+    "provincia": "HUANCABAMBA",
+    "departamento": "PIURA",
+    "grupo": 1,
+    "ultimo_periodo": "202610",
+    "ultimo_consumo": 32.60158013544018,
+    "suministros": 1924
+  },
+  {
+    "ubigeo": "200401",
+    "distrito": "CHULUCANAS",
+    "provincia": "MORROPON",
+    "departamento": "PIURA",
+    "grupo": 2,
+    "ultimo_periodo": "202610",
+    "ultimo_consumo": 91.13598791924973,
+    "suministros": 26936
+  },
+  {
+    "ubigeo": "200402",
+    "distrito": "BUENOS AIRES",
+    "provincia": "MORROPON",
+    "departamento": "PIURA",
+    "grupo": 2,
+    "ultimo_periodo": "202610",
+    "ultimo_consumo": 64.42832405689549,
+    "suministros": 3625
+  },
+  {
+    "ubigeo": "200403",
+    "distrito": "CHALACO",
+    "provincia": "MORROPON",
+    "departamento": "PIURA",
+    "grupo": 1,
+    "ultimo_periodo": "202610",
+    "ultimo_consumo": 25.787174504469487,
+    "suministros": 2962
+  },
+  {
+    "ubigeo": "200404",
+    "distrito": "LA MATANZA",
+    "provincia": "MORROPON",
+    "departamento": "PIURA",
+    "grupo": 2,
+    "ultimo_periodo": "202610",
+    "ultimo_consumo": 69.22577542678529,
+    "suministros": 4527
+  },
+  {
+    "ubigeo": "200405",
+    "distrito": "MORROPON",
+    "provincia": "MORROPON",
+    "departamento": "PIURA",
+    "grupo": 2,
+    "ultimo_periodo": "202610",
+    "ultimo_consumo": 85.93702770780857,
+    "suministros": 4850
+  },
+  {
+    "ubigeo": "200406",
+    "distrito": "SALITRAL",
+    "provincia": "MORROPON",
+    "departamento": "PIURA",
+    "grupo": 2,
+    "ultimo_periodo": "202610",
+    "ultimo_consumo": 55.71223148148148,
+    "suministros": 3283
+  },
+  {
+    "ubigeo": "200407",
+    "distrito": "SAN JUAN DE BIGOTE",
+    "provincia": "MORROPON",
+    "departamento": "PIURA",
+    "grupo": 1,
+    "ultimo_periodo": "202610",
+    "ultimo_consumo": 44.64120247568523,
+    "suministros": 2645
+  },
+  {
+    "ubigeo": "200408",
+    "distrito": "SANTA CATALINA DE MOSSA",
+    "provincia": "MORROPON",
+    "departamento": "PIURA",
+    "grupo": 1,
+    "ultimo_periodo": "202610",
+    "ultimo_consumo": 35.4691091954023,
+    "suministros": 1578
+  },
+  {
+    "ubigeo": "200409",
+    "distrito": "SANTO DOMINGO",
+    "provincia": "MORROPON",
+    "departamento": "PIURA",
+    "grupo": 1,
+    "ultimo_periodo": "202610",
+    "ultimo_consumo": 28.404186795491142,
+    "suministros": 3073
+  },
+  {
+    "ubigeo": "200410",
+    "distrito": "YAMANGO",
+    "provincia": "MORROPON",
+    "departamento": "PIURA",
+    "grupo": 1,
+    "ultimo_periodo": "202610",
+    "ultimo_consumo": 28.002457956015522,
+    "suministros": 2672
+  },
+  {
+    "ubigeo": "200501",
+    "distrito": "PAITA",
+    "provincia": "PAITA",
+    "departamento": "PIURA",
+    "grupo": 3,
+    "ultimo_periodo": "202610",
+    "ultimo_consumo": 125.26604773354705,
+    "suministros": 23807
+  },
+  {
+    "ubigeo": "200502",
+    "distrito": "AMOTAPE",
+    "provincia": "PAITA",
+    "departamento": "PIURA",
+    "grupo": 2,
+    "ultimo_periodo": "202610",
+    "ultimo_consumo": 68.85425038639876,
+    "suministros": 704
+  },
+  {
+    "ubigeo": "200503",
+    "distrito": "ARENAL",
+    "provincia": "PAITA",
+    "departamento": "PIURA",
+    "grupo": 2,
+    "ultimo_periodo": "202610",
+    "ultimo_consumo": 72.25824468085106,
+    "suministros": 400
+  },
+  {
+    "ubigeo": "200504",
+    "distrito": "COLAN",
+    "provincia": "PAITA",
+    "departamento": "PIURA",
+    "grupo": 2,
+    "ultimo_periodo": "202610",
+    "ultimo_consumo": 99.09904719698649,
+    "suministros": 4999
+  },
+  {
+    "ubigeo": "200505",
+    "distrito": "LA HUACA",
+    "provincia": "PAITA",
+    "departamento": "PIURA",
+    "grupo": 2,
+    "ultimo_periodo": "202610",
+    "ultimo_consumo": 80.28637137989777,
+    "suministros": 3789
+  },
+  {
+    "ubigeo": "200506",
+    "distrito": "TAMARINDO",
+    "provincia": "PAITA",
+    "departamento": "PIURA",
+    "grupo": 2,
+    "ultimo_periodo": "202610",
+    "ultimo_consumo": 70.22129629629629,
+    "suministros": 1525
+  },
+  {
+    "ubigeo": "200507",
+    "distrito": "VICHAYAL",
+    "provincia": "PAITA",
+    "departamento": "PIURA",
+    "grupo": 2,
+    "ultimo_periodo": "202610",
+    "ultimo_consumo": 62.48181225554107,
+    "suministros": 1663
+  },
+  {
+    "ubigeo": "200601",
+    "distrito": "SULLANA",
+    "provincia": "SULLANA",
+    "departamento": "PIURA",
+    "grupo": 3,
+    "ultimo_periodo": "202610",
+    "ultimo_consumo": 133.0737909339499,
+    "suministros": 48089
+  },
+  {
+    "ubigeo": "200602",
+    "distrito": "BELLAVISTA",
+    "provincia": "SULLANA",
+    "departamento": "PIURA",
+    "grupo": 3,
+    "ultimo_periodo": "202610",
+    "ultimo_consumo": 105.38548152375516,
+    "suministros": 7374
+  },
+  {
+    "ubigeo": "200603",
+    "distrito": "IGNACIO ESCUDERO",
+    "provincia": "SULLANA",
+    "departamento": "PIURA",
+    "grupo": 2,
+    "ultimo_periodo": "202610",
+    "ultimo_consumo": 76.80754019589725,
+    "suministros": 5757
+  },
+  {
+    "ubigeo": "200604",
+    "distrito": "LANCONES",
+    "provincia": "SULLANA",
+    "departamento": "PIURA",
+    "grupo": 2,
+    "ultimo_periodo": "202610",
+    "ultimo_consumo": 56.66659809719722,
+    "suministros": 4313
+  },
+  {
+    "ubigeo": "200605",
+    "distrito": "MARCAVELICA",
+    "provincia": "SULLANA",
+    "departamento": "PIURA",
+    "grupo": 2,
+    "ultimo_periodo": "202610",
+    "ultimo_consumo": 90.52476805163371,
+    "suministros": 7841
+  },
+  {
+    "ubigeo": "200606",
+    "distrito": "MIGUEL CHECA",
+    "provincia": "SULLANA",
+    "departamento": "PIURA",
+    "grupo": 2,
+    "ultimo_periodo": "202610",
+    "ultimo_consumo": 82.1173880316146,
+    "suministros": 2962
+  },
+  {
+    "ubigeo": "200607",
+    "distrito": "QUERECOTILLO",
+    "provincia": "SULLANA",
+    "departamento": "PIURA",
+    "grupo": 2,
+    "ultimo_periodo": "202610",
+    "ultimo_consumo": 69.9586032388664,
+    "suministros": 7453
+  },
+  {
+    "ubigeo": "200608",
+    "distrito": "SALITRAL",
+    "provincia": "SULLANA",
+    "departamento": "PIURA",
+    "grupo": 2,
+    "ultimo_periodo": "202610",
+    "ultimo_consumo": 88.1872643912379,
+    "suministros": 2080
+  },
+  {
+    "ubigeo": "200701",
+    "distrito": "PARINAS",
+    "provincia": "TALARA",
+    "departamento": "PIURA",
+    "grupo": 3,
+    "ultimo_periodo": "202610",
+    "ultimo_consumo": 133.17695434649212,
+    "suministros": 26374
+  },
+  {
+    "ubigeo": "200702",
+    "distrito": "EL ALTO",
+    "provincia": "TALARA",
+    "departamento": "PIURA",
+    "grupo": 3,
+    "ultimo_periodo": "202610",
+    "ultimo_consumo": 129.34709446525179,
+    "suministros": 2649
+  },
+  {
+    "ubigeo": "200703",
+    "distrito": "LA BREA",
+    "provincia": "TALARA",
+    "departamento": "PIURA",
+    "grupo": 2,
+    "ultimo_periodo": "202610",
+    "ultimo_consumo": 99.56174073100183,
+    "suministros": 4092
+  },
+  {
+    "ubigeo": "200704",
+    "distrito": "LOBITOS",
+    "provincia": "TALARA",
+    "departamento": "PIURA",
+    "grupo": 3,
+    "ultimo_periodo": "202610",
+    "ultimo_consumo": 146.3071729957806,
+    "suministros": 520
+  },
+  {
+    "ubigeo": "200705",
+    "distrito": "LOS ORGANOS",
+    "provincia": "TALARA",
+    "departamento": "PIURA",
+    "grupo": 3,
+    "ultimo_periodo": "202610",
+    "ultimo_consumo": 173.17453438195992,
+    "suministros": 3936
+  },
+  {
+    "ubigeo": "200706",
+    "distrito": "MANCORA",
+    "provincia": "TALARA",
+    "departamento": "PIURA",
+    "grupo": 3,
+    "ultimo_periodo": "202610",
+    "ultimo_consumo": 246.239038218111,
+    "suministros": 4491
+  },
+  {
+    "ubigeo": "200801",
+    "distrito": "SECHURA",
+    "provincia": "SECHURA",
+    "departamento": "PIURA",
+    "grupo": 3,
+    "ultimo_periodo": "202610",
+    "ultimo_consumo": 119.44250479344606,
+    "suministros": 12483
+  },
+  {
+    "ubigeo": "200802",
+    "distrito": "BELLAVISTA DE LA UNION",
+    "provincia": "SECHURA",
+    "departamento": "PIURA",
+    "grupo": 2,
+    "ultimo_periodo": "202610",
+    "ultimo_consumo": 67.09658246656761,
+    "suministros": 1506
+  },
+  {
+    "ubigeo": "200803",
+    "distrito": "BERNAL",
+    "provincia": "SECHURA",
+    "departamento": "PIURA",
+    "grupo": 2,
+    "ultimo_periodo": "202610",
+    "ultimo_consumo": 82.50262881177707,
+    "suministros": 2092
+  },
+  {
+    "ubigeo": "200804",
+    "distrito": "CRISTO NOS VALGA",
+    "provincia": "SECHURA",
+    "departamento": "PIURA",
+    "grupo": 2,
+    "ultimo_periodo": "202610",
+    "ultimo_consumo": 69.70750212765958,
+    "suministros": 1305
+  },
+  {
+    "ubigeo": "200805",
+    "distrito": "VICE",
+    "provincia": "SECHURA",
+    "departamento": "PIURA",
+    "grupo": 2,
+    "ultimo_periodo": "202610",
+    "ultimo_consumo": 72.11647560650493,
+    "suministros": 3974
+  },
+  {
+    "ubigeo": "200806",
+    "distrito": "RINCONADA LLICUAR",
+    "provincia": "SECHURA",
+    "departamento": "PIURA",
+    "grupo": 2,
+    "ultimo_periodo": "202610",
+    "ultimo_consumo": 66.29383429672447,
+    "suministros": 1196
+  },
+  {
+    "ubigeo": "240101",
+    "distrito": "TUMBES",
+    "provincia": "TUMBES",
+    "departamento": "TUMBES",
+    "grupo": 3,
+    "ultimo_periodo": "202610",
+    "ultimo_consumo": 156.5228280730897,
+    "suministros": 26435
+  },
+  {
+    "ubigeo": "240102",
+    "distrito": "CORRALES",
+    "provincia": "TUMBES",
+    "departamento": "TUMBES",
+    "grupo": 2,
+    "ultimo_periodo": "202610",
+    "ultimo_consumo": 102.21633201864466,
+    "suministros": 5994
+  },
+  {
+    "ubigeo": "240103",
+    "distrito": "LA CRUZ",
+    "provincia": "TUMBES",
+    "departamento": "TUMBES",
+    "grupo": 3,
+    "ultimo_periodo": "202610",
+    "ultimo_consumo": 119.23559829059829,
+    "suministros": 2526
+  },
+  {
+    "ubigeo": "240104",
+    "distrito": "PAMPAS DE HOSPITAL",
+    "provincia": "TUMBES",
+    "departamento": "TUMBES",
+    "grupo": 2,
+    "ultimo_periodo": "202610",
+    "ultimo_consumo": 101.95293093441671,
+    "suministros": 1859
+  },
+  {
+    "ubigeo": "240105",
+    "distrito": "SAN JACINTO",
+    "provincia": "TUMBES",
+    "departamento": "TUMBES",
+    "grupo": 2,
+    "ultimo_periodo": "202610",
+    "ultimo_consumo": 81.39881204921511,
+    "suministros": 2548
+  },
+  {
+    "ubigeo": "240106",
+    "distrito": "SAN JUAN DE LA VIRGEN",
+    "provincia": "TUMBES",
+    "departamento": "TUMBES",
+    "grupo": 2,
+    "ultimo_periodo": "202610",
+    "ultimo_consumo": 100.12204301075269,
+    "suministros": 1190
+  },
+  {
+    "ubigeo": "240201",
+    "distrito": "ZORRITOS",
+    "provincia": "CONTRALMIRANTE VILLAR",
+    "departamento": "TUMBES",
+    "grupo": 3,
+    "ultimo_periodo": "202610",
+    "ultimo_consumo": 166.34847020933978,
+    "suministros": 4162
+  },
+  {
+    "ubigeo": "240202",
+    "distrito": "CASITAS",
+    "provincia": "CONTRALMIRANTE VILLAR",
+    "departamento": "TUMBES",
+    "grupo": 2,
+    "ultimo_periodo": "202610",
+    "ultimo_consumo": 70.59986394557824,
+    "suministros": 819
+  },
+  {
+    "ubigeo": "240203",
+    "distrito": "CANOAS DE PUNTA SAL",
+    "provincia": "CONTRALMIRANTE VILLAR",
+    "departamento": "TUMBES",
+    "grupo": 3,
+    "ultimo_periodo": "202610",
+    "ultimo_consumo": 191.89240851993446,
+    "suministros": 2037
+  },
+  {
+    "ubigeo": "240301",
+    "distrito": "ZARUMILLA",
+    "provincia": "ZARUMILLA",
+    "departamento": "TUMBES",
+    "grupo": 3,
+    "ultimo_periodo": "202610",
+    "ultimo_consumo": 130.46584580216125,
+    "suministros": 10599
+  },
+  {
+    "ubigeo": "240302",
+    "distrito": "AGUAS VERDES",
+    "provincia": "ZARUMILLA",
+    "departamento": "TUMBES",
+    "grupo": 3,
+    "ultimo_periodo": "202610",
+    "ultimo_consumo": 115.30076628352491,
+    "suministros": 1207
+  },
+  {
+    "ubigeo": "240303",
+    "distrito": "MATAPALO",
+    "provincia": "ZARUMILLA",
+    "departamento": "TUMBES",
+    "grupo": 2,
+    "ultimo_periodo": "202610",
+    "ultimo_consumo": 63.2364168618267,
+    "suministros": 912
+  },
+  {
+    "ubigeo": "240304",
+    "distrito": "PAPAYAL",
+    "provincia": "ZARUMILLA",
+    "departamento": "TUMBES",
+    "grupo": 2,
+    "ultimo_periodo": "202610",
+    "ultimo_consumo": 87.78780487804877,
+    "suministros": 283
+  }
+]

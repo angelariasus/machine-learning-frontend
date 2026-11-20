@@ -1,0 +1,453 @@
+{
+  "corridas": [
+    {
+      "corrida": 1,
+      "esquema": "A",
+      "descripcion": "Nivel del consumo · división aleatoria 80/20",
+      "entrenamiento": 1310,
+      "prueba": 328,
+      "prueba_metricas": [
+        {
+          "modelo": "Ingenuo (mes anterior)",
+          "MAE": 3.7634371233898305,
+          "RMSE": 5.373565862691899,
+          "R2": 0.979888595862468,
+          "params": null
+        },
+        {
+          "modelo": "Ingenuo estacional (mismo mes del año anterior)",
+          "MAE": 6.024630985910389,
+          "RMSE": 8.484550244288046,
+          "R2": 0.9498610895433977,
+          "params": null
+        },
+        {
+          "modelo": "Ingenuo estacional ajustado",
+          "MAE": 3.652062662140102,
+          "RMSE": 5.47023043424379,
+          "R2": 0.9791585234773422,
+          "params": null
+        },
+        {
+          "modelo": "Regresión lineal (ecuación normal)",
+          "MAE": 2.9609869066773764,
+          "RMSE": 3.9851858841253915,
+          "R2": 0.9889384902292748,
+          "params": null
+        },
+        {
+          "modelo": "Regresión lineal (gradiente descendiente)",
+          "MAE": 2.9611450739492953,
+          "RMSE": 3.985356707652133,
+          "R2": 0.9889375419138572,
+          "params": { "lr": 0.1, "epochs": 3000 }
+        },
+        {
+          "modelo": "Ridge",
+          "MAE": 2.960934996206593,
+          "RMSE": 3.9848760625863653,
+          "R2": 0.9889402100791709,
+          "params": { "alpha": 0.1 }
+        },
+        {
+          "modelo": "Random Forest",
+          "MAE": 2.9338339559689395,
+          "RMSE": 4.046451484220525,
+          "R2": 0.9885957713538762,
+          "params": { "max_depth": 20, "min_samples_leaf": 1, "n_estimators": 500 }
+        },
+        {
+          "modelo": "Gradient Boosting",
+          "MAE": 2.719647746464476,
+          "RMSE": 3.7971994250188703,
+          "R2": 0.9899574488251401,
+          "params": { "learning_rate": 0.1, "max_depth": 3, "n_estimators": 200 }
+        }
+      ],
+      "validacion_cruzada": [
+        {
+          "modelo": "Regresión lineal",
+          "MAE": 3.22350611233051,
+          "RMSE": 4.776992592872628,
+          "R2": 0.9867062908811643,
+          "params": null
+        },
+        {
+          "modelo": "Ridge",
+          "MAE": 3.2234891829392596,
+          "RMSE": 4.7765813611917824,
+          "R2": 0.986708501063166,
+          "params": null
+        },
+        {
+          "modelo": "Random Forest",
+          "MAE": 3.2170173968901397,
+          "RMSE": 4.812055648693166,
+          "R2": 0.9863891905026205,
+          "params": null
+        },
+        {
+          "modelo": "Gradient Boosting",
+          "MAE": 3.1017567070302112,
+          "RMSE": 4.568580526333389,
+          "R2": 0.9877458198165054,
+          "params": null
+        }
+      ],
+      "gradiente": {
+        "final": { "0.01": 21.03072686715894, "0.1": 20.77037814695669, "0.5": null },
+        "iter_diverge": { "0.01": null, "0.1": null, "0.5": 345 },
+        "mse_ne": 20.77035332285727,
+        "dif_max_theta": 0.04095377221166174,
+        "iter_converge_0.1": 1680,
+        "n_parametros": 33
+      }
+    },
+    {
+      "corrida": 1,
+      "esquema": "B",
+      "descripcion": "Nivel del consumo · prueba temporal 2026",
+      "entrenamiento": 858,
+      "prueba": 780,
+      "prueba_metricas": [
+        {
+          "modelo": "Ingenuo (mes anterior)",
+          "MAE": 4.292709056828281,
+          "RMSE": 6.6105796825103385,
+          "R2": 0.9768086147559187,
+          "params": null
+        },
+        {
+          "modelo": "Ingenuo estacional (mismo mes del año anterior)",
+          "MAE": 9.051989562910531,
+          "RMSE": 11.71514069498571,
+          "R2": 0.9271645817161364,
+          "params": null
+        },
+        {
+          "modelo": "Ingenuo estacional ajustado",
+          "MAE": 3.8921657707180586,
+          "RMSE": 5.443766201887434,
+          "R2": 0.9842729766679089,
+          "params": null
+        },
+        {
+          "modelo": "Regresión lineal (ecuación normal)",
+          "MAE": 5.773274024381304,
+          "RMSE": 7.551922711455563,
+          "R2": 0.9697334670919376,
+          "params": null
+        },
+        {
+          "modelo": "Regresión lineal (gradiente descendiente)",
+          "MAE": 5.772002695300716,
+          "RMSE": 7.5505420133201335,
+          "R2": 0.9697445331812151,
+          "params": { "lr": 0.1, "epochs": 3000 }
+        },
+        {
+          "modelo": "Ridge",
+          "MAE": 5.538905057952314,
+          "RMSE": 7.245702011845304,
+          "R2": 0.9721382404664695,
+          "params": { "alpha": 1 }
+        },
+        {
+          "modelo": "Random Forest",
+          "MAE": 5.960417814071609,
+          "RMSE": 8.408685270592088,
+          "R2": 0.9624764606027381,
+          "params": { "max_depth": null, "min_samples_leaf": 1, "n_estimators": 500 }
+        },
+        {
+          "modelo": "Gradient Boosting",
+          "MAE": 5.6931916271968195,
+          "RMSE": 7.861326945033037,
+          "R2": 0.9672026074171136,
+          "params": { "learning_rate": 0.03, "max_depth": 3, "n_estimators": 500 }
+        }
+      ],
+      "validacion_cruzada": [
+        {
+          "modelo": "Regresión lineal",
+          "MAE": 2.3987205351912104,
+          "RMSE": 3.472567842997672,
+          "R2": 0.9910897538368839,
+          "params": null
+        },
+        {
+          "modelo": "Ridge",
+          "MAE": 2.393227190095968,
+          "RMSE": 3.4650752102332403,
+          "R2": 0.9911395035574632,
+          "params": null
+        },
+        {
+          "modelo": "Random Forest",
+          "MAE": 2.8141812657180223,
+          "RMSE": 4.25492150161633,
+          "R2": 0.9873684449794989,
+          "params": null
+        },
+        {
+          "modelo": "Gradient Boosting",
+          "MAE": 2.6724545128887494,
+          "RMSE": 4.056417169189321,
+          "R2": 0.9885262233819901,
+          "params": null
+        }
+      ],
+      "gradiente": {
+        "final": { "0.01": 11.082700836066818, "0.1": 10.903085561998827, "0.5": null },
+        "iter_diverge": { "0.01": null, "0.1": null, "0.5": 348 },
+        "mse_ne": 10.903082824147152,
+        "dif_max_theta": 0.014684871869956595,
+        "iter_converge_0.1": 1252,
+        "n_parametros": 32
+      }
+    },
+    {
+      "corrida": 2,
+      "esquema": "A",
+      "descripcion": "Variación logarítmica mensual · división aleatoria 80/20",
+      "entrenamiento": 1310,
+      "prueba": 328,
+      "prueba_metricas": [
+        {
+          "modelo": "Ingenuo (mes anterior)",
+          "MAE": 3.7634371233898305,
+          "RMSE": 5.373565862691899,
+          "R2": 0.979888595862468,
+          "params": null
+        },
+        {
+          "modelo": "Ingenuo estacional (mismo mes del año anterior)",
+          "MAE": 6.024630985910389,
+          "RMSE": 8.484550244288046,
+          "R2": 0.9498610895433977,
+          "params": null
+        },
+        {
+          "modelo": "Ingenuo estacional ajustado",
+          "MAE": 3.652062662140102,
+          "RMSE": 5.47023043424379,
+          "R2": 0.9791585234773422,
+          "params": null
+        },
+        {
+          "modelo": "Regresión lineal (ecuación normal)",
+          "MAE": 2.765850932160765,
+          "RMSE": 3.9882316646401814,
+          "R2": 0.9889215756830113,
+          "params": null
+        },
+        {
+          "modelo": "Regresión lineal (gradiente descendiente)",
+          "MAE": 2.7658508876715833,
+          "RMSE": 3.988232079796366,
+          "R2": 0.9889215733765873,
+          "params": { "lr": 0.1, "epochs": 3000 }
+        },
+        {
+          "modelo": "Ridge",
+          "MAE": 2.7471955949526605,
+          "RMSE": 3.993429805718435,
+          "R2": 0.9888926782938476,
+          "params": { "alpha": 10 }
+        },
+        {
+          "modelo": "Random Forest",
+          "MAE": 2.348582468208412,
+          "RMSE": 3.6836058065306405,
+          "R2": 0.9905493095509559,
+          "params": { "max_depth": null, "min_samples_leaf": 3, "n_estimators": 200 }
+        },
+        {
+          "modelo": "Gradient Boosting",
+          "MAE": 2.462658140392966,
+          "RMSE": 3.778395703606801,
+          "R2": 0.9900566639321104,
+          "params": { "learning_rate": 0.03, "max_depth": 2, "n_estimators": 500 }
+        }
+      ],
+      "validacion_cruzada": [
+        {
+          "modelo": "Regresión lineal",
+          "MAE": 3.0516542879811768,
+          "RMSE": 4.7562354289529285,
+          "R2": 0.9868349785395114,
+          "params": null
+        },
+        {
+          "modelo": "Ridge",
+          "MAE": 3.011999029678001,
+          "RMSE": 4.732989543265856,
+          "R2": 0.9869640390345882,
+          "params": null
+        },
+        {
+          "modelo": "Random Forest",
+          "MAE": 2.6086657430110214,
+          "RMSE": 4.009155562112261,
+          "R2": 0.990600001918045,
+          "params": null
+        },
+        {
+          "modelo": "Gradient Boosting",
+          "MAE": 2.7327454236301163,
+          "RMSE": 4.118810640732315,
+          "R2": 0.990107819590845,
+          "params": null
+        }
+      ],
+      "gradiente": {
+        "final": {
+          "0.01": 0.005255042226689638,
+          "0.1": 0.005246390386552443,
+          "0.5": 0.005246390386549965
+        },
+        "iter_diverge": { "0.01": null, "0.1": null, "0.5": null },
+        "mse_ne": 0.005246390386549964,
+        "dif_max_theta": 2.144197026043848e-7,
+        "iter_converge_0.1": 630,
+        "n_parametros": 32
+      }
+    },
+    {
+      "corrida": 2,
+      "esquema": "B",
+      "descripcion": "Variación logarítmica mensual · prueba temporal 2026",
+      "entrenamiento": 858,
+      "prueba": 780,
+      "prueba_metricas": [
+        {
+          "modelo": "Ingenuo (mes anterior)",
+          "MAE": 4.292709056828281,
+          "RMSE": 6.6105796825103385,
+          "R2": 0.9768086147559187,
+          "params": null
+        },
+        {
+          "modelo": "Ingenuo estacional (mismo mes del año anterior)",
+          "MAE": 9.051989562910531,
+          "RMSE": 11.71514069498571,
+          "R2": 0.9271645817161364,
+          "params": null
+        },
+        {
+          "modelo": "Ingenuo estacional ajustado",
+          "MAE": 3.8921657707180586,
+          "RMSE": 5.443766201887434,
+          "R2": 0.9842729766679089,
+          "params": null
+        },
+        {
+          "modelo": "Regresión lineal (ecuación normal)",
+          "MAE": 3.643445451186111,
+          "RMSE": 5.596315368504453,
+          "R2": 0.9833791985394169,
+          "params": null
+        },
+        {
+          "modelo": "Regresión lineal (gradiente descendiente)",
+          "MAE": 3.643445425843558,
+          "RMSE": 5.59631572576091,
+          "R2": 0.9833791964173461,
+          "params": { "lr": 0.1, "epochs": 3000 }
+        },
+        {
+          "modelo": "Ridge",
+          "MAE": 3.5548881534905625,
+          "RMSE": 5.527976855609086,
+          "R2": 0.983782644632374,
+          "params": { "alpha": 10 }
+        },
+        {
+          "modelo": "Random Forest",
+          "MAE": 3.1928799516176274,
+          "RMSE": 5.195885218091367,
+          "R2": 0.9856726226831806,
+          "params": { "max_depth": null, "min_samples_leaf": 3, "n_estimators": 500 }
+        },
+        {
+          "modelo": "Gradient Boosting",
+          "MAE": 3.4454010610579426,
+          "RMSE": 5.660173269570982,
+          "R2": 0.9829977243329516,
+          "params": { "learning_rate": 0.03, "max_depth": 4, "n_estimators": 500 }
+        }
+      ],
+      "validacion_cruzada": [
+        {
+          "modelo": "Regresión lineal",
+          "MAE": 2.7981565883324406,
+          "RMSE": 3.9939620673872804,
+          "R2": 0.9883908913269197,
+          "params": null
+        },
+        {
+          "modelo": "Ridge",
+          "MAE": 2.7547575868973704,
+          "RMSE": 3.9863120915237955,
+          "R2": 0.9884072410556339,
+          "params": null
+        },
+        {
+          "modelo": "Random Forest",
+          "MAE": 2.354042102836998,
+          "RMSE": 3.498137765331019,
+          "R2": 0.9910389428698705,
+          "params": null
+        },
+        {
+          "modelo": "Gradient Boosting",
+          "MAE": 2.507533427524476,
+          "RMSE": 3.7055061787686805,
+          "R2": 0.990144886420097,
+          "params": null
+        }
+      ],
+      "gradiente": {
+        "final": {
+          "0.01": 0.005577095618562331,
+          "0.1": 0.005563249018775902,
+          "0.5": 0.005563249018774621
+        },
+        "iter_diverge": { "0.01": null, "0.1": null, "0.5": null },
+        "mse_ne": 0.005563249018774623,
+        "dif_max_theta": 1.6272934123817695e-7,
+        "iter_converge_0.1": 674,
+        "n_parametros": 31
+      }
+    }
+  ],
+  "adoptado": "Random Forest",
+  "importancia": [
+    { "variable": "dias_ratio", "media": 1.0859198552788727, "sd": 0.067924022876798 },
+    { "variable": "dl_seas", "media": 0.6720442574760825, "sd": 0.06501085448969425 },
+    { "variable": "dl_prev", "media": 0.5032633392571366, "sd": 0.059905670273931316 },
+    { "variable": "mes", "media": 0.1381121278447731, "sd": 0.030264194546449144 },
+    { "variable": "p_cero_lag1", "media": 0.02372610310156289, "sd": 0.018061325340998375 },
+    { "variable": "grupo", "media": 0.017369381714086862, "sd": 0.008986438723221208 },
+    { "variable": "log_n", "media": 0.012163217382655734, "sd": 0.01249301851599976 },
+    { "variable": "PROV_N", "media": 0.006543613100179835, "sd": 0.010755892707313265 }
+  ],
+  "mae_por_grupo": {
+    "1": { "modelo": 2.157795790955109, "ingenuo": 2.072671388805489 },
+    "2": { "modelo": 2.826052054978625, "ingenuo": 3.878832572812046 },
+    "3": { "modelo": 5.12102121910579, "ingenuo": 7.578800808889322 }
+  },
+  "mae_por_periodo": {
+    "202601": { "modelo": 5.487159358803376, "ingenuo": 6.914608302743861 },
+    "202602": { "modelo": 3.275747347010104, "ingenuo": 3.9513499050131613 },
+    "202603": { "modelo": 3.8200938384100462, "ingenuo": 7.703646379429206 },
+    "202604": { "modelo": 3.6980979823110363, "ingenuo": 3.795347838182522 },
+    "202605": { "modelo": 2.362401610686375, "ingenuo": 2.7028083927745468 },
+    "202606": { "modelo": 3.234891402354935, "ingenuo": 3.7715324861733928 },
+    "202607": { "modelo": 2.408441284063921, "ingenuo": 2.9878471397398974 },
+    "202608": { "modelo": 2.476925438700709, "ingenuo": 2.610610654884268 },
+    "202609": { "modelo": 2.5109986853005943, "ingenuo": 3.2616300049782754 },
+    "202610": { "modelo": 2.6540425685351767, "ingenuo": 5.2277094643636834 }
+  },
+  "mape": { "modelo": 0.04651034027646549, "ingenuo": 0.05676630024257472 }
+}

@@ -1,0 +1,429 @@
+{
+  "ubigeo": "200208",
+  "distrito": "SAPILLICA",
+  "provincia": "AYABACA",
+  "departamento": "PIURA",
+  "grupo": 1,
+  "ultimo_periodo": "202610",
+  "ultimo_consumo": 30.393975903614457,
+  "suministros": 2089,
+  "serie": [
+    {
+      "periodo": "202401",
+      "consumo": 19.798540145985402,
+      "mediana": 12.0,
+      "suministros": 1793,
+      "activos": 1370,
+      "proporcion_cero": 0.23591745677635248,
+      "dias": 29.99442275515895,
+      "atipico": false
+    },
+    {
+      "periodo": "202402",
+      "consumo": 18.785564120532587,
+      "mediana": 12.0,
+      "suministros": 1795,
+      "activos": 1427,
+      "proporcion_cero": 0.20501392757660167,
+      "dias": 28.013370473537606,
+      "atipico": false
+    },
+    {
+      "periodo": "202403",
+      "consumo": 17.271356783919597,
+      "mediana": 11.0,
+      "suministros": 1797,
+      "activos": 1393,
+      "proporcion_cero": 0.224819143016138,
+      "dias": 29.006121313299943,
+      "atipico": false
+    },
+    {
+      "periodo": "202404",
+      "consumo": 22.577069096431284,
+      "mediana": 13.0,
+      "suministros": 1791,
+      "activos": 1317,
+      "proporcion_cero": 0.2646566164154104,
+      "dias": 29.772752652149638,
+      "atipico": false
+    },
+    {
+      "periodo": "202405",
+      "consumo": 20.687417218543047,
+      "mediana": 12.0,
+      "suministros": 1796,
+      "activos": 1510,
+      "proporcion_cero": 0.15924276169265034,
+      "dias": 29.241648106904233,
+      "atipico": false
+    },
+    {
+      "periodo": "202406",
+      "consumo": 19.258128732581287,
+      "mediana": 11.0,
+      "suministros": 1797,
+      "activos": 1507,
+      "proporcion_cero": 0.16138007790762382,
+      "dias": 29.0,
+      "atipico": false
+    },
+    {
+      "periodo": "202407",
+      "consumo": 19.21555252387449,
+      "mediana": 11.0,
+      "suministros": 1797,
+      "activos": 1466,
+      "proporcion_cero": 0.18419588202559822,
+      "dias": 30.96716750139121,
+      "atipico": false
+    },
+    {
+      "periodo": "202408",
+      "consumo": 20.813377926421406,
+      "mediana": 12.0,
+      "suministros": 1789,
+      "activos": 1495,
+      "proporcion_cero": 0.16433761878144215,
+      "dias": 30.019564002235885,
+      "atipico": false
+    },
+    {
+      "periodo": "202409",
+      "consumo": 21.092078537576167,
+      "mediana": 12.0,
+      "suministros": 1789,
+      "activos": 1477,
+      "proporcion_cero": 0.17439910564561206,
+      "dias": 29.759083286752375,
+      "atipico": false
+    },
+    {
+      "periodo": "202410",
+      "consumo": 21.100465735196273,
+      "mediana": 11.0,
+      "suministros": 1790,
+      "activos": 1503,
+      "proporcion_cero": 0.16033519553072625,
+      "dias": 29.241340782122904,
+      "atipico": false
+    },
+    {
+      "periodo": "202411",
+      "consumo": 21.24562913907285,
+      "mediana": 11.0,
+      "suministros": 1793,
+      "activos": 1510,
+      "proporcion_cero": 0.15783602900167318,
+      "dias": 29.0,
+      "atipico": false
+    },
+    {
+      "periodo": "202412",
+      "consumo": 24.344151453684923,
+      "mediana": 13.0,
+      "suministros": 1795,
+      "activos": 1479,
+      "proporcion_cero": 0.17604456824512535,
+      "dias": 30.0,
+      "atipico": false
+    },
+    {
+      "periodo": "202501",
+      "consumo": 22.006020066889633,
+      "mediana": 12.0,
+      "suministros": 1797,
+      "activos": 1495,
+      "proporcion_cero": 0.16805787423483584,
+      "dias": 30.0,
+      "atipico": false
+    },
+    {
+      "periodo": "202502",
+      "consumo": 51.09715672676838,
+      "mediana": 11.0,
+      "suministros": 1797,
+      "activos": 1442,
+      "proporcion_cero": 0.19755147468002227,
+      "dias": 27.0,
+      "atipico": true
+    },
+    {
+      "periodo": "202503",
+      "consumo": 28.42156229825694,
+      "mediana": 13.0,
+      "suministros": 1945,
+      "activos": 1549,
+      "proporcion_cero": 0.20359897172236505,
+      "dias": 29.780976863753214,
+      "atipico": true
+    },
+    {
+      "periodo": "202504",
+      "consumo": 29.069049061175047,
+      "mediana": 12.0,
+      "suministros": 2083,
+      "activos": 1651,
+      "proporcion_cero": 0.20739318290926548,
+      "dias": 29.211713874219875,
+      "atipico": false
+    },
+    {
+      "periodo": "202505",
+      "consumo": 26.935406698564595,
+      "mediana": 13.0,
+      "suministros": 2083,
+      "activos": 1672,
+      "proporcion_cero": 0.19731156985117618,
+      "dias": 29.011521843494958,
+      "atipico": false
+    },
+    {
+      "periodo": "202506",
+      "consumo": 26.088928150765607,
+      "mediana": 12.0,
+      "suministros": 2082,
+      "activos": 1698,
+      "proporcion_cero": 0.1844380403458213,
+      "dias": 29.776657060518733,
+      "atipico": false
+    },
+    {
+      "periodo": "202507",
+      "consumo": 23.55325443786982,
+      "mediana": 12.0,
+      "suministros": 2083,
+      "activos": 1690,
+      "proporcion_cero": 0.1886701872299568,
+      "dias": 29.229476716274604,
+      "atipico": false
+    },
+    {
+      "periodo": "202508",
+      "consumo": 23.148367952522253,
+      "mediana": 12.0,
+      "suministros": 2085,
+      "activos": 1685,
+      "proporcion_cero": 0.19184652278177458,
+      "dias": 29.99376498800959,
+      "atipico": false
+    },
+    {
+      "periodo": "202509",
+      "consumo": 24.798972015990863,
+      "mediana": 12.0,
+      "suministros": 2088,
+      "activos": 1751,
+      "proporcion_cero": 0.1613984674329502,
+      "dias": 29.776819923371647,
+      "atipico": false
+    },
+    {
+      "periodo": "202510",
+      "consumo": 23.06573033707865,
+      "mediana": 11.0,
+      "suministros": 2089,
+      "activos": 1780,
+      "proporcion_cero": 0.147917663954045,
+      "dias": 29.223073240785066,
+      "atipico": false
+    },
+    {
+      "periodo": "202511",
+      "consumo": 23.592548787699585,
+      "mediana": 12.0,
+      "suministros": 2089,
+      "activos": 1691,
+      "proporcion_cero": 0.19052178075634274,
+      "dias": 30.776448061273335,
+      "atipico": false
+    },
+    {
+      "periodo": "202512",
+      "consumo": 24.454913294797688,
+      "mediana": 13.0,
+      "suministros": 2092,
+      "activos": 1730,
+      "proporcion_cero": 0.17304015296367112,
+      "dias": 29.21223709369025,
+      "atipico": false
+    },
+    {
+      "periodo": "202601",
+      "consumo": 23.283734939759036,
+      "mediana": 12.0,
+      "suministros": 2096,
+      "activos": 1660,
+      "proporcion_cero": 0.20801526717557253,
+      "dias": 30.01145038167939,
+      "atipico": false
+    },
+    {
+      "periodo": "202602",
+      "consumo": 22.009546539379475,
+      "mediana": 12.0,
+      "suministros": 2096,
+      "activos": 1676,
+      "proporcion_cero": 0.20038167938931298,
+      "dias": 27.0,
+      "atipico": true
+    },
+    {
+      "periodo": "202603",
+      "consumo": 23.51786795881284,
+      "mediana": 13.0,
+      "suministros": 2097,
+      "activos": 1651,
+      "proporcion_cero": 0.21268478779208394,
+      "dias": 29.77587029089175,
+      "atipico": false
+    },
+    {
+      "periodo": "202604",
+      "consumo": 28.19109717868339,
+      "mediana": 15.0,
+      "suministros": 2088,
+      "activos": 1595,
+      "proporcion_cero": 0.2361111111111111,
+      "dias": 29.22461685823755,
+      "atipico": false
+    },
+    {
+      "periodo": "202605",
+      "consumo": 26.609933373712902,
+      "mediana": 14.0,
+      "suministros": 2088,
+      "activos": 1651,
+      "proporcion_cero": 0.2092911877394636,
+      "dias": 29.0,
+      "atipico": false
+    },
+    {
+      "periodo": "202606",
+      "consumo": 26.1408276714021,
+      "mediana": 13.0,
+      "suministros": 2087,
+      "activos": 1619,
+      "proporcion_cero": 0.2242453282223287,
+      "dias": 29.763775754671776,
+      "atipico": false
+    },
+    {
+      "periodo": "202607",
+      "consumo": 25.970419198055893,
+      "mediana": 14.0,
+      "suministros": 2088,
+      "activos": 1646,
+      "proporcion_cero": 0.21168582375478928,
+      "dias": 30.22461685823755,
+      "atipico": false
+    },
+    {
+      "periodo": "202608",
+      "consumo": 26.701149425287355,
+      "mediana": 14.0,
+      "suministros": 2091,
+      "activos": 1653,
+      "proporcion_cero": 0.20946915351506457,
+      "dias": 29.0,
+      "atipico": false
+    },
+    {
+      "periodo": "202609",
+      "consumo": 27.020274299344067,
+      "mediana": 14.0,
+      "suministros": 2093,
+      "activos": 1677,
+      "proporcion_cero": 0.19875776397515527,
+      "dias": 29.983277591973245,
+      "atipico": false
+    },
+    {
+      "periodo": "202610",
+      "consumo": 30.393975903614457,
+      "mediana": 16.0,
+      "suministros": 2089,
+      "activos": 1660,
+      "proporcion_cero": 0.20536141694590712,
+      "dias": 29.01675442795596,
+      "atipico": false
+    }
+  ],
+  "prueba_2026": [
+    {
+      "periodo": "202601",
+      "real": 23.283734939759036,
+      "pronostico": 23.585050221444966,
+      "ingenuo": 24.454913294797688
+    },
+    {
+      "periodo": "202602",
+      "real": 22.009546539379475,
+      "pronostico": 25.187095342009453,
+      "ingenuo": 23.283734939759036
+    },
+    {
+      "periodo": "202603",
+      "real": 23.51786795881284,
+      "pronostico": 22.45808730548393,
+      "ingenuo": 22.009546539379475
+    },
+    {
+      "periodo": "202604",
+      "real": 28.19109717868339,
+      "pronostico": 23.63029090956066,
+      "ingenuo": 23.51786795881284
+    },
+    {
+      "periodo": "202605",
+      "real": 26.609933373712902,
+      "pronostico": 25.092680832551626,
+      "ingenuo": 28.19109717868339
+    },
+    {
+      "periodo": "202606",
+      "real": 26.1408276714021,
+      "pronostico": 27.38485654125412,
+      "ingenuo": 26.609933373712902
+    },
+    {
+      "periodo": "202607",
+      "real": 25.970419198055893,
+      "pronostico": 26.248575351005258,
+      "ingenuo": 26.1408276714021
+    },
+    {
+      "periodo": "202608",
+      "real": 26.701149425287355,
+      "pronostico": 25.308769510109887,
+      "ingenuo": 25.970419198055893
+    },
+    {
+      "periodo": "202609",
+      "real": 27.020274299344067,
+      "pronostico": 27.745944522777346,
+      "ingenuo": 26.701149425287355
+    },
+    {
+      "periodo": "202610",
+      "real": 30.393975903614457,
+      "pronostico": 24.846853085754287,
+      "ingenuo": 27.020274299344067
+    }
+  ],
+  "pronostico": {
+    "ubigeo": "200208",
+    "distrito": "SAPILLICA",
+    "periodo": "202611",
+    "ultimo_periodo": "202610",
+    "ultimo_consumo": 30.393975903614457,
+    "consumo": 30.708121668276046,
+    "variacion": 0.010335790409843337,
+    "dias_ultimo": 29.01675442795596,
+    "dias_supuestos": 29.01675442795596,
+    "supuestos": [
+      "Los días facturados del mes pronosticado son los indicados o, si no se indican, los del último mes.",
+      "El número de suministros del mes pronosticado es el del último mes."
+    ]
+  }
+}

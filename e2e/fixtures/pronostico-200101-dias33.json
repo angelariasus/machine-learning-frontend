@@ -1,0 +1,15 @@
+{
+  "ubigeo": "200101",
+  "distrito": "PIURA",
+  "periodo": "202611",
+  "ultimo_periodo": "202610",
+  "ultimo_consumo": 189.29275053436223,
+  "consumo": 195.50738172791924,
+  "variacion": 0.0328307934456733,
+  "dias_ultimo": 30.395605271851185,
+  "dias_supuestos": 33.0,
+  "supuestos": [
+    "Los días facturados del mes pronosticado son los indicados o, si no se indican, los del último mes.",
+    "El número de suministros del mes pronosticado es el del último mes."
+  ]
+}
