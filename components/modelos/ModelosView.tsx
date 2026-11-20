@@ -1,0 +1,317 @@
+'use client';
+
+import { useState } from 'react';
+import { Cargando } from '@/components/Cargando';
+import { BarrasAgrupadas, BarrasHorizontales } from '@/components/graficos/Barras';
+import { UnPanel } from '@/components/layout/Paneles';
+import { Badge } from '@/components/ui/Badge';
+import { Card } from '@/components/ui/Card';
+import { Dato, Encabezado, Tabla } from '@/components/ui/Dato';
+import { GrupoTiles } from '@/components/ui/Tile';
+import { useModelos } from '@/hooks/useDatos';
+import { cn } from '@/lib/cn';
+import { MODELOS_INGENUOS, NOMBRE_VARIABLE } from '@/lib/constants';
+import { formatEntero, formatNumero, formatPct, formatPeriodo } from '@/lib/format';
+import type { Corrida, Metrica, Modelos } from '@/types/api';
+
+type Clave = '1A' | '1B' | '2A' | '2B';
+
+const OPCIONES: { valor: Clave; titulo: string; descripcion: string }[] = [
+  { valor: '2B', titulo: 'Corrida 2 · prueba 2026', descripcion: 'Variación mensual, esquema B' },
+  { valor: '1B', titulo: 'Corrida 1 · prueba 2026', descripcion: 'Nivel del consumo, esquema B' },
+  { valor: '2A', titulo: 'Corrida 2 · aleatoria', descripcion: 'Variación mensual, esquema A' },
+  { valor: '1A', titulo: 'Corrida 1 · aleatoria', descripcion: 'Nivel del consumo, esquema A' },
+];
+
+/** «{ n_estimators: 500, max_depth: null }» → «n_estimators = 500 · max_depth = None». */
+export function textoParametros(params: Metrica['params']): string {
+  if (!params) return '-';
+  return Object.entries(params)
+    .map(
+      ([k, v]) =>
+        `${k} = ${v === null ? 'None' : typeof v === 'number' ? formatNumero(v, Number.isInteger(v) ? 0 : 2) : v}`,
+    )
+    .join(' · ');
+}
+
+function TablaMetricas({ c, adoptado }: { c: Corrida; adoptado: string }) {
+  const mejorMae = Math.min(
+    ...c.prueba_metricas
+      .filter((m) => !MODELOS_INGENUOS.includes(m.modelo as never))
+      .map((m) => m.MAE),
+  );
+  const ingenuo = c.prueba_metricas.find((m) => m.modelo === MODELOS_INGENUOS[0]);
+  return (
+    <Tabla>
+      <thead>
+        <tr>
+          <th scope="col">Modelo</th>
+          <th scope="col" className="!text-right">
+            MAE (kWh)
+          </th>
+          <th scope="col" className="!text-right">
+            RMSE (kWh)
+          </th>
+          <th scope="col" className="!text-right">
+            R²
+          </th>
+          <th scope="col">Hiperparámetros</th>
+        </tr>
+      </thead>
+      <tbody>
+        {c.prueba_metricas.map((m) => {
+          const esIngenuo = MODELOS_INGENUOS.includes(m.modelo as never);
+          const destaca = !esIngenuo && m.MAE === mejorMae;
+          return (
+            <tr key={m.modelo} className={cn(esIngenuo && 'text-ink-muted')}>
+              <td className="text-ink">
+                <span className="flex flex-wrap items-center gap-2">
+                  {m.modelo}
+                  {destaca ? <Badge tono="exito">Menor MAE</Badge> : null}
+                  {c.corrida === 2 && c.esquema === 'B' && m.modelo === adoptado ? (
+                    <Badge tono="acento">Adoptado</Badge>
+                  ) : null}
+                </span>
+              </td>
+              <td
+                className={cn(
+                  'num text-right',
+                  ingenuo && !esIngenuo && m.MAE > ingenuo.MAE ? 'text-danger' : 'text-ink',
+                )}
+              >
+                {formatNumero(m.MAE, 2)}
+              </td>
+              <td className="num text-right text-ink">{formatNumero(m.RMSE, 2)}</td>
+              <td className="num text-right text-ink">{formatNumero(m.R2, 4)}</td>
+              <td className="text-xs text-ink-muted">{textoParametros(m.params)}</td>
+            </tr>
+          );
+        })}
+      </tbody>
+    </Tabla>
+  );
+}
+
+function Gradiente({ c }: { c: Corrida }) {
+  const g = c.gradiente;
+  const tasas = Object.keys(g.final).sort((a, b) => Number(a) - Number(b));
+  return (
+    <Card titulo="Gradiente descendiente frente a la ecuación normal">
+      <Tabla>
+        <thead>
+          <tr>
+            <th scope="col">Tasa de aprendizaje α</th>
+            <th scope="col" className="!text-right">
+              Costo final J(θ)
+            </th>
+            <th scope="col">Resultado (3000 iteraciones)</th>
+          </tr>
+        </thead>
+        <tbody>
+          {tasas.map((t) => {
+            const diverge = g.iter_diverge[t];
+            const final = g.final[t];
+            return (
+              <tr key={t}>
+                <td className="num text-ink">{formatNumero(Number(t), t === '0.01' ? 2 : 1)}</td>
+                <td className="num text-right text-ink">
+                  {final === null ? '-' : formatNumero(final, c.corrida === 1 ? 3 : 6)}
+                </td>
+                <td className={diverge ? 'text-danger' : 'text-ink-muted'}>
+                  {diverge ? `Diverge en la iteración ${formatEntero(diverge)}` : 'Converge'}
+                </td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </Tabla>
+      <p className="mt-2 text-xs text-ink-faint">
+        Ecuación normal: J(θ) = {formatNumero(g.mse_ne, c.corrida === 1 ? 3 : 6)} con{' '}
+        {g.n_parametros} parámetros. Con α = 0,1 el costo llega a ese valor en la iteración{' '}
+        {g['iter_converge_0.1'] === null ? '-' : formatEntero(g['iter_converge_0.1'])}; la mayor
+        diferencia entre los parámetros de ambos métodos es {formatNumero(g.dif_max_theta, 4)}.
+      </p>
+    </Card>
+  );
+}
+
+function Contenido({ m }: { m: Modelos }) {
+  const [clave, setClave] = useState<Clave>('2B');
+  const corrida = (k: Clave) => m.corridas.find((c) => `${c.corrida}${c.esquema}` === k) as Corrida;
+  const c = corrida(clave);
+  const c1b = corrida('1B');
+  const c2b = corrida('2B');
+  const nombres = [
+    'Ingenuo (mes anterior)',
+    'Ingenuo estacional ajustado',
+    'Regresión lineal (gradiente descendiente)',
+    'Ridge',
+    'Random Forest',
+    'Gradient Boosting',
+  ];
+  const corto: Record<string, string> = {
+    'Ingenuo (mes anterior)': 'Ingenuo',
+    'Ingenuo estacional ajustado': 'Estac. ajust.',
+    'Regresión lineal (gradiente descendiente)': 'Lineal (GD)',
+  };
+  const mae = (co: Corrida, n: string) => co.prueba_metricas.find((x) => x.modelo === n)?.MAE ?? 0;
+  const comparacion = nombres.map((n) => ({
+    etiqueta: corto[n] ?? n,
+    c1: mae(c1b, n),
+    c2: mae(c2b, n),
+  }));
+  const porMes = Object.entries(m.mae_por_periodo)
+    .sort(([a], [b]) => a.localeCompare(b))
+    .map(([p, v]) => ({
+      etiqueta: formatPeriodo(p).slice(0, 3),
+      modelo: v.modelo,
+      ingenuo: v.ingenuo,
+    }));
+  const porGrupo = Object.entries(m.mae_por_grupo).map(([g, v]) => ({
+    etiqueta: `Grupo ${g}`,
+    modelo: v.modelo,
+    ingenuo: v.ingenuo,
+  }));
+  const maeAdoptado = mae(c2b, m.adoptado);
+  const maeIngenuo = mae(c2b, MODELOS_INGENUOS[0]);
+  const maeAjustado = mae(c2b, 'Ingenuo estacional ajustado');
+  const colores = [
+    { clave: 'modelo', nombre: m.adoptado, color: 'rgb(var(--curva-1))' },
+    { clave: 'ingenuo', nombre: 'Ingenuo (mes anterior)', color: 'rgb(var(--danger))' },
+  ];
+
+  return (
+    <div className="space-y-4">
+      <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+        <Dato
+          etiqueta={`MAE del ${m.adoptado} (corrida 2, 2026)`}
+          valor={`${formatNumero(maeAdoptado, 2)} kWh`}
+          nota={`RMSE ${formatNumero(c2b.prueba_metricas.find((x) => x.modelo === m.adoptado)?.RMSE ?? 0, 2)} kWh`}
+        />
+        <Dato
+          etiqueta="Frente al ingenuo (mes anterior)"
+          valor={`−${formatPct(1 - maeAdoptado / maeIngenuo)}`}
+          nota={`MAE del ingenuo: ${formatNumero(maeIngenuo, 2)} kWh`}
+        />
+        <Dato
+          etiqueta="Frente al ingenuo estacional ajustado"
+          valor={`−${formatPct(1 - maeAdoptado / maeAjustado)}`}
+          nota={`MAE: ${formatNumero(maeAjustado, 2)} kWh`}
+        />
+        <Dato
+          etiqueta="Error porcentual absoluto medio"
+          valor={formatPct(m.mape.modelo, 2)}
+          nota={`Ingenuo: ${formatPct(m.mape.ingenuo, 2)}`}
+        />
+      </div>
+
+      <Card titulo="MAE en la prueba temporal 2026: nivel frente a variación mensual" aparecer>
+        <BarrasAgrupadas
+          datos={comparacion}
+          series={[
+            { clave: 'c1', nombre: 'Corrida 1: nivel', color: 'rgb(var(--curva-5))' },
+            { clave: 'c2', nombre: 'Corrida 2: variación mensual', color: 'rgb(var(--curva-1))' },
+          ]}
+          valores
+          alto={280}
+        />
+        <p className="mt-2 text-xs text-ink-faint">
+          Al pronosticar el nivel, ningún modelo supera al ingenuo en 2026 porque el consumo de 2026
+          subió frente a 2025. Al pronosticar la variación respecto del mes anterior, todos lo
+          superan.
+        </p>
+      </Card>
+
+      <section className="space-y-3">
+        <GrupoTiles
+          etiqueta="Corrida y esquema de validación"
+          opciones={OPCIONES}
+          valor={clave}
+          onChange={setClave}
+          className="sm:grid-cols-2 xl:grid-cols-4"
+        />
+        <Card titulo={`${c.descripcion}`}>
+          <p className="mb-3 text-xs text-ink-faint">
+            {formatEntero(c.entrenamiento)} distrito-meses de entrenamiento y{' '}
+            {formatEntero(c.prueba)} de prueba. En rojo, los MAE peores que el ingenuo.
+          </p>
+          <TablaMetricas c={c} adoptado={m.adoptado} />
+        </Card>
+        <div className="grid gap-4 lg:grid-cols-2">
+          <Card titulo="Validación cruzada k = 5 (entrenamiento)">
+            <Tabla>
+              <thead>
+                <tr>
+                  <th scope="col">Modelo</th>
+                  <th scope="col" className="!text-right">
+                    MAE
+                  </th>
+                  <th scope="col" className="!text-right">
+                    RMSE
+                  </th>
+                  <th scope="col" className="!text-right">
+                    R²
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                {c.validacion_cruzada.map((x) => (
+                  <tr key={x.modelo}>
+                    <td className="text-ink">{x.modelo}</td>
+                    <td className="num text-right text-ink">{formatNumero(x.MAE, 2)}</td>
+                    <td className="num text-right text-ink">{formatNumero(x.RMSE, 2)}</td>
+                    <td className="num text-right text-ink">{formatNumero(x.R2, 4)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </Tabla>
+            <p className="mt-2 text-xs text-ink-faint">
+              Promedio de las 5 particiones, con los hiperparámetros por defecto (Ridge con el α
+              elegido). Métricas en kWh.
+            </p>
+          </Card>
+          <Gradiente c={c} />
+        </div>
+      </section>
+
+      <div className="grid gap-4 lg:grid-cols-2">
+        <Card titulo={`Importancia por permutación (${m.adoptado}, corrida 2)`}>
+          <BarrasHorizontales
+            datos={m.importancia.map((v) => ({
+              etiqueta: NOMBRE_VARIABLE[v.variable] ?? v.variable,
+              valor: v.media,
+              error: v.sd,
+            }))}
+            color="rgb(var(--curva-1))"
+            alto={300}
+          />
+          <p className="mt-2 text-xs text-ink-faint">
+            Aumento del MAE en la prueba 2026 al permutar al azar cada variable (20 repeticiones; la
+            barra fina es la desviación estándar).
+          </p>
+        </Card>
+        <Card titulo="MAE por grupo k-means (prueba 2026)">
+          <BarrasAgrupadas datos={porGrupo} series={colores} valores alto={300} />
+        </Card>
+      </div>
+
+      <Card titulo="MAE por mes (prueba 2026)">
+        <BarrasAgrupadas datos={porMes} series={colores} alto={260} />
+      </Card>
+    </div>
+  );
+}
+
+export function ModelosView() {
+  const modelos = useModelos();
+  return (
+    <UnPanel ancho="max-w-6xl">
+      <Encabezado titulo="Modelos supervisados y validación">
+        Regresión lineal (ecuación normal y gradiente descendiente), Ridge, Random Forest y Gradient
+        Boosting frente a pronósticos ingenuos, con dos formulaciones del objetivo y dos esquemas de
+        validación.
+      </Encabezado>
+      <Cargando consulta={modelos}>{(m) => <Contenido m={m} />}</Cargando>
+    </UnPanel>
+  );
+}
