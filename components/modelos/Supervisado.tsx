@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import { useState } from 'react';
 import { Cargando } from '@/components/Cargando';
 import { BarrasAgrupadas, BarrasHorizontales } from '@/components/graficos/Barras';
@@ -247,12 +248,47 @@ function Bootstrap({ m }: { m: Modelos }) {
   );
 }
 
-function Contenido({ m }: { m: Modelos }) {
-  const [clave, setClave] = useState<Clave>('2B');
-  const corrida = (k: Clave) => m.corridas.find((c) => `${c.corrida}${c.esquema}` === k) as Corrida;
-  const c = corrida(clave);
-  const c1b = corrida('1B');
-  const c2b = corrida('2B');
+const corridaDe = (m: Modelos, k: Clave) =>
+  m.corridas.find((c) => `${c.corrida}${c.esquema}` === k) as Corrida;
+const maeDe = (co: Corrida, n: string) => co.prueba_metricas.find((x) => x.modelo === n)?.MAE ?? 0;
+
+/** Cifras del modelo adoptado frente a los ingenuos (corrida 2, prueba 2026). */
+function Indicadores({ m }: { m: Modelos }) {
+  const c2b = corridaDe(m, '2B');
+  const maeAdoptado = maeDe(c2b, m.adoptado);
+  const maeIngenuo = maeDe(c2b, MODELOS_INGENUOS[0]);
+  const maeAjustado = maeDe(c2b, 'Ingenuo estacional ajustado');
+  return (
+    <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+      <Dato
+        etiqueta={`MAE del ${m.adoptado} (corrida 2, 2026)`}
+        valor={`${formatNumero(maeAdoptado, 2)} kWh`}
+        nota={`RMSE ${formatNumero(c2b.prueba_metricas.find((x) => x.modelo === m.adoptado)?.RMSE ?? 0, 2)} kWh`}
+      />
+      <Dato
+        etiqueta="Frente al ingenuo (mes anterior)"
+        valor={`−${formatPct(1 - maeAdoptado / maeIngenuo)}`}
+        nota={`MAE del ingenuo: ${formatNumero(maeIngenuo, 2)} kWh`}
+      />
+      <Dato
+        etiqueta="Frente al ingenuo estacional ajustado"
+        valor={`−${formatPct(1 - maeAdoptado / maeAjustado)}`}
+        nota={`MAE: ${formatNumero(maeAjustado, 2)} kWh`}
+      />
+      <Dato
+        etiqueta="Error porcentual absoluto medio"
+        valor={formatPct(m.mape.modelo, 2)}
+        nota={`Ingenuo: ${formatPct(m.mape.ingenuo, 2)}`}
+      />
+    </div>
+  );
+}
+
+/** Comparación de los once modelos en la prueba 2026 y bootstrap del adoptado. */
+function Comparacion({ m }: { m: Modelos }) {
+  const c1b = corridaDe(m, '1B');
+  const c2b = corridaDe(m, '2B');
+  const maeIngenuo = maeDe(c2b, MODELOS_INGENUOS[0]);
   // Todos los modelos menos el ingenuo estacional simple (MAE 9) y la ecuación normal, que da lo
   // mismo que el gradiente descendiente; ordenados de menor a mayor MAE en la corrida 2.
   const omitidos = [
@@ -264,61 +300,18 @@ function Contenido({ m }: { m: Modelos }) {
     'Ingenuo estacional ajustado': 'Ingenuo estac. ajustado',
     'Regresión lineal (gradiente descendiente)': 'Regresión lineal (GD)',
   };
-  const mae = (co: Corrida, n: string) => co.prueba_metricas.find((x) => x.modelo === n)?.MAE ?? 0;
   const comparacion = c2b.prueba_metricas
     .map((x) => x.modelo)
     .filter((n) => !omitidos.includes(n))
-    .sort((a, b) => mae(c2b, a) - mae(c2b, b))
+    .sort((a, b) => maeDe(c2b, a) - maeDe(c2b, b))
     .map((n) => ({
       etiqueta: `${corto[n] ?? n}${n === m.adoptado ? ' ★' : ''}`,
-      c1: mae(c1b, n),
-      c2: mae(c2b, n),
+      c1: maeDe(c1b, n),
+      c2: maeDe(c2b, n),
     }));
-  const porMes = Object.entries(m.mae_por_periodo)
-    .sort(([a], [b]) => a.localeCompare(b))
-    .map(([p, v]) => ({
-      etiqueta: formatPeriodo(p).slice(0, 3),
-      modelo: v.modelo,
-      ingenuo: v.ingenuo,
-    }));
-  const porGrupo = Object.entries(m.mae_por_grupo).map(([g, v]) => ({
-    etiqueta: `Grupo ${g}`,
-    modelo: v.modelo,
-    ingenuo: v.ingenuo,
-  }));
-  const maeAdoptado = mae(c2b, m.adoptado);
-  const maeIngenuo = mae(c2b, MODELOS_INGENUOS[0]);
-  const maeAjustado = mae(c2b, 'Ingenuo estacional ajustado');
-  const colores = [
-    { clave: 'modelo', nombre: m.adoptado, color: 'rgb(var(--curva-1))' },
-    { clave: 'ingenuo', nombre: 'Ingenuo (mes anterior)', color: 'rgb(var(--danger))' },
-  ];
-
   return (
     <div className="space-y-4">
-      <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
-        <Dato
-          etiqueta={`MAE del ${m.adoptado} (corrida 2, 2026)`}
-          valor={`${formatNumero(maeAdoptado, 2)} kWh`}
-          nota={`RMSE ${formatNumero(c2b.prueba_metricas.find((x) => x.modelo === m.adoptado)?.RMSE ?? 0, 2)} kWh`}
-        />
-        <Dato
-          etiqueta="Frente al ingenuo (mes anterior)"
-          valor={`−${formatPct(1 - maeAdoptado / maeIngenuo)}`}
-          nota={`MAE del ingenuo: ${formatNumero(maeIngenuo, 2)} kWh`}
-        />
-        <Dato
-          etiqueta="Frente al ingenuo estacional ajustado"
-          valor={`−${formatPct(1 - maeAdoptado / maeAjustado)}`}
-          nota={`MAE: ${formatNumero(maeAjustado, 2)} kWh`}
-        />
-        <Dato
-          etiqueta="Error porcentual absoluto medio"
-          valor={formatPct(m.mape.modelo, 2)}
-          nota={`Ingenuo: ${formatPct(m.mape.ingenuo, 2)}`}
-        />
-      </div>
-
+      <Indicadores m={m} />
       <Card titulo="MAE en la prueba temporal 2026: nivel frente a variación mensual" aparecer>
         <BarrasAgrupadas
           datos={comparacion}
@@ -336,66 +329,100 @@ function Contenido({ m }: { m: Modelos }) {
           Ordenados por el MAE de la corrida 2; ★ marca el modelo adoptado y la línea roja, el MAE
           del ingenuo. Al pronosticar el nivel, ningún modelo supera al ingenuo en 2026 porque el
           consumo de 2026 subió frente a 2025. Al pronosticar la variación respecto del mes
-          anterior, todos lo superan.
+          anterior, todos lo superan. El detalle de cada corrida está en{' '}
+          <Link href="/supervisado/corridas" className="text-accent hover:underline">
+            Corridas y validación
+          </Link>
+          .
         </p>
       </Card>
-
-      <section className="space-y-3">
-        <GrupoTiles
-          etiqueta="Corrida y esquema de validación"
-          opciones={OPCIONES}
-          valor={clave}
-          onChange={setClave}
-          className="sm:grid-cols-2 xl:grid-cols-4"
-        />
-        <Card titulo={`${c.descripcion}`}>
-          <p className="mb-3 text-xs text-ink-faint">
-            {formatEntero(c.entrenamiento)} distrito-meses de entrenamiento y{' '}
-            {formatEntero(c.prueba)} de prueba. En rojo, los MAE peores que el ingenuo.
-          </p>
-          <TablaMetricas c={c} adoptado={m.adoptado} />
-        </Card>
-        <div className="grid gap-4 lg:grid-cols-2">
-          <Card titulo="Validación cruzada k = 5 (entrenamiento)">
-            <Tabla>
-              <thead>
-                <tr>
-                  <th scope="col">Modelo</th>
-                  <th scope="col" className="!text-right">
-                    MAE
-                  </th>
-                  <th scope="col" className="!text-right">
-                    RMSE
-                  </th>
-                  <th scope="col" className="!text-right">
-                    R²
-                  </th>
-                </tr>
-              </thead>
-              <tbody>
-                {c.validacion_cruzada.map((x) => (
-                  <tr key={x.modelo}>
-                    <td className="text-ink">{x.modelo}</td>
-                    <td className="num text-right text-ink">{formatNumero(x.MAE, 2)}</td>
-                    <td className="num text-right text-ink">{formatNumero(x.RMSE, 2)}</td>
-                    <td className="num text-right text-ink">{formatNumero(x.R2, 4)}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </Tabla>
-            <p className="mt-2 text-xs text-ink-faint">
-              Promedio de las 5 particiones, con los hiperparámetros por defecto (Ridge y Lasso con
-              el α elegido). Métricas en kWh.
-            </p>
-          </Card>
-          <Gradiente c={c} />
-        </div>
-      </section>
-
       <Bootstrap m={m} />
+    </div>
+  );
+}
 
+/** Tablas de las cuatro combinaciones de corrida y esquema, validación cruzada y gradiente. */
+function Corridas({ m }: { m: Modelos }) {
+  const [clave, setClave] = useState<Clave>('2B');
+  const c = corridaDe(m, clave);
+  return (
+    <section className="space-y-3">
+      <GrupoTiles
+        etiqueta="Corrida y esquema de validación"
+        opciones={OPCIONES}
+        valor={clave}
+        onChange={setClave}
+        className="sm:grid-cols-2 xl:grid-cols-4"
+      />
+      <Card titulo={`${c.descripcion}`}>
+        <p className="mb-3 text-xs text-ink-faint">
+          {formatEntero(c.entrenamiento)} distrito-meses de entrenamiento y {formatEntero(c.prueba)}{' '}
+          de prueba. En rojo, los MAE peores que el ingenuo.
+        </p>
+        <TablaMetricas c={c} adoptado={m.adoptado} />
+      </Card>
+      <div className="grid gap-4 lg:grid-cols-2">
+        <Card titulo="Validación cruzada k = 5 (entrenamiento)">
+          <Tabla>
+            <thead>
+              <tr>
+                <th scope="col">Modelo</th>
+                <th scope="col" className="!text-right">
+                  MAE
+                </th>
+                <th scope="col" className="!text-right">
+                  RMSE
+                </th>
+                <th scope="col" className="!text-right">
+                  R²
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              {c.validacion_cruzada.map((x) => (
+                <tr key={x.modelo}>
+                  <td className="text-ink">{x.modelo}</td>
+                  <td className="num text-right text-ink">{formatNumero(x.MAE, 2)}</td>
+                  <td className="num text-right text-ink">{formatNumero(x.RMSE, 2)}</td>
+                  <td className="num text-right text-ink">{formatNumero(x.R2, 4)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </Tabla>
+          <p className="mt-2 text-xs text-ink-faint">
+            Promedio de las 5 particiones, con los hiperparámetros por defecto (Ridge y Lasso con el
+            α elegido). Métricas en kWh.
+          </p>
+        </Card>
+        <Gradiente c={c} />
+      </div>
+    </section>
+  );
+}
+
+/** Análisis del modelo adoptado en la prueba 2026. */
+function Adoptado({ m }: { m: Modelos }) {
+  const c2b = corridaDe(m, '2B');
+  const porMes = Object.entries(m.mae_por_periodo)
+    .sort(([a], [b]) => a.localeCompare(b))
+    .map(([p, v]) => ({
+      etiqueta: formatPeriodo(p).slice(0, 3),
+      modelo: v.modelo,
+      ingenuo: v.ingenuo,
+    }));
+  const porGrupo = Object.entries(m.mae_por_grupo).map(([g, v]) => ({
+    etiqueta: `Grupo ${g}`,
+    modelo: v.modelo,
+    ingenuo: v.ingenuo,
+  }));
+  const colores = [
+    { clave: 'modelo', nombre: m.adoptado, color: 'rgb(var(--curva-1))' },
+    { clave: 'ingenuo', nombre: 'Ingenuo (mes anterior)', color: 'rgb(var(--danger))' },
+  ];
+  return (
+    <div className="space-y-4">
+      <Indicadores m={m} />
       <RealPronostico m={m} metrica={c2b.prueba_metricas.find((x) => x.modelo === m.adoptado)} />
-
       <div className="grid gap-4 lg:grid-cols-2">
         <Card titulo={`Importancia por permutación (${m.adoptado}, corrida 2)`}>
           <BarrasHorizontales
@@ -416,7 +443,6 @@ function Contenido({ m }: { m: Modelos }) {
           <BarrasAgrupadas datos={porGrupo} series={colores} valores alto={300} />
         </Card>
       </div>
-
       <Card titulo="MAE por mes (prueba 2026)">
         <BarrasAgrupadas datos={porMes} series={colores} alto={260} />
       </Card>
@@ -424,17 +450,46 @@ function Contenido({ m }: { m: Modelos }) {
   );
 }
 
-export function ModelosView() {
+export function ComparacionView() {
   const modelos = useModelos();
   return (
     <UnPanel ancho="max-w-6xl">
-      <Encabezado titulo="Modelos supervisados y validación">
+      <Encabezado titulo="Comparación de modelos supervisados">
         Once modelos de regresión (regresión lineal por ecuación normal y por gradiente
         descendiente, Ridge, Lasso, árbol de decisión, KNN, SVR, red neuronal, Random Forest,
-        Gradient Boosting y XGBoost) frente a pronósticos ingenuos, con dos formulaciones del
-        objetivo y dos esquemas de validación.
+        Gradient Boosting y XGBoost) frente a pronósticos ingenuos en la prueba temporal de 2026, y
+        si la ventaja del modelo adoptado es significativa.
       </Encabezado>
-      <Cargando consulta={modelos}>{(m) => <Contenido m={m} />}</Cargando>
+      <Cargando consulta={modelos}>{(m) => <Comparacion m={m} />}</Cargando>
+    </UnPanel>
+  );
+}
+
+export function CorridasView() {
+  const modelos = useModelos();
+  return (
+    <UnPanel ancho="max-w-6xl">
+      <Encabezado titulo="Corridas y validación">
+        Dos formulaciones del objetivo (corrida 1: nivel del consumo; corrida 2: su variación
+        mensual), cada una validada de dos maneras (esquema A: división aleatoria 80/20 con
+        validación cruzada; esquema B: prueba temporal con 2026), y el estudio del gradiente
+        descendiente.
+      </Encabezado>
+      <Cargando consulta={modelos}>{(m) => <Corridas m={m} />}</Cargando>
+    </UnPanel>
+  );
+}
+
+export function AdoptadoView() {
+  const modelos = useModelos();
+  return (
+    <UnPanel ancho="max-w-6xl">
+      <Encabezado titulo="Modelo adoptado">
+        Cómo se comporta el modelo de la corrida 2 con menor MAE en los diez meses de 2026, que no
+        vio al entrenar: real frente a pronosticado, variables más influyentes y error por grupo de
+        distritos y por mes.
+      </Encabezado>
+      <Cargando consulta={modelos}>{(m) => <Adoptado m={m} />}</Cargando>
     </UnPanel>
   );
 }

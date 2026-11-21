@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { conteoMensual } from '@/components/atipicos/AtipicosView';
 import { filasSerie } from '@/components/distritos/DetalleDistrito';
-import { textoParametros } from '@/components/modelos/ModelosView';
+import { textoParametros } from '@/components/modelos/Supervisado';
 import {
   formatConMenos,
   formatEntero,
