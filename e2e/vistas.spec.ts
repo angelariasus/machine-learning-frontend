@@ -55,32 +55,74 @@ test('la vista de distritos busca, abre un distrito y ajusta los días facturado
   await expect(page.getByText('Feb 2025', { exact: false }).first()).toBeVisible();
 });
 
-test('grupos, atípicos y modelos cargan sus resultados', async ({ page }) => {
+test('el aprendizaje no supervisado muestra grupos, jerárquico, PCA y atípicos', async ({
+  page,
+}) => {
   await simularApi(page);
-  await page.goto('/grupos');
+  await page.goto('/no-supervisado');
+  await expect(page).toHaveURL(/\/no-supervisado\/grupos$/);
   await expect(page.getByText('k = 3: 0,587')).toBeVisible();
   await expect(page.getByRole('link', { name: 'Salitral (Morropon)' })).toBeVisible();
   await expect(page.getByText('Componente 1 (99,4 %)')).toBeVisible();
   await expect(page.getByText('68 de 78')).toBeVisible();
   await expect(page.getByText('0,646', { exact: false })).toBeVisible();
 
-  await page.goto('/atipicos');
-  await expect(page.getByText('0,837').first()).toBeVisible();
+  await page
+    .getByRole('navigation', { name: 'No supervisado' })
+    .getByRole('link', { name: 'Meses atípicos' })
+    .click();
+  await expect(page).toHaveURL(/\/no-supervisado\/atipicos$/);
   await expect(page.getByText('ε = 0,837')).toBeVisible();
   await expect(page.getByText('Variación interanual (log × 100)')).toBeVisible();
   await expect(page.getByRole('row', { name: /Sapillica Ayabaca Feb 2025/ })).toBeVisible();
+});
 
-  await page.goto('/modelos');
+test('el aprendizaje supervisado separa comparación, corridas y modelo adoptado', async ({
+  page,
+}) => {
+  await simularApi(page);
+  await page.goto('/supervisado');
+  await expect(page).toHaveURL(/\/supervisado\/comparacion$/);
   await expect(page.getByText('3,15 kWh').first()).toBeVisible();
-  await expect(page.getByText('Pronosticado (kWh)')).toBeVisible();
   await expect(page.getByRole('row', { name: /Random Forest .* Empate/ })).toBeVisible();
-  await expect(page.getByRole('row', { name: /Ingenuo \(mes anterior\) .* SVR mejor/ })).toBeVisible();
-  await expect(page.getByText('MAE 3,15 kWh; R² 0,986.', { exact: false })).toBeVisible();
+  await expect(
+    page.getByRole('row', { name: /Ingenuo \(mes anterior\) .* SVR mejor/ }),
+  ).toBeVisible();
+
+  await page
+    .getByRole('navigation', { name: 'Supervisado' })
+    .getByRole('link', { name: 'Corridas y validación' })
+    .click();
   await page.getByRole('radio', { name: /Corrida 1 · prueba 2026/ }).click();
   await expect(
     page.getByRole('heading', { name: 'Nivel del consumo · prueba temporal 2026' }),
   ).toBeVisible();
   await expect(page.getByText('Diverge en la iteración', { exact: false })).toBeVisible();
+
+  await page
+    .getByRole('navigation', { name: 'Supervisado' })
+    .getByRole('link', { name: 'Modelo adoptado' })
+    .click();
+  await expect(page.getByText('Pronosticado (kWh)')).toBeVisible();
+  await expect(page.getByText('MAE 3,15 kWh; R² 0,986.', { exact: false })).toBeVisible();
+});
+
+test('datos y redirecciones de la navegación anterior', async ({ page }) => {
+  await simularApi(page);
+  await page.goto('/datos');
+  await expect(
+    page.getByRole('heading', { level: 1, name: 'Datos y preprocesamiento' }),
+  ).toBeVisible();
+  await expect(page.getByText('17 766 272').first()).toBeVisible();
+  await expect(page.getByRole('cell', { name: 'Razón de días facturados' })).toBeVisible();
+  for (const [vieja, nueva] of [
+    ['/grupos', /\/no-supervisado\/grupos$/],
+    ['/modelos', /\/supervisado\/comparacion$/],
+    ['/acerca', /\/metodo$/],
+  ] as const) {
+    await page.goto(vieja);
+    await expect(page).toHaveURL(nueva);
+  }
 });
 
 test('un distrito inexistente muestra el error del backend', async ({ page }) => {
