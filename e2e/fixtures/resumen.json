@@ -57,8 +57,8 @@
   "limites_tukey_kwh": { "inferior": 0.22843361416701316, "superior": 10773.370674776017 },
   "distritos": 78,
   "celdas": 2652,
-  "modelo_adoptado": "Random Forest",
-  "mae_modelo": 3.1928799516176274,
+  "modelo_adoptado": "SVR",
+  "mae_modelo": 3.154596220689023,
   "mae_ingenuo": 4.292709056828281,
-  "mejora_frente_ingenuo": 0.256208629713954
+  "mejora_frente_ingenuo": 0.2651269445640386
 }

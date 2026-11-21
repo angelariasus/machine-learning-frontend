@@ -28,8 +28,8 @@ test('el panorama muestra las cifras del informe', async ({ page }) => {
   await simularApi(page);
   await page.goto('/');
   await expect(page.getByText('19 713 482').first()).toBeVisible();
-  await expect(page.getByText('MAE 3,19 kWh')).toBeVisible();
-  await expect(page.getByText('25,6 %')).toBeVisible();
+  await expect(page.getByText('MAE 3,15 kWh')).toBeVisible();
+  await expect(page.getByText('26,5 %')).toBeVisible();
   await expect(page.getByRole('link', { name: 'Sicchez' })).toBeVisible();
 });
 
@@ -39,12 +39,12 @@ test('la vista de distritos busca, abre un distrito y ajusta los días facturado
   await simularApi(page);
   await page.goto('/distritos');
   await expect(page.getByRole('heading', { level: 1, name: 'Piura' })).toBeVisible();
-  await expect(page.getByText('192,0')).toBeVisible();
+  await expect(page.getByText('189,8')).toBeVisible();
 
   const slider = page.getByRole('slider', { name: 'Días facturados supuestos' });
   await slider.focus();
   await slider.fill('33');
-  await expect(page.getByText('195,5')).toBeVisible();
+  await expect(page.getByText('200,4')).toBeVisible();
   await expect(page.getByText('33,0 días')).toBeVisible();
 
   await page.getByRole('searchbox', { name: 'Buscar distrito' }).fill('sapil');
@@ -61,6 +61,8 @@ test('grupos, atípicos y modelos cargan sus resultados', async ({ page }) => {
   await expect(page.getByText('k = 3: 0,587')).toBeVisible();
   await expect(page.getByRole('link', { name: 'Salitral (Morropon)' })).toBeVisible();
   await expect(page.getByText('Componente 1 (99,4 %)')).toBeVisible();
+  await expect(page.getByText('68 de 78')).toBeVisible();
+  await expect(page.getByText('0,646', { exact: false })).toBeVisible();
 
   await page.goto('/atipicos');
   await expect(page.getByText('0,837').first()).toBeVisible();
@@ -69,9 +71,11 @@ test('grupos, atípicos y modelos cargan sus resultados', async ({ page }) => {
   await expect(page.getByRole('row', { name: /Sapillica Ayabaca Feb 2025/ })).toBeVisible();
 
   await page.goto('/modelos');
-  await expect(page.getByText('3,19 kWh').first()).toBeVisible();
+  await expect(page.getByText('3,15 kWh').first()).toBeVisible();
   await expect(page.getByText('Pronosticado (kWh)')).toBeVisible();
-  await expect(page.getByText('MAE 3,19 kWh; R² 0,986.', { exact: false })).toBeVisible();
+  await expect(page.getByRole('row', { name: /Random Forest .* Empate/ })).toBeVisible();
+  await expect(page.getByRole('row', { name: /Ingenuo \(mes anterior\) .* SVR mejor/ })).toBeVisible();
+  await expect(page.getByText('MAE 3,15 kWh; R² 0,986.', { exact: false })).toBeVisible();
   await page.getByRole('radio', { name: /Corrida 1 · prueba 2026/ }).click();
   await expect(
     page.getByRole('heading', { name: 'Nivel del consumo · prueba temporal 2026' }),
