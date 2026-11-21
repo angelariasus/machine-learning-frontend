@@ -11,14 +11,14 @@ consume su API REST.
 
 ## Vistas
 
-| Ruta         | Contenido                                                                                                                                                                                                                                                                     |
-| ------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `/` Panorama | Cifras del conjunto de datos y del modelo adoptado; serie regional real frente al pronóstico de 2026; pasos del filtrado; mayores alzas y bajas pronosticadas para el mes siguiente                                                                                           |
-| `/distritos` | Búsqueda y filtro por grupo; para cada distrito, serie mensual con los meses atípicos, prueba temporal 2026 frente al ingenuo y pronóstico del mes siguiente con días facturados ajustables (`/distritos?ubigeo=200101`)                                                      |
-| `/grupos`    | k-means: codo, silueta, perfil mensual de cada grupo, distritos en el plano de componentes principales (PCA) y sus distritos                                                                                                                                                  |
-| `/atipicos`  | DBSCAN: parámetros, curva k-distancia, nube de distrito-meses con el ruido resaltado, atípicos por mes y tabla de distrito-meses marcados como ruido                                                                                                                          |
-| `/modelos`   | MAE de las corridas 1 y 2 en la prueba 2026; métricas, hiperparámetros y validación cruzada de cada corrida y esquema; gradiente descendiente frente a la ecuación normal; consumo real frente a pronosticado en 2026; importancia por permutación; error por grupo y por mes |
-| `/acerca`    | Problema, datos y privacidad, algoritmos con su respaldo y referencias en APA 7                                                                                                                                                                                               |
+| Ruta         | Contenido                                                                                                                                                                                                                                                                                                                                                                 |
+| ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `/` Panorama | Cifras del conjunto de datos y del modelo adoptado; serie regional real frente al pronóstico de 2026; pasos del filtrado; mayores alzas y bajas pronosticadas para el mes siguiente                                                                                                                                                                                       |
+| `/distritos` | Búsqueda y filtro por grupo; para cada distrito, serie mensual con los meses atípicos, prueba temporal 2026 frente al ingenuo y pronóstico del mes siguiente con días facturados ajustables (`/distritos?ubigeo=200101`)                                                                                                                                                  |
+| `/grupos`    | k-means: codo, silueta, perfil mensual de cada grupo, distritos en el plano de componentes principales (PCA), contraste con el agrupamiento jerárquico (dendrograma y coincidencias) y sus distritos                                                                                                                                                                      |
+| `/atipicos`  | DBSCAN: parámetros, curva k-distancia, nube de distrito-meses con el ruido resaltado, atípicos por mes y tabla de distrito-meses marcados como ruido                                                                                                                                                                                                                      |
+| `/modelos`   | MAE de los once modelos de regresión y los ingenuos en las corridas 1 y 2 (prueba 2026); métricas, hiperparámetros y validación cruzada de cada corrida y esquema; gradiente descendiente frente a la ecuación normal; bootstrap del modelo adoptado (SVR) frente a los demás; consumo real frente a pronosticado; importancia por permutación; error por grupo y por mes |
+| `/acerca`    | Problema, datos y privacidad, algoritmos con su respaldo y referencias en APA 7                                                                                                                                                                                                                                                                                           |
 
 ## Requisitos e instalación
 
@@ -51,7 +51,7 @@ interfaz lo avisa.
 app/                 Rutas (App Router)
 components/
   panorama/ distritos/ grupos/ atipicos/ modelos/   Vistas
-  graficos/          Serie mensual, barras, líneas y dispersión (Recharts)
+  graficos/          Serie mensual, barras, líneas y dispersión (Recharts) y dendrograma (SVG)
   layout/ ui/ icons/ Shell, componentes base y glifos
 hooks/               useDatos (React Query), useServidorDespertando
 lib/                 Cliente de la API, formato, constantes, estilos de gráficos y referencias
