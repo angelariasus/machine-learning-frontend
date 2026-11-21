@@ -7,6 +7,7 @@ import type {
   Grupos,
   HealthResponse,
   Modelos,
+  Predicciones,
   Pronostico,
   Regional,
   Resumen,
@@ -183,6 +184,9 @@ export const obtenerAtipicos = (signal?: AbortSignal) =>
 
 export const obtenerModelos = (signal?: AbortSignal) =>
   peticion<Modelos>('/api/modelos', { signal });
+
+export const obtenerPredicciones = (signal?: AbortSignal) =>
+  peticion<Predicciones>('/api/predicciones', { signal });
 
 export const obtenerRegional = (signal?: AbortSignal) =>
   peticion<Regional>('/api/regional', { signal });

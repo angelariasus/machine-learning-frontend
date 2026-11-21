@@ -209,6 +209,8 @@ export interface Metrica {
 }
 
 export interface Gradiente {
+  /** Costo J(θ) cada 10 iteraciones para cada tasa de aprendizaje (null tras divergir). */
+  curvas: Record<string, (number | null)[]>;
   final: Record<string, number | null>;
   iter_diverge: Record<string, number | null>;
   mse_ne: number;
@@ -245,6 +247,25 @@ export interface Modelos {
   real_vs_pronostico: PuntoRealPronostico[];
   /** Bootstrap por distrito de la diferencia de MAE del adoptado frente a cada modelo. */
   comparacion_adoptado: ComparacionAdoptado[];
+}
+
+export interface FilaPrediccion {
+  ubigeo: string;
+  distrito: string;
+  periodo: string;
+  grupo: number;
+  real: number;
+  /** Pronóstico ingenuo: consumo del mes anterior. */
+  ingenuo: number;
+}
+
+/** Pronósticos de la prueba temporal 2026 (corrida 2) de todos los modelos. */
+export interface Predicciones {
+  /** De menor a mayor MAE. */
+  modelos: string[];
+  filas: FilaPrediccion[];
+  /** Pronóstico de cada modelo, en el orden de `filas`. */
+  predicciones: Record<string, number[]>;
 }
 
 export interface ComparacionAdoptado {

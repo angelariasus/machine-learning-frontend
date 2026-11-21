@@ -7,6 +7,7 @@ import {
   obtenerDistritos,
   obtenerGrupos,
   obtenerModelos,
+  obtenerPredicciones,
   obtenerPronostico,
   obtenerPronosticos,
   obtenerRegional,
@@ -41,6 +42,13 @@ export const useAtipicos = () =>
 
 export const useModelos = () =>
   useQuery({ queryKey: ['modelos'], queryFn: ({ signal }) => obtenerModelos(signal), ...FIJO });
+
+export const usePredicciones = () =>
+  useQuery({
+    queryKey: ['predicciones'],
+    queryFn: ({ signal }) => obtenerPredicciones(signal),
+    ...FIJO,
+  });
 
 export const useRegional = () =>
   useQuery({ queryKey: ['regional'], queryFn: ({ signal }) => obtenerRegional(signal), ...FIJO });
