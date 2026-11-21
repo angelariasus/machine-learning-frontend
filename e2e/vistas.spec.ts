@@ -11,7 +11,15 @@ const fixture = (nombre: string) => readFileSync(path.join(__dirname, 'fixtures'
 const json = (nombre: string) => ({ contentType: 'application/json', body: fixture(nombre) });
 
 async function simularApi(page: Page) {
-  for (const nombre of ['resumen', 'distritos', 'grupos', 'atipicos', 'modelos', 'regional']) {
+  for (const nombre of [
+    'resumen',
+    'distritos',
+    'grupos',
+    'atipicos',
+    'modelos',
+    'regional',
+    'predicciones',
+  ]) {
     await page.route(`**/api/${nombre}`, (r) => r.fulfill(json(`${nombre}.json`)));
   }
   await page.route('**/api/pronostico', (r) => r.fulfill(json('pronostico.json')));
@@ -66,6 +74,8 @@ test('el aprendizaje no supervisado muestra grupos, jerárquico, PCA y atípicos
   await expect(page.getByText('Componente 1 (99,4 %)')).toBeVisible();
   await expect(page.getByText('68 de 78')).toBeVisible();
   await expect(page.getByText('0,646', { exact: false })).toBeVisible();
+  await page.getByRole('button', { name: 'Jerárquico', exact: true }).click();
+  await expect(page.getByText('Asignados distinto por cada método')).toBeVisible();
 
   await page
     .getByRole('navigation', { name: 'No supervisado' })
@@ -98,6 +108,15 @@ test('el aprendizaje supervisado separa comparación, corridas y modelo adoptado
     page.getByRole('heading', { name: 'Nivel del consumo · prueba temporal 2026' }),
   ).toBeVisible();
   await expect(page.getByText('Diverge en la iteración', { exact: false })).toBeVisible();
+  await expect(page.getByText('Ecuación normal', { exact: true })).toBeVisible();
+
+  await page
+    .getByRole('navigation', { name: 'Supervisado' })
+    .getByRole('link', { name: 'Modelo por modelo' })
+    .click();
+  await expect(page.getByText('Consumo real frente a pronosticado: SVR')).toBeVisible();
+  await page.getByRole('button', { name: /Árbol de decisión/ }).click();
+  await expect(page.getByText('3,71 kWh').first()).toBeVisible();
 
   await page
     .getByRole('navigation', { name: 'Supervisado' })

@@ -1,7 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import { conteoMensual } from '@/components/atipicos/AtipicosView';
 import { filasSerie } from '@/components/distritos/DetalleDistrito';
-import { textoParametros } from '@/components/modelos/Supervisado';
+import { INGENUO, pronosticosDe } from '@/components/modelos/PorModelo';
+import { potenciaDeDiez, textoParametros } from '@/components/modelos/Supervisado';
+import { maePor, metricas } from '@/lib/metricas';
+import modelos from '@/e2e/fixtures/modelos.json';
+import predicciones from '@/e2e/fixtures/predicciones.json';
 import {
   formatConMenos,
   formatEntero,
@@ -15,7 +19,7 @@ import {
 } from '@/lib/format';
 import atipicos from '@/e2e/fixtures/atipicos.json';
 import distrito from '@/e2e/fixtures/distrito-200101.json';
-import type { Atipicos, DistritoDetalle } from '@/types/api';
+import type { Atipicos, DistritoDetalle, Modelos, Predicciones } from '@/types/api';
 
 describe('formato', () => {
   it('usa coma decimal y espacio de miles desde 10 000', () => {
@@ -100,5 +104,40 @@ describe('hiperparámetros', () => {
       'max_depth = None · min_samples_leaf = 3 · n_estimators = 500',
     );
     expect(textoParametros({ learning_rate: 0.03 })).toBe('learning_rate = 0,03');
+  });
+});
+
+describe('métricas de cada modelo en el navegador', () => {
+  it('reproducen el MAE, RMSE y R² que calcula el backend', () => {
+    const p = predicciones as Predicciones;
+    const c2b = (modelos as Modelos).corridas.find((c) => c.corrida === 2 && c.esquema === 'B');
+    const real = p.filas.map((f) => f.real);
+    for (const nombre of [...p.modelos, INGENUO]) {
+      const ref = c2b?.prueba_metricas.find((x) => x.modelo === nombre);
+      const m = metricas(real, pronosticosDe(p, nombre));
+      expect(m.MAE).toBeCloseTo(ref?.MAE ?? NaN, 3);
+      expect(m.RMSE).toBeCloseTo(ref?.RMSE ?? NaN, 3);
+      expect(m.R2).toBeCloseTo(ref?.R2 ?? NaN, 4);
+    }
+  });
+
+  it('agrupa el MAE por mes igual que el backend para el modelo adoptado', () => {
+    const p = predicciones as Predicciones;
+    const m = modelos as Modelos;
+    const porMes = maePor(
+      p.filas,
+      (f) => f.real,
+      pronosticosDe(p, m.adoptado),
+      (f) => f.periodo,
+    );
+    for (const [periodo, v] of Object.entries(m.mae_por_periodo)) {
+      expect(porMes[periodo]).toBeCloseTo(v.modelo, 3);
+    }
+  });
+
+  it('escribe las marcas logarítmicas como potencias de diez', () => {
+    expect(potenciaDeDiez(1000)).toBe('10³');
+    expect(potenciaDeDiez(0.001)).toBe('10⁻³');
+    expect(potenciaDeDiez(1)).toBe('10⁰');
   });
 });
