@@ -90,7 +90,7 @@ export function Lineas({
             scale={escalaLog ? 'log' : 'auto'}
             domain={ticksY ? [ticksY[0], ticksY[ticksY.length - 1]] : ['auto', 'auto']}
             ticks={ticksY}
-            allowDataOverflow={false}
+            allowDataOverflow={Boolean(ticksY)}
             tickFormatter={formatoY ?? ((v: number) => formatNumero(v, v < 10 ? decimales : 0))}
             tick={estiloTick}
             tickLine={false}

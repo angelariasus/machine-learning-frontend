@@ -5,6 +5,7 @@ import { useState } from 'react';
 import { Cargando } from '@/components/Cargando';
 import { BarrasAgrupadas, BarrasHorizontales } from '@/components/graficos/Barras';
 import { Dispersion } from '@/components/graficos/Dispersion';
+import { Lineas } from '@/components/graficos/Lineas';
 import { UnPanel } from '@/components/layout/Paneles';
 import { Badge } from '@/components/ui/Badge';
 import { Card } from '@/components/ui/Card';
@@ -101,11 +102,108 @@ function TablaMetricas({ c, adoptado }: { c: Corrida; adoptado: string }) {
   );
 }
 
+const SUPERINDICE: Record<string, string> = {
+  '-': '⁻',
+  '0': '⁰',
+  '1': '¹',
+  '2': '²',
+  '3': '³',
+  '4': '⁴',
+  '5': '⁵',
+  '6': '⁶',
+  '7': '⁷',
+  '8': '⁸',
+  '9': '⁹',
+};
+
+/** 1000 → «10³», 0,001 → «10⁻³» (marcas de un eje logarítmico). */
+export function potenciaDeDiez(v: number): string {
+  const e = Math.round(Math.log10(v));
+  return `10${String(e)
+    .split('')
+    .map((ch) => SUPERINDICE[ch] ?? ch)
+    .join('')}`;
+}
+
+/** Marcas de un eje logarítmico entre `min` y `max`: 1, 2 y 5 por década, o solo potencias de 10. */
+export function marcasLog(min: number, max: number): number[] {
+  const todas: number[] = [];
+  for (let e = Math.floor(Math.log10(min)); e <= Math.ceil(Math.log10(max)); e++) {
+    for (const m of [1, 2, 5]) {
+      const v = Number((m * 10 ** e).toPrecision(6));
+      if (v >= min && v <= max) todas.push(v);
+    }
+  }
+  const potencias = todas.filter((v) => Number.isInteger(Math.log10(v)));
+  const ticks = todas.length > 7 && potencias.length >= 2 ? potencias : todas;
+  return [min, ...ticks.filter((v) => v > min && v < max), max];
+}
+
+/** Marca de un eje logarítmico: potencias de diez como «10³» y el resto como número. */
+function marcaLog(v: number): string {
+  if (Number.isInteger(Number(Math.log10(v).toFixed(9)))) return potenciaDeDiez(v);
+  return formatNumero(v, Math.max(0, -Math.floor(Math.log10(v))));
+}
+
+/** Costo J(θ) del gradiente descendiente por iteración, para cada tasa de aprendizaje. */
+function CurvaGradiente({ c }: { c: Corrida }) {
+  const g = c.gradiente;
+  const tasas = Object.keys(g.curvas).sort((a, b) => Number(a) - Number(b));
+  const n = Math.max(...tasas.map((t) => g.curvas[t].length));
+  const filas = Array.from({ length: n }, (_, i) => {
+    const fila: Record<string, string | number> = { it: i * 10 };
+    for (const t of tasas) {
+      const v = g.curvas[t][i];
+      if (v !== null && v !== undefined && v > 0) fila[`a${t}`] = v;
+    }
+    return fila;
+  });
+  // Dominio: del mínimo de la ecuación normal al costo inicial de las tasas que convergen, con
+  // marcas en 1, 2 y 5 por potencia de diez (solo potencias de diez si son muchas).
+  const convergen = tasas.filter((t) => g.iter_diverge[t] === null);
+  const valores = convergen.flatMap((t) => g.curvas[t].filter((v): v is number => v !== null));
+  const min = Math.min(g.mse_ne, ...valores) * 0.7;
+  const max = Math.max(...valores) * 1.3;
+  const ticks = marcasLog(min, max);
+  const colores: Record<string, string> = {
+    '0.01': 'rgb(var(--curva-5))',
+    '0.1': 'rgb(var(--curva-1))',
+    '0.5': 'rgb(var(--danger))',
+  };
+  return (
+    <Lineas
+      datos={filas}
+      x="it"
+      xNumerico
+      ticksX={[0, 500, 1000, 1500, 2000, 2500, 3000].filter((v) => v <= n * 10)}
+      formatoX={(v) => formatEntero(Number(v))}
+      etiquetaTooltip={(v) => `Iteración ${formatEntero(Number(v))}`}
+      escalaLog
+      ticksY={ticks}
+      formatoY={(v) => (v === ticks[0] || v === ticks[ticks.length - 1] ? '' : marcaLog(v))}
+      decimales={c.corrida === 1 ? 2 : 6}
+      marcadores={false}
+      lineaY={{ y: g.mse_ne, texto: 'Ecuación normal' }}
+      series={tasas.map((t) => ({
+        clave: `a${t}`,
+        nombre: `α = ${formatNumero(Number(t), t === '0.01' ? 2 : 1)}`,
+        color: colores[t] ?? 'rgb(var(--curva-2))',
+      }))}
+      alto={240}
+    />
+  );
+}
+
 function Gradiente({ c }: { c: Corrida }) {
   const g = c.gradiente;
   const tasas = Object.keys(g.final).sort((a, b) => Number(a) - Number(b));
   return (
     <Card titulo="Gradiente descendiente frente a la ecuación normal">
+      <CurvaGradiente c={c} />
+      <p className="mb-3 mt-1 text-xs text-ink-faint">
+        Costo J(θ) (error cuadrático medio) en cada iteración, en escala logarítmica. Una curva que
+        se corta indica que el algoritmo divergió.
+      </p>
       <Tabla>
         <thead>
           <tr>
