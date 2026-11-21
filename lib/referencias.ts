@@ -2,14 +2,18 @@
  * Referencias en APA 7, las mismas del informe del grupo. «{i}…{/i}» marca la cursiva.
  */
 export const REFERENCIAS: string[] = [
+  'Altman, N. S. (1992). An introduction to kernel and nearest-neighbor nonparametric regression. {i}The American Statistician, 46{/i}(3), 175–185. https://doi.org/10.1080/00031305.1992.10475879',
   'Amasyali, K. y El-Gohary, N. M. (2018). A review of data-driven building energy consumption prediction studies. {i}Renewable and Sustainable Energy Reviews, 81{/i}, 1192–1205. https://doi.org/10.1016/j.rser.2017.04.095',
   'Arlot, S. y Celisse, A. (2010). A survey of cross-validation procedures for model selection. {i}Statistics Surveys, 4{/i}, 40–79. https://doi.org/10.1214/09-SS054',
   'Auffhammer, M. y Mansur, E. T. (2014). Measuring climatic impacts on energy consumption: A review of the empirical literature. {i}Energy Economics, 46{/i}, 522–530. https://doi.org/10.1016/j.eneco.2014.04.017',
   'Bergmeir, C., Hyndman, R. J. y Koo, B. (2018). A note on the validity of cross-validation for evaluating autoregressive time series prediction. {i}Computational Statistics & Data Analysis, 120{/i}, 70–83. https://doi.org/10.1016/j.csda.2017.11.003',
   'Bottou, L., Curtis, F. E. y Nocedal, J. (2018). Optimization methods for large-scale machine learning. {i}SIAM Review, 60{/i}(2), 223–311. https://doi.org/10.1137/16M1080173',
   'Breiman, L. (2001). Random forests. {i}Machine Learning, 45{/i}(1), 5–32. https://doi.org/10.1023/A:1010933404324',
+  'Breiman, L., Friedman, J. H., Olshen, R. A. y Stone, C. J. (2017). {i}Classification and regression trees{/i}. Routledge. https://doi.org/10.1201/9781315139470 (Trabajo original publicado en 1984)',
+  'Chen, T. y Guestrin, C. (2016). XGBoost: A scalable tree boosting system. En {i}Proceedings of the 22nd ACM SIGKDD International Conference on Knowledge Discovery and Data Mining{/i} (pp. 785–794). ACM. https://doi.org/10.1145/2939672.2939785',
   'Chicco, G. (2012). Overview and performance assessment of the clustering methods for electrical load pattern grouping. {i}Energy, 42{/i}(1), 68–80. https://doi.org/10.1016/j.energy.2011.12.031',
   'Congreso de la República del Perú. (2011, 3 de julio). {i}Ley N.° 29733, Ley de Protección de Datos Personales{/i}. Diario Oficial El Peruano. https://diariooficial.elperuano.pe/Normas/obtenerDocumento?idNorma=23',
+  'Efron, B. y Tibshirani, R. J. (1994). {i}An introduction to the bootstrap{/i}. Chapman and Hall/CRC. https://doi.org/10.1201/9780429246593',
   'Empresa Regional de Servicio Público de Electricidad Electronoroeste S.A. - ENOSA. (2026). {i}Consumo energético de clientes Enosa [Distriluz - DLZ]{/i} [Conjunto de datos]. Plataforma Nacional de Datos Abiertos. Recuperado el 20 de noviembre de 2026, de https://www.datosabiertos.gob.pe/dataset/consumo-energ%C3%A9tico-de-clientes-enosa-distriluz-dlz',
   'Ester, M., Kriegel, H.-P., Sander, J. y Xu, X. (1996). A density-based algorithm for discovering clusters in large spatial databases with noise. En {i}Proceedings of the Second International Conference on Knowledge Discovery and Data Mining (KDD-96){/i} (pp. 226–231). AAAI Press. https://cdn.aaai.org/KDD/1996/KDD96-037.pdf',
   'Friedman, J. H. (2001). Greedy function approximation: A gradient boosting machine. {i}The Annals of Statistics, 29{/i}(5), 1189–1232. https://doi.org/10.1214/aos/1013203451',
@@ -17,6 +21,7 @@ export const REFERENCIAS: string[] = [
   'Hastie, T., Tibshirani, R. y Friedman, J. (2009). {i}The elements of statistical learning: Data mining, inference, and prediction{/i} (2.ª ed.). Springer. https://doi.org/10.1007/978-0-387-84858-7',
   'Hoerl, A. E. y Kennard, R. W. (1970). Ridge regression: Biased estimation for nonorthogonal problems. {i}Technometrics, 12{/i}(1), 55–67. https://doi.org/10.1080/00401706.1970.10488634',
   'Hong, T. y Fan, S. (2016). Probabilistic electric load forecasting: A tutorial review. {i}International Journal of Forecasting, 32{/i}(3), 914–938. https://doi.org/10.1016/j.ijforecast.2015.11.011',
+  'Hubert, L. y Arabie, P. (1985). Comparing partitions. {i}Journal of Classification, 2{/i}(1), 193–218. https://doi.org/10.1007/BF01908075',
   'Hunter, J. D. (2007). Matplotlib: A 2D graphics environment. {i}Computing in Science & Engineering, 9{/i}(3), 90–95. https://doi.org/10.1109/MCSE.2007.55',
   'Hyndman, R. J. y Athanasopoulos, G. (2021). {i}Forecasting: Principles and practice{/i} (3.ª ed.). OTexts. https://otexts.com/fpp3/',
   'Hyndman, R. J. y Koehler, A. B. (2006). Another look at measures of forecast accuracy. {i}International Journal of Forecasting, 22{/i}(4), 679–688. https://doi.org/10.1016/j.ijforecast.2006.03.001',
@@ -29,6 +34,11 @@ export const REFERENCIAS: string[] = [
   'Pedregosa, F., Varoquaux, G., Gramfort, A., Michel, V., Thirion, B., Grisel, O., Blondel, M., Prettenhofer, P., Weiss, R., Dubourg, V., Vanderplas, J., Passos, A., Cournapeau, D., Brucher, M., Perrot, M. y Duchesnay, É. (2011). Scikit-learn: Machine learning in Python. {i}Journal of Machine Learning Research, 12{/i}, 2825–2830. https://www.jmlr.org/papers/v12/pedregosa11a.html',
   'Probst, P., Wright, M. N. y Boulesteix, A.-L. (2019). Hyperparameters and tuning strategies for random forest. {i}WIREs Data Mining and Knowledge Discovery, 9{/i}(3), Artículo e1301. https://doi.org/10.1002/widm.1301',
   'Rousseeuw, P. J. (1987). Silhouettes: A graphical aid to the interpretation and validation of cluster analysis. {i}Journal of Computational and Applied Mathematics, 20{/i}, 53–65. https://doi.org/10.1016/0377-0427(87)90125-7',
+  'Rumelhart, D. E., Hinton, G. E. y Williams, R. J. (1986). Learning representations by back-propagating errors. {i}Nature, 323{/i}(6088), 533–536. https://doi.org/10.1038/323533a0',
   'Schubert, E., Sander, J., Ester, M., Kriegel, H.-P. y Xu, X. (2017). DBSCAN revisited, revisited: Why and how you should (still) use DBSCAN. {i}ACM Transactions on Database Systems, 42{/i}(3), Artículo 19. https://doi.org/10.1145/3068335',
+  'Smola, A. J. y Schölkopf, B. (2004). A tutorial on support vector regression. {i}Statistics and Computing, 14{/i}(3), 199–222. https://doi.org/10.1023/B:STCO.0000035301.49549.88',
+  'Tibshirani, R. (1996). Regression shrinkage and selection via the lasso. {i}Journal of the Royal Statistical Society: Series B (Methodological), 58{/i}(1), 267–288. https://doi.org/10.1111/j.2517-6161.1996.tb02080.x',
   'Tukey, J. W. (1977). {i}Exploratory data analysis{/i}. Addison-Wesley.',
+  'Virtanen, P., Gommers, R., Oliphant, T. E., Haberland, M., Reddy, T., Cournapeau, D., Burovski, E., Peterson, P., Weckesser, W., Bright, J., van der Walt, S. J., Brett, M., Wilson, J., Millman, K. J., Mayorov, N., Nelson, A. R. J., Jones, E., Kern, R., Larson, E., . . . SciPy 1.0 Contributors. (2020). SciPy 1.0: Fundamental algorithms for scientific computing in Python. {i}Nature Methods, 17{/i}(3), 261–272. https://doi.org/10.1038/s41592-019-0686-2',
+  'Ward, J. H., Jr. (1963). Hierarchical grouping to optimize an objective function. {i}Journal of the American Statistical Association, 58{/i}(301), 236–244. https://doi.org/10.1080/01621459.1963.10500845',
 ];

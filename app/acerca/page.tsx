@@ -30,6 +30,23 @@ const METODOS: [string, string, string][] = [
     'Hastie et al. (2009); Bottou et al. (2018)',
   ],
   ['Ridge', 'Penalización L2, α elegido entre 0,01 y 100', 'Hoerl y Kennard (1970)'],
+  ['Lasso', 'Penalización L1, α elegido entre 0,0001 y 10', 'Tibshirani (1996)'],
+  [
+    'Árbol de decisión',
+    'Profundidad 3, 5, 10 o sin límite; mínimo 1, 5 o 10 ejemplos por hoja',
+    'Breiman et al. (1984/2017)',
+  ],
+  ['KNN', '3 a 40 vecinos, pesos uniformes o por distancia', 'Altman (1992)'],
+  [
+    'SVR (adoptado)',
+    'Kernel RBF; C de 0,1 a 100 y ε de 0,01 a 0,5 sobre el objetivo estandarizado',
+    'Smola y Schölkopf (2004)',
+  ],
+  [
+    'Red neuronal (MLP)',
+    'Una capa de 32 o dos de 64 y 32 neuronas; regularización L2; parada temprana',
+    'Rumelhart et al. (1986)',
+  ],
   [
     'Random Forest',
     '200 o 500 árboles; profundidad y tamaño mínimo de hoja por búsqueda en rejilla',
@@ -37,9 +54,24 @@ const METODOS: [string, string, string][] = [
   ],
   ['Gradient Boosting', '200 o 500 árboles, tasa 0,03 o 0,1, profundidad 2 a 4', 'Friedman (2001)'],
   [
+    'XGBoost',
+    '200 o 500 árboles, tasa 0,03 o 0,1, profundidad 3 o 6, submuestreo 0,8 o 1',
+    'Chen y Guestrin (2016)',
+  ],
+  [
+    'Comparación del adoptado',
+    'Bootstrap por distrito (2000 réplicas) de la diferencia de MAE en 2026',
+    'Efron y Tibshirani (1994)',
+  ],
+  [
     'k-means',
     'Perfil de 12 meses por distrito, k de 2 a 10, elegido con la silueta',
     'Lloyd (1982); Rousseeuw (1987)',
+  ],
+  [
+    'Agrupamiento jerárquico',
+    'Enlace de Ward sobre los mismos perfiles; comparado con k-means con el índice de Rand ajustado',
+    'Ward (1963); Hubert y Arabie (1985)',
   ],
   [
     'PCA',
@@ -85,8 +117,9 @@ export default function AcercaPage() {
           Es un problema de regresión: pronosticar el consumo medio mensual de los hogares con
           tarifa BT5B de cada distrito de Piura y Tumbes. La unidad de análisis es el distrito-mes,
           porque los datos publicados no identifican al mismo suministro de un mes a otro. Se
-          complementa con dos técnicas no supervisadas: k-means, para agrupar los distritos por su
-          perfil estacional, y DBSCAN, para detectar meses atípicos.
+          complementa con técnicas no supervisadas: k-means, para agrupar los distritos por su
+          perfil estacional, contrastado con un agrupamiento jerárquico y visualizado con PCA, y
+          DBSCAN, para detectar meses atípicos.
         </p>
       </Seccion>
 
@@ -130,15 +163,17 @@ export default function AcercaPage() {
           Se compararon dos formulaciones. La corrida 1 pronostica el nivel del consumo; la corrida
           2, su variación logarítmica respecto del mes anterior, ln(yₜ / yₜ₋₁), y recupera el
           pronóstico en kWh como yₜ₋₁ · exp(predicción). Con la prueba temporal de 2026 solo la
-          corrida 2 supera al pronóstico ingenuo; el modelo adoptado es su Random Forest. Se
-          implementó con scikit-learn, NumPy y pandas (Pedregosa et al., 2011; Harris et al., 2020;
-          McKinney, 2010).
+          corrida 2 supera al pronóstico ingenuo. Se adoptó el modelo de menor MAE en esa prueba, el
+          SVR, aunque su ventaja sobre Random Forest, KNN y XGBoost no es significativa según el
+          bootstrap. Se implementó con scikit-learn, XGBoost, SciPy, NumPy y pandas (Pedregosa et
+          al., 2011; Chen y Guestrin, 2016; Virtanen et al., 2020; Harris et al., 2020; McKinney,
+          2010).
         </p>
       </Seccion>
 
       <Seccion titulo="Pronóstico del mes siguiente">
         <p className={p}>
-          El backend reentrena el Random Forest adoptado con todos los distrito-meses que tienen
+          El backend reentrena el modelo adoptado (SVR) con todos los distrito-meses que tienen
           rezagos completos y pronostica el mes posterior al último publicado. Dos entradas de ese
           mes aún no se conocen: el número de suministros se toma igual al del último mes, y los
           días facturados son los del último mes o los que se indiquen en la vista de cada distrito.
