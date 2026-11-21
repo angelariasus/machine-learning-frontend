@@ -3,12 +3,16 @@
 import Link from 'next/link';
 import { Cargando } from '@/components/Cargando';
 import { BarrasAgrupadas } from '@/components/graficos/Barras';
+import { Dispersion } from '@/components/graficos/Dispersion';
+import { Lineas } from '@/components/graficos/Lineas';
 import { UnPanel } from '@/components/layout/Paneles';
 import { Card } from '@/components/ui/Card';
 import { Dato, Encabezado, Tabla } from '@/components/ui/Dato';
 import { useAtipicos } from '@/hooks/useDatos';
 import { COLOR_GRUPO, MESES_CORTOS } from '@/lib/constants';
+import { escalaRedonda } from '@/lib/graficos';
 import {
+  formatConMenos,
   formatEntero,
   formatNumero,
   formatPct,
@@ -40,6 +44,104 @@ export function conteoMensual(a: Atipicos, desde = '202501', hasta = '202610') {
   return filas;
 }
 
+/** Curva k-distancia (para elegir ε) y nube de distrito-meses con el ruido resaltado. */
+function Graficos({ a }: { a: Atipicos }) {
+  const n = a.kdist.length;
+  const curva = a.kdist.map((d, i) => ({ i: i + 1, d }));
+  const marcas = [1, 500, 1000, 1500].filter((v) => v <= n);
+  const punto = (p: Atipicos['puntos'][number]) => ({
+    x: p.log_mes * 100,
+    y: p.log_anio * 100,
+    titulo: nombrePropio(p.distrito),
+    detalle: formatPeriodo(p.periodo, true),
+  });
+  // log × 100 ≈ variación porcentual; el tooltip muestra la variación exacta.
+  const variacion = (v: number) => formatVariacion(Math.exp(v / 100) - 1);
+  const ex = escalaRedonda(
+    a.puntos.map((p) => p.log_mes * 100),
+    20,
+  );
+  const ey = escalaRedonda(
+    a.puntos.map((p) => p.log_anio * 100),
+    25,
+  );
+  return (
+    <div className="grid gap-4 lg:grid-cols-5">
+      <Card titulo="Curva k-distancia" aparecer className="lg:col-span-2">
+        <Lineas
+          datos={curva}
+          x="i"
+          ticksX={marcas}
+          xNumerico
+          formatoX={(v) => formatEntero(Number(v))}
+          etiquetaTooltip={(v) => `Distrito-mes n.º ${formatEntero(Number(v))}`}
+          formatoY={(v) => formatNumero(v, 0)}
+          ticksY={[0, 2, 4, 6, 8, 10]}
+          decimales={2}
+          marcadores={false}
+          leyenda={false}
+          lineaY={{ y: a.eps, texto: `ε = ${formatNumero(a.eps, 3)}` }}
+          series={[
+            {
+              clave: 'd',
+              nombre: `Distancia al ${a.min_samples}.º vecino`,
+              color: 'rgb(var(--curva-1))',
+            },
+          ]}
+          alto={300}
+        />
+        <p className="mt-2 text-xs text-ink-faint">
+          Distancia de cada distrito-mes a su {a.min_samples}.º vecino más cercano, de menor a
+          mayor. La mayoría está muy cerca de sus vecinos; al final la curva se dispara. ε se fija
+          en la rodilla, donde empieza la subida: los puntos por encima quedan aislados.
+        </p>
+      </Card>
+      <Card titulo="Distrito-meses según DBSCAN" aparecer retraso={0.05} className="lg:col-span-3">
+        <Dispersion
+          alto={340}
+          ceros
+          ejeX={{
+            nombre: 'Variación mensual (log × 100)',
+            nombreTooltip: 'Frente al mes anterior',
+            formato: (v) => formatConMenos(v, 0),
+            ...ex,
+          }}
+          ejeY={{
+            nombre: 'Variación interanual (log × 100)',
+            nombreTooltip: 'Frente al año anterior',
+            formato: (v) => formatConMenos(v, 0),
+            ...ey,
+          }}
+          formatoValor={variacion}
+          series={[
+            {
+              clave: 'normal',
+              nombre: 'Núcleo y borde',
+              color: 'rgb(var(--curva-1))',
+              radio: 2.5,
+              opacidad: 0.45,
+              puntos: a.puntos.filter((p) => !p.ruido).map(punto),
+            },
+            {
+              clave: 'ruido',
+              nombre: 'Ruido (atípico)',
+              color: 'rgb(var(--danger))',
+              radio: 5,
+              opacidad: 0.9,
+              puntos: a.puntos.filter((p) => p.ruido).map(punto),
+            },
+          ]}
+        />
+        <p className="mt-2 text-xs text-ink-faint">
+          Cada punto es un distrito-mes: a la derecha, consumo mayor que el mes anterior; arriba,
+          mayor que el mismo mes del año anterior. DBSCAN también usa el nivel de consumo, que no se
+          ve en este plano; por eso algún punto rojo puede quedar dentro de la nube.
+        </p>
+      </Card>
+    </div>
+  );
+}
+
 function Contenido({ a }: { a: Atipicos }) {
   const ruido = a.atipicos.length;
   return (
@@ -66,6 +168,8 @@ function Contenido({ a }: { a: Atipicos }) {
           nota="Dos veces el número de variables (3)"
         />
       </div>
+
+      <Graficos a={a} />
 
       <Card titulo="Atípicos por mes" aparecer>
         <BarrasAgrupadas
