@@ -20,6 +20,7 @@ export const REFERENCIAS: string[] = [
   'Hunter, J. D. (2007). Matplotlib: A 2D graphics environment. {i}Computing in Science & Engineering, 9{/i}(3), 90–95. https://doi.org/10.1109/MCSE.2007.55',
   'Hyndman, R. J. y Athanasopoulos, G. (2021). {i}Forecasting: Principles and practice{/i} (3.ª ed.). OTexts. https://otexts.com/fpp3/',
   'Hyndman, R. J. y Koehler, A. B. (2006). Another look at measures of forecast accuracy. {i}International Journal of Forecasting, 22{/i}(4), 679–688. https://doi.org/10.1016/j.ijforecast.2006.03.001',
+  'Jolliffe, I. T. y Cadima, J. (2016). Principal component analysis: A review and recent developments. {i}Philosophical Transactions of the Royal Society A: Mathematical, Physical and Engineering Sciences, 374{/i}(2065), Artículo 20150202. https://doi.org/10.1098/rsta.2015.0202',
   'Kuster, C., Rezgui, Y. y Mourshed, M. (2017). Electrical load forecasting models: A critical systematic review. {i}Sustainable Cities and Society, 35{/i}, 257–270. https://doi.org/10.1016/j.scs.2017.08.009',
   'Lloyd, S. (1982). Least squares quantization in PCM. {i}IEEE Transactions on Information Theory, 28{/i}(2), 129–137. https://doi.org/10.1109/TIT.1982.1056489',
   'McKinney, W. (2010). Data structures for statistical computing in Python. En {i}Proceedings of the 9th Python in Science Conference{/i} (pp. 56–61). https://doi.org/10.25080/Majora-92bf1922-00a',

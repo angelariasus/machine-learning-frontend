@@ -42,6 +42,11 @@ const METODOS: [string, string, string][] = [
     'Lloyd (1982); Rousseeuw (1987)',
   ],
   [
+    'PCA',
+    'Proyección de los perfiles de k-means sobre dos componentes, solo para visualizarlos',
+    'Jolliffe y Cadima (2016)',
+  ],
+  [
     'DBSCAN',
     'min_samples = 2 × dimensión; ε en la rodilla de la curva k-distancia',
     'Ester et al. (1996); Schubert et al. (2017)',
