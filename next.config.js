@@ -20,6 +20,15 @@ if (process.env.VERCEL) {
 const nextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
+  // Direcciones de la primera versión de la navegación.
+  async redirects() {
+    return [
+      { source: '/grupos', destination: '/no-supervisado/grupos', permanent: false },
+      { source: '/atipicos', destination: '/no-supervisado/atipicos', permanent: false },
+      { source: '/modelos', destination: '/supervisado/comparacion', permanent: false },
+      { source: '/acerca', destination: '/metodo', permanent: false },
+    ];
+  },
 };
 
 module.exports = nextConfig;

@@ -1,11 +1,12 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { UnPanel } from '@/components/layout/Paneles';
 import { Tabla } from '@/components/ui/Dato';
 import { REPO_BACKEND_URL, REPO_URL } from '@/lib/constants';
 import { REFERENCIAS } from '@/lib/referencias';
 
-export const metadata: Metadata = { title: 'Acerca del método' };
+export const metadata: Metadata = { title: 'Método' };
 
 function Seccion({ titulo, children }: { titulo: string; children: ReactNode }) {
   return (
@@ -101,11 +102,11 @@ function Referencia({ texto }: { texto: string }) {
   return <>{partes.map((parte, i) => (i % 2 === 1 ? <i key={i}>{parte}</i> : parte))}</>;
 }
 
-export default function AcercaPage() {
+export default function MetodoPage() {
   return (
     <UnPanel ancho="max-w-4xl" className="space-y-8 pb-12">
       <header>
-        <h1 className="text-xl font-semibold text-ink">Acerca del método</h1>
+        <h1 className="text-xl font-semibold text-ink">Método</h1>
         <p className="mt-1 text-sm text-ink-muted">
           Proyecto de aprendizaje automático del curso de Sistemas Inteligentes (UNMSM, Grupo 6),
           sobre el uso de la energía en la vivienda (ODS 7; Naciones Unidas, 2015).
@@ -126,17 +127,14 @@ export default function AcercaPage() {
       <Seccion titulo="Datos">
         <p className={p}>
           Conjunto de datos <i>Consumo energético de clientes Enosa [Distriluz - DLZ]</i>, de la
-          Plataforma Nacional de Datos Abiertos, bajo la licencia Open Data Commons Open Database
-          License (ENOSA, 2026). Se usaron los 34 archivos mensuales, de enero de 2024 a octubre de
-          2026. Los nombres de los distritos se muestran como vienen normalizados en el panel, en
-          mayúsculas y sin tildes, solo con otra caja.
-        </p>
-        <p className={p}>
-          Seis meses se publicaron sin anonimizar. El proyecto usa solo las columnas no personales:
-          el número de servicio, el nombre, la dirección y el documento de identidad se descartan al
-          leer cada línea y nunca se guardan, en línea con la Ley N.° 29733 de Protección de Datos
-          Personales (Congreso de la República del Perú, 2011). Esta aplicación solo recibe cifras
-          agregadas por distrito.
+          Plataforma Nacional de Datos Abiertos (ENOSA, 2026): 34 archivos mensuales, de enero de
+          2024 a octubre de 2026. Los datos personales se descartan al leer cada archivo (Congreso
+          de la República del Perú, 2011). La fuente, el filtrado y las variables del modelo se
+          detallan en{' '}
+          <Link href="/datos" className="text-accent underline-offset-2 hover:underline">
+            Datos
+          </Link>
+          .
         </p>
       </Seccion>
 
