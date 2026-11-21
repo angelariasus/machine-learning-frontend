@@ -30,7 +30,7 @@ export interface SerieDispersion {
   /** Radio del punto en píxeles. */
   radio?: number;
   /** `cruz` dibuja una X (p. ej. los centroides de k-means). */
-  forma?: 'circulo' | 'cruz';
+  forma?: 'circulo' | 'cruz' | 'anillo';
   opacidad?: number;
   /** Sin tooltip (p. ej. una nube de fondo muy densa). */
   silenciosa?: boolean;
@@ -66,8 +66,11 @@ interface FormaProps {
   fill?: string;
 }
 
-function forma(radio: number, tipo: 'circulo' | 'cruz', opacidad: number) {
+function forma(radio: number, tipo: 'circulo' | 'cruz' | 'anillo', opacidad: number) {
   function Forma({ cx = 0, cy = 0, fill }: FormaProps) {
+    if (tipo === 'anillo') {
+      return <circle cx={cx} cy={cy} r={radio} fill="none" stroke={fill} strokeWidth={1.6} />;
+    }
     if (tipo === 'cruz') {
       const r = radio;
       return (

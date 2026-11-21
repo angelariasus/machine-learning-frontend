@@ -1,5 +1,6 @@
 'use client';
 
+import { useState } from 'react';
 import Link from 'next/link';
 import { Cargando } from '@/components/Cargando';
 import { Dendrograma } from '@/components/graficos/Dendrograma';
@@ -9,6 +10,7 @@ import { UnPanel } from '@/components/layout/Paneles';
 import { Card } from '@/components/ui/Card';
 import { Dato, Encabezado, Tabla } from '@/components/ui/Dato';
 import { useDistritos, useGrupos } from '@/hooks/useDatos';
+import { cn } from '@/lib/cn';
 import { COLOR_GRUPO, MESES_CORTOS, MESES_LARGOS, NOMBRE_GRUPO } from '@/lib/constants';
 import { escalaRedonda } from '@/lib/graficos';
 import {
@@ -19,13 +21,18 @@ import {
   formatPct,
   nombrePropio,
 } from '@/lib/format';
-import type { Distrito, Grupo, Grupos, ProyeccionPCA } from '@/types/api';
+import type { Distrito, Grupo, Grupos } from '@/types/api';
 
 function Seleccion({ g }: { g: Grupos }) {
   const ks = Object.keys(g.silueta)
     .map(Number)
     .sort((a, b) => a - b);
-  const filas = ks.map((k) => ({ k, sse: g.codo[k], silueta: g.silueta[k] }));
+  const filas = ks.map((k) => ({
+    k,
+    sse: g.codo[k],
+    silueta: g.silueta[k],
+    jerarquico: g.jerarquico.silueta[k],
+  }));
   return (
     <div className="grid gap-4 lg:grid-cols-2">
       <Card titulo="Método del codo" aparecer>
@@ -49,17 +56,21 @@ function Seleccion({ g }: { g: Grupos }) {
           x="k"
           formatoX={(v) => `k = ${v}`}
           decimales={3}
-          series={[{ clave: 'silueta', nombre: 'Silueta media', color: 'rgb(var(--curva-1))' }]}
+          series={[
+            { clave: 'silueta', nombre: 'k-means', color: 'rgb(var(--curva-1))' },
+            { clave: 'jerarquico', nombre: 'Jerárquico (Ward)', color: 'rgb(var(--curva-5))' },
+          ]}
           destacado={{
             x: g.k,
             y: g.silueta[g.k],
             texto: `k = ${g.k}: ${formatNumero(g.silueta[g.k], 3)}`,
           }}
-          leyenda={false}
           alto={220}
         />
         <p className="mt-2 text-xs text-ink-faint">
-          Se elige el k con la mayor silueta media, entre k = {ks[0]} y k = {ks[ks.length - 1]}.
+          Se elige el k con la mayor silueta media de k-means, entre k = {ks[0]} y k ={' '}
+          {ks[ks.length - 1]}. El agrupamiento jerárquico alcanza la suya con k ={' '}
+          {g.jerarquico.k_silueta}.
         </p>
       </Card>
     </div>
@@ -96,8 +107,13 @@ function Perfiles({ grupos }: { grupos: Grupo[] }) {
   );
 }
 
-function PlanoPCA({ pca }: { pca: ProyeccionPCA }) {
+function PlanoPCA({ g }: { g: Grupos }) {
+  const pca = g.pca;
+  const [segun, setSegun] = useState<'kmeans' | 'jerarquico'>('kmeans');
+  const grupoDe = (p: Grupos['pca']['puntos'][number]) =>
+    segun === 'kmeans' ? p.grupo : (g.jerarquico.grupo[p.ubigeo] ?? p.grupo);
   const grupos = [...new Set(pca.puntos.map((p) => p.grupo))].sort((a, b) => a - b);
+  const difieren = pca.puntos.filter((p) => g.jerarquico.grupo[p.ubigeo] !== p.grupo);
   const [v1, v2] = pca.varianza;
   const ex = escalaRedonda(
     pca.puntos.map((p) => p.x),
@@ -107,8 +123,38 @@ function PlanoPCA({ pca }: { pca: ProyeccionPCA }) {
     pca.puntos.map((p) => p.y),
     0.2,
   );
+  const metodo = segun === 'kmeans' ? 'k-means' : 'jerárquico';
   return (
-    <Card titulo="Los distritos en dos dimensiones (PCA)" aparecer retraso={0.1}>
+    <Card
+      titulo="Los distritos en dos dimensiones (PCA)"
+      aparecer
+      retraso={0.1}
+      acciones={
+        <div role="group" aria-label="Colorear según" className="flex gap-1.5">
+          {(
+            [
+              ['kmeans', 'k-means'],
+              ['jerarquico', 'Jerárquico'],
+            ] as const
+          ).map(([valor, texto]) => (
+            <button
+              key={valor}
+              type="button"
+              aria-pressed={segun === valor}
+              onClick={() => setSegun(valor)}
+              className={cn(
+                'inline-flex h-8 items-center rounded-full border px-3 text-xs font-medium transition-colors duration-150 ease-salida',
+                segun === valor
+                  ? 'border-accent bg-accent-tint/40 text-ink'
+                  : 'border-border text-ink-muted hover:border-border-strong hover:text-ink',
+              )}
+            >
+              {texto}
+            </button>
+          ))}
+        </div>
+      }
+    >
       <Dispersion
         alto={340}
         ejeX={{
@@ -125,41 +171,60 @@ function PlanoPCA({ pca }: { pca: ProyeccionPCA }) {
         }}
         formatoValor={(v) => formatConMenos(v, 2)}
         series={[
-          ...grupos.map((g) => ({
-            clave: `g${g}`,
-            nombre: NOMBRE_GRUPO[g] ?? `Grupo ${g}`,
-            color: COLOR_GRUPO[g],
+          ...grupos.map((k) => ({
+            clave: `g${k}`,
+            nombre: `${NOMBRE_GRUPO[k] ?? `Grupo ${k}`}`,
+            color: COLOR_GRUPO[k],
             radio: 4,
             puntos: pca.puntos
-              .filter((p) => p.grupo === g)
+              .filter((p) => grupoDe(p) === k)
               .map((p) => ({
                 x: p.x,
                 y: p.y,
                 titulo: nombrePropio(p.distrito),
-                detalle: `${nombrePropio(p.provincia)} · grupo ${p.grupo}`,
+                detalle: `${nombrePropio(p.provincia)} · k-means ${p.grupo} · jerárquico ${g.jerarquico.grupo[p.ubigeo]}`,
               })),
           })),
           {
-            clave: 'centroides',
-            nombre: 'Centro de cada grupo',
+            clave: 'difieren',
+            nombre: 'Asignados distinto por cada método',
             color: 'rgb(var(--ink))',
-            forma: 'cruz' as const,
+            forma: 'anillo' as const,
             radio: 7,
-            puntos: pca.centroides.map((c) => ({
-              x: c.x,
-              y: c.y,
-              titulo: `Centro del grupo ${c.grupo}`,
+            puntos: difieren.map((p) => ({
+              x: p.x,
+              y: p.y,
+              titulo: nombrePropio(p.distrito),
+              detalle: `k-means ${p.grupo} · jerárquico ${g.jerarquico.grupo[p.ubigeo]}`,
             })),
           },
+          ...(segun === 'kmeans'
+            ? [
+                {
+                  clave: 'centroides',
+                  nombre: 'Centro de cada grupo',
+                  color: 'rgb(var(--ink))',
+                  forma: 'cruz' as const,
+                  radio: 7,
+                  puntos: pca.centroides.map((c) => ({
+                    x: c.x,
+                    y: c.y,
+                    titulo: `Centro del grupo ${c.grupo}`,
+                  })),
+                },
+              ]
+            : []),
         ]}
       />
       <p className="mt-2 text-xs text-ink-faint">
-        Cada punto es un distrito y cada X, el centro de su grupo. El análisis de componentes
-        principales resume los 12 promedios mensuales de cada distrito (en logaritmo y
-        estandarizados, como en k-means) en dos ejes. La componente 1 explica el {formatPct(v1)} de
-        la varianza: los grupos se separan sobre todo por el nivel de consumo y casi nada por la
-        forma de su curva a lo largo del año. El eje vertical está ampliado; su rango es mucho menor
-        que el horizontal.
+        Cada punto es un distrito, coloreado según su grupo de {metodo}
+        {segun === 'kmeans' ? ', y cada X es el centro de un grupo' : ''}. Los {difieren.length}{' '}
+        distritos con anillo son los que el agrupamiento jerárquico asigna a otro grupo: están en la
+        frontera entre los grupos 2 y 3. El análisis de componentes principales resume los 12
+        promedios mensuales de cada distrito (en logaritmo y estandarizados, como en k-means) en dos
+        ejes. La componente 1 explica el {formatPct(v1)} de la varianza: los grupos se separan sobre
+        todo por el nivel de consumo y casi nada por la forma de su curva a lo largo del año. El eje
+        vertical está ampliado; su rango es mucho menor que el horizontal.
       </p>
     </Card>
   );
@@ -319,7 +384,7 @@ export function GruposView() {
           <div className="space-y-4">
             <Seleccion g={g} />
             <Perfiles grupos={g.grupos} />
-            <PlanoPCA pca={g.pca} />
+            <PlanoPCA g={g} />
             <Jerarquico g={g} />
             <div className="grid gap-4 lg:grid-cols-3">
               {g.grupos.map((x) => (
