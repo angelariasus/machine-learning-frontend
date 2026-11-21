@@ -2,11 +2,12 @@
 
 import Link from 'next/link';
 import { Cargando } from '@/components/Cargando';
+import { Dendrograma } from '@/components/graficos/Dendrograma';
 import { Dispersion } from '@/components/graficos/Dispersion';
 import { Lineas } from '@/components/graficos/Lineas';
 import { UnPanel } from '@/components/layout/Paneles';
 import { Card } from '@/components/ui/Card';
-import { Encabezado } from '@/components/ui/Dato';
+import { Dato, Encabezado, Tabla } from '@/components/ui/Dato';
 import { useDistritos, useGrupos } from '@/hooks/useDatos';
 import { COLOR_GRUPO, MESES_CORTOS, MESES_LARGOS, NOMBRE_GRUPO } from '@/lib/constants';
 import { escalaRedonda } from '@/lib/graficos';
@@ -164,6 +165,88 @@ function PlanoPCA({ pca }: { pca: ProyeccionPCA }) {
   );
 }
 
+function Jerarquico({ g }: { g: Grupos }) {
+  const j = g.jerarquico;
+  const grupoKm = new Map(g.pca.puntos.map((p) => [p.ubigeo, p.grupo]));
+  const colores = j.dendrograma.hojas.map((u) => COLOR_GRUPO[grupoKm.get(u) ?? 0] ?? 'gray');
+  const filas = Object.keys(j.coincidencias).sort();
+  const columnas = Object.keys(j.coincidencias[filas[0]]).sort();
+  const iguales = filas.reduce((s, f) => s + (j.coincidencias[f][f] ?? 0), 0);
+  return (
+    <Card titulo="Contraste con el agrupamiento jerárquico (Ward)" aparecer retraso={0.1}>
+      <Dendrograma
+        icoord={j.dendrograma.icoord}
+        dcoord={j.dendrograma.dcoord}
+        nombres={j.dendrograma.nombres.map(nombrePropio)}
+        colores={colores}
+        corte={{ altura: j.altura_corte, texto: `Corte en ${j.k} grupos` }}
+        etiquetaY="Distancia de Ward"
+      />
+      <p className="mt-2 text-xs text-ink-faint">
+        El agrupamiento jerárquico une paso a paso los distritos más parecidos (con los mismos
+        perfiles que k-means); la altura de cada unión indica cuánto aumenta la varianza dentro del
+        grupo. El color del nombre es el grupo que le asignó k-means.
+      </p>
+      <div className="mt-4 grid gap-4 lg:grid-cols-5">
+        <div className="lg:col-span-3">
+          <Tabla>
+            <caption className="mb-2 text-left text-xs text-ink-faint">
+              Distritos por grupo de k-means (filas) y del jerárquico cortado en {j.k} grupos
+              (columnas)
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">k-means</th>
+                {columnas.map((c) => (
+                  <th key={c} scope="col" className="!text-right">
+                    Jerárquico {c}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {filas.map((f) => (
+                <tr key={f}>
+                  <td className="whitespace-nowrap text-ink">
+                    <span className="flex items-center gap-2">
+                      <span
+                        aria-hidden="true"
+                        className="h-2 w-2 rounded-full"
+                        style={{ background: COLOR_GRUPO[Number(f)] }}
+                      />
+                      Grupo {f}
+                    </span>
+                  </td>
+                  {columnas.map((c) => (
+                    <td
+                      key={c}
+                      className={`num text-right ${f === c ? 'font-semibold text-ink' : 'text-ink-muted'}`}
+                    >
+                      {j.coincidencias[f][c]}
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </Tabla>
+        </div>
+        <div className="grid gap-3 sm:grid-cols-2 lg:col-span-2 lg:grid-cols-1">
+          <Dato
+            etiqueta="Coincidencia con k-means"
+            valor={`${iguales} de ${g.pca.puntos.length}`}
+            nota={`Índice de Rand ajustado: ${formatNumero(j.ari, 3)} (1 = idénticos; 0 = azar)`}
+          />
+          <Dato
+            etiqueta={`Silueta con ${j.k} grupos`}
+            valor={`${formatNumero(j.silueta[j.k], 3)} frente a ${formatNumero(g.silueta[g.k], 3)}`}
+            nota={`Jerárquico frente a k-means. El jerárquico alcanza su mayor silueta con k = ${j.k_silueta} (${formatNumero(j.silueta[j.k_silueta], 3)}).`}
+          />
+        </div>
+      </div>
+    </Card>
+  );
+}
+
 function TarjetaGrupo({ g, distritos }: { g: Grupo; distritos: Distrito[] }) {
   const provincias = Object.entries(g.provincias).sort((a, b) => b[1] - a[1]);
   // El backend da solo los nombres del grupo; la lista de distritos trae el ubigeo de cada uno.
@@ -237,6 +320,7 @@ export function GruposView() {
             <Seleccion g={g} />
             <Perfiles grupos={g.grupos} />
             <PlanoPCA pca={g.pca} />
+            <Jerarquico g={g} />
             <div className="grid gap-4 lg:grid-cols-3">
               {g.grupos.map((x) => (
                 <TarjetaGrupo key={x.grupo} g={x} distritos={distritos.data ?? []} />
