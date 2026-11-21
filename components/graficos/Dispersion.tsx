@@ -168,12 +168,9 @@ export function Dispersion({
               style: { ...estiloTick, fontSize: 12, textAnchor: 'middle' },
             }}
           />
-          {ceros ? (
-            <>
-              <ReferenceLine x={0} stroke="rgb(var(--border-strong))" />
-              <ReferenceLine y={0} stroke="rgb(var(--border-strong))" />
-            </>
-          ) : null}
+          {/* recharts no busca hijos dentro de fragmentos: una línea por condición */}
+          {ceros ? <ReferenceLine x={0} stroke="rgb(var(--border-strong))" /> : null}
+          {ceros ? <ReferenceLine y={0} stroke="rgb(var(--border-strong))" /> : null}
           {diagonal ? (
             <ReferenceLine
               segment={[

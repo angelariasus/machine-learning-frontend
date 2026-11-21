@@ -7,6 +7,7 @@ import {
   ErrorBar,
   LabelList,
   Legend,
+  ReferenceLine,
   ResponsiveContainer,
   Tooltip,
   XAxis,
@@ -30,6 +31,11 @@ interface Props {
   alto?: number;
   /** Muestra el valor sobre cada barra. */
   valores?: boolean;
+  /** Barras horizontales (útil con muchas categorías de nombre largo). */
+  horizontal?: boolean;
+  anchoEtiquetas?: number;
+  /** Línea de referencia sobre el eje de valores (p. ej. el MAE del ingenuo). */
+  referencia?: { valor: number; texto: string };
 }
 
 /** Barras agrupadas verticales (p. ej. MAE del modelo frente al ingenuo por mes). */
@@ -40,40 +46,76 @@ export function BarrasAgrupadas({
   decimales = 2,
   alto = 260,
   valores = false,
+  horizontal = false,
+  anchoEtiquetas = 170,
+  referencia,
 }: Props) {
+  const formato = (v: number) =>
+    formatNumero(v, decimales > 0 && v < 10 && !Number.isInteger(v) ? 1 : 0);
+  const ejeValores = {
+    type: 'number' as const,
+    allowDecimals: decimales > 0,
+    tickFormatter: formato,
+    tick: estiloTick,
+    tickLine: false,
+  };
+  const ejeCategorias = {
+    type: 'category' as const,
+    dataKey: 'etiqueta',
+    tick: estiloTick,
+    tickLine: false,
+    interval: 0,
+  };
   return (
     <div style={{ height: alto }} className="w-full">
       <ResponsiveContainer width="100%" height="100%">
-        <BarChart data={datos} margin={{ top: valores ? 18 : 8, right: 8, bottom: 0, left: 0 }}>
-          <CartesianGrid vertical={false} stroke={colorRejilla} strokeDasharray="3 3" />
-          <XAxis
-            dataKey="etiqueta"
-            tick={estiloTick}
-            tickLine={false}
-            axisLine={{ stroke: colorEje }}
-            interval={0}
+        <BarChart
+          data={datos}
+          layout={horizontal ? 'vertical' : 'horizontal'}
+          margin={
+            horizontal
+              ? { top: referencia ? 20 : 4, right: valores ? 40 : 16, bottom: 0, left: 0 }
+              : { top: valores ? 18 : 8, right: 8, bottom: 0, left: 0 }
+          }
+        >
+          <CartesianGrid
+            vertical={horizontal}
+            horizontal={!horizontal}
+            stroke={colorRejilla}
+            strokeDasharray="3 3"
           />
+          <XAxis {...(horizontal ? ejeValores : ejeCategorias)} axisLine={{ stroke: colorEje }} />
           <YAxis
-            width={44}
-            allowDecimals={decimales > 0}
-            tickFormatter={(v: number) => formatNumero(v, decimales > 0 && v < 10 ? 1 : 0)}
-            tick={estiloTick}
-            tickLine={false}
+            {...(horizontal ? ejeCategorias : ejeValores)}
+            width={horizontal ? anchoEtiquetas : 44}
             axisLine={false}
           />
+          {referencia ? (
+            <ReferenceLine
+              {...(horizontal ? { x: referencia.valor } : { y: referencia.valor })}
+              stroke="rgb(var(--danger))"
+              strokeDasharray="5 4"
+              label={{
+                value: referencia.texto,
+                position: horizontal ? 'top' : 'insideTopRight',
+                fontSize: 11,
+                fill: 'rgb(var(--danger))',
+              }}
+            />
+          ) : null}
           {series.map((s) => (
             <Bar
               key={s.clave}
               dataKey={s.clave}
               name={s.nombre}
               fill={s.color}
-              radius={[3, 3, 0, 0]}
+              radius={horizontal ? [0, 3, 3, 0] : [3, 3, 0, 0]}
               isAnimationActive={false}
             >
               {valores ? (
                 <LabelList
                   dataKey={s.clave}
-                  position="top"
+                  position={horizontal ? 'right' : 'top'}
                   formatter={(v: number) => formatNumero(v, decimales)}
                   style={{ fontSize: 11, fill: 'rgb(var(--ink-muted))' }}
                 />
