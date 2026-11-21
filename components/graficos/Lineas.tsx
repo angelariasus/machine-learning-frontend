@@ -6,6 +6,7 @@ import {
   Line,
   LineChart,
   ReferenceDot,
+  ReferenceLine,
   ResponsiveContainer,
   Tooltip,
   XAxis,
@@ -26,6 +27,12 @@ interface Props {
   /** Columna del eje X. */
   x: string;
   formatoX?: (v: string | number) => string;
+  /** Etiqueta del tooltip (por defecto, `formatoX`). */
+  etiquetaTooltip?: (v: string | number) => string;
+  /** Eje X numérico (marcas en `ticksX` sin depender del número de datos). */
+  xNumerico?: boolean;
+  /** Formato de las marcas del eje Y (por defecto, según `decimales`). */
+  formatoY?: (v: number) => string;
   decimales?: number;
   unidad?: string;
   escalaLog?: boolean;
@@ -35,6 +42,12 @@ interface Props {
   leyenda?: boolean;
   /** Marcas y dominio fijos del eje Y (p. ej. en escala logarítmica). */
   ticksY?: number[];
+  /** Dibuja un círculo en cada dato (desactivar en series largas). */
+  marcadores?: boolean;
+  /** Línea horizontal de referencia (p. ej. el ε elegido). */
+  lineaY?: { y: number; texto: string };
+  /** Marcas del eje X (por defecto, las que elija recharts). */
+  ticksX?: (string | number)[];
 }
 
 /** Líneas genéricas: perfiles mensuales de k-means, codo y silueta. */
@@ -43,6 +56,7 @@ export function Lineas({
   series,
   x,
   formatoX = (v) => String(v),
+  formatoY,
   decimales = 1,
   unidad = '',
   escalaLog = false,
@@ -50,6 +64,11 @@ export function Lineas({
   destacado,
   leyenda = true,
   ticksY,
+  marcadores = true,
+  lineaY,
+  ticksX,
+  etiquetaTooltip,
+  xNumerico = false,
 }: Props) {
   return (
     <div style={{ height: alto }} className="w-full">
@@ -58,7 +77,10 @@ export function Lineas({
           <CartesianGrid vertical={false} stroke={colorRejilla} strokeDasharray="3 3" />
           <XAxis
             dataKey={x}
+            type={xNumerico ? 'number' : 'category'}
+            domain={xNumerico ? ['dataMin', 'dataMax'] : undefined}
             tickFormatter={formatoX}
+            ticks={ticksX}
             tick={estiloTick}
             tickLine={false}
             axisLine={{ stroke: colorEje }}
@@ -69,7 +91,7 @@ export function Lineas({
             domain={ticksY ? [ticksY[0], ticksY[ticksY.length - 1]] : ['auto', 'auto']}
             ticks={ticksY}
             allowDataOverflow={false}
-            tickFormatter={(v: number) => formatNumero(v, v < 10 ? decimales : 0)}
+            tickFormatter={formatoY ?? ((v: number) => formatNumero(v, v < 10 ? decimales : 0))}
             tick={estiloTick}
             tickLine={false}
             axisLine={false}
@@ -82,10 +104,23 @@ export function Lineas({
               name={s.nombre}
               stroke={s.color}
               strokeWidth={2}
-              dot={{ r: 2.5 }}
+              dot={marcadores ? { r: 2.5 } : false}
               isAnimationActive={false}
             />
           ))}
+          {lineaY ? (
+            <ReferenceLine
+              y={lineaY.y}
+              stroke="rgb(var(--danger))"
+              strokeDasharray="5 4"
+              label={{
+                value: lineaY.texto,
+                position: 'insideTopLeft',
+                fontSize: 11,
+                fill: 'rgb(var(--danger))',
+              }}
+            />
+          ) : null}
           {destacado ? (
             <ReferenceDot
               x={destacado.x}
@@ -104,7 +139,7 @@ export function Lineas({
           <Tooltip
             isAnimationActive={false}
             contentStyle={estiloTooltip}
-            labelFormatter={formatoX}
+            labelFormatter={etiquetaTooltip ?? formatoX}
             formatter={(v: number, nombre: string) => [
               `${formatNumero(v, decimales)} ${unidad}`.trim(),
               nombre,

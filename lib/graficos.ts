@@ -21,3 +21,12 @@ export const COLOR = {
   atipico: 'rgb(var(--danger))',
   neutro: 'rgb(var(--curva-5))',
 } as const;
+
+/** Dominio y marcas redondas (múltiplos de `paso`) que cubren todos los valores. */
+export function escalaRedonda(valores: number[], paso: number) {
+  const lo = Math.floor(Math.min(...valores) / paso) * paso;
+  const hi = Math.ceil(Math.max(...valores) / paso) * paso;
+  const ticks: number[] = [];
+  for (let v = lo; v <= hi + paso / 2; v += paso) ticks.push(Number(v.toFixed(6)));
+  return { dominio: [lo, hi] as [number, number], ticks };
+}

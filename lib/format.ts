@@ -21,6 +21,9 @@ function conMiles(entero: string): string {
 }
 
 export const formatEntero = (valor: number): string => formatNumero(valor, 0);
+/** Como formatNumero, con el signo menos tipográfico («−0,2») para ejes con negativos. */
+export const formatConMenos = (valor: number, decimales = 1): string =>
+  formatNumero(valor, decimales).replace('-', '−');
 export const formatKwh = (valor: number, decimales = 1): string =>
   `${formatNumero(valor, decimales)} kWh`;
 /** Proporción (0,256) como porcentaje («25,6 %»). */
