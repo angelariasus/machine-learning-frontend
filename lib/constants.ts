@@ -13,14 +13,53 @@ export const TIMEOUT_API_MS = 60_000;
 /** Si una carga tarda más que esto, se avisa que el servidor puede estar despertando (Render). */
 export const AVISO_DESPERTAR_MS = 3_000;
 
-export const NAVEGACION = [
-  { href: '/', texto: 'Panorama' },
-  { href: '/distritos', texto: 'Distritos' },
-  { href: '/grupos', texto: 'Grupos (k-means)' },
-  { href: '/atipicos', texto: 'Atípicos (DBSCAN)' },
-  { href: '/modelos', texto: 'Modelos' },
-  { href: '/acerca', texto: 'Acerca del método' },
-] as const;
+export interface Seccion {
+  href: string;
+  texto: string;
+}
+
+export interface ItemNavegacion {
+  /** Prefijo de la ruta: marca el ítem como activo en todas sus subpáginas. */
+  base: string;
+  /** Destino del enlace (la primera subpágina, si las hay). */
+  href: string;
+  texto: string;
+  secciones?: readonly Seccion[];
+}
+
+/**
+ * Navegación por tipo de aprendizaje: lo que usa una persona (inicio y pronóstico) primero; luego
+ * los datos, el aprendizaje no supervisado, el supervisado y el método.
+ */
+export const NAVEGACION: readonly ItemNavegacion[] = [
+  { base: '/', href: '/', texto: 'Inicio' },
+  { base: '/distritos', href: '/distritos', texto: 'Pronóstico' },
+  { base: '/datos', href: '/datos', texto: 'Datos' },
+  {
+    base: '/no-supervisado',
+    href: '/no-supervisado/grupos',
+    texto: 'No supervisado',
+    secciones: [
+      { href: '/no-supervisado/grupos', texto: 'Grupos de distritos' },
+      { href: '/no-supervisado/atipicos', texto: 'Meses atípicos' },
+    ],
+  },
+  {
+    base: '/supervisado',
+    href: '/supervisado/comparacion',
+    texto: 'Supervisado',
+    secciones: [
+      { href: '/supervisado/comparacion', texto: 'Comparación de modelos' },
+      { href: '/supervisado/corridas', texto: 'Corridas y validación' },
+      { href: '/supervisado/modelo', texto: 'Modelo adoptado' },
+    ],
+  },
+  { base: '/metodo', href: '/metodo', texto: 'Método' },
+];
+
+/** ¿La ruta actual pertenece al ítem? («/» solo coincide consigo misma). */
+export const esActiva = (ruta: string, base: string) =>
+  base === '/' ? ruta === '/' : ruta === base || ruta.startsWith(`${base}/`);
 
 export const MESES_CORTOS = [
   'Ene',

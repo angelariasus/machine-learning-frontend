@@ -4,12 +4,14 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Marca } from '@/components/icons/Marca';
 import { GitHub } from '@/components/icons/glifos';
-import { APP_NOMBRE, APP_SUBTITULO, NAVEGACION, REPO_URL } from '@/lib/constants';
+import { APP_NOMBRE, APP_SUBTITULO, NAVEGACION, REPO_URL, esActiva } from '@/lib/constants';
+import { useActivaVisible } from '@/hooks/useActivaVisible';
 import { cn } from '@/lib/cn';
 import { ThemeToggle } from './ThemeToggle';
 
 export function Header() {
   const ruta = usePathname();
+  const navMovil = useActivaVisible<HTMLElement>(ruta);
   return (
     <header className="flex-shrink-0 border-b border-border bg-surface">
       <div className="flex h-14 items-center gap-4 px-4 lg:px-6">
@@ -26,7 +28,7 @@ export function Header() {
           className="scroll-panel ml-2 hidden min-w-0 flex-1 gap-1 overflow-x-auto lg:flex"
         >
           {NAVEGACION.map((item) => {
-            const activa = item.href === '/' ? ruta === '/' : ruta.startsWith(item.href);
+            const activa = esActiva(ruta, item.base);
             return (
               <Link
                 key={item.href}
@@ -59,11 +61,12 @@ export function Header() {
         </div>
       </div>
       <nav
+        ref={navMovil}
         aria-label="Principal (móvil)"
         className="scroll-panel flex gap-1 overflow-x-auto border-t border-border px-2 lg:hidden"
       >
         {NAVEGACION.map((item) => {
-          const activa = item.href === '/' ? ruta === '/' : ruta.startsWith(item.href);
+          const activa = esActiva(ruta, item.base);
           return (
             <Link
               key={item.href}
