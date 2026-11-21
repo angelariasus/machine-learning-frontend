@@ -2,14 +2,23 @@
 
 import Link from 'next/link';
 import { Cargando } from '@/components/Cargando';
+import { Dispersion } from '@/components/graficos/Dispersion';
 import { Lineas } from '@/components/graficos/Lineas';
 import { UnPanel } from '@/components/layout/Paneles';
 import { Card } from '@/components/ui/Card';
 import { Encabezado } from '@/components/ui/Dato';
 import { useDistritos, useGrupos } from '@/hooks/useDatos';
 import { COLOR_GRUPO, MESES_CORTOS, MESES_LARGOS, NOMBRE_GRUPO } from '@/lib/constants';
-import { formatEntero, formatKwh, formatNumero, nombrePropio } from '@/lib/format';
-import type { Distrito, Grupo, Grupos } from '@/types/api';
+import { escalaRedonda } from '@/lib/graficos';
+import {
+  formatConMenos,
+  formatEntero,
+  formatKwh,
+  formatNumero,
+  formatPct,
+  nombrePropio,
+} from '@/lib/format';
+import type { Distrito, Grupo, Grupos, ProyeccionPCA } from '@/types/api';
 
 function Seleccion({ g }: { g: Grupos }) {
   const ks = Object.keys(g.silueta)
@@ -81,6 +90,75 @@ function Perfiles({ grupos }: { grupos: Grupo[] }) {
         Consumo medio por suministro activo de los distritos de cada grupo, en escala logarítmica.
         k-means usa el logaritmo de los 12 promedios mensuales de cada distrito, estandarizado mes a
         mes.
+      </p>
+    </Card>
+  );
+}
+
+function PlanoPCA({ pca }: { pca: ProyeccionPCA }) {
+  const grupos = [...new Set(pca.puntos.map((p) => p.grupo))].sort((a, b) => a - b);
+  const [v1, v2] = pca.varianza;
+  const ex = escalaRedonda(
+    pca.puntos.map((p) => p.x),
+    2,
+  );
+  const ey = escalaRedonda(
+    pca.puntos.map((p) => p.y),
+    0.2,
+  );
+  return (
+    <Card titulo="Los distritos en dos dimensiones (PCA)" aparecer retraso={0.1}>
+      <Dispersion
+        alto={340}
+        ejeX={{
+          nombre: `Componente 1 (${formatPct(v1)})`,
+          nombreTooltip: 'Componente 1',
+          formato: (v) => formatConMenos(v, 0),
+          ...ex,
+        }}
+        ejeY={{
+          nombre: `Componente 2 (${formatPct(v2)})`,
+          nombreTooltip: 'Componente 2',
+          formato: (v) => formatConMenos(v, 1),
+          ...ey,
+        }}
+        formatoValor={(v) => formatConMenos(v, 2)}
+        series={[
+          ...grupos.map((g) => ({
+            clave: `g${g}`,
+            nombre: NOMBRE_GRUPO[g] ?? `Grupo ${g}`,
+            color: COLOR_GRUPO[g],
+            radio: 4,
+            puntos: pca.puntos
+              .filter((p) => p.grupo === g)
+              .map((p) => ({
+                x: p.x,
+                y: p.y,
+                titulo: nombrePropio(p.distrito),
+                detalle: `${nombrePropio(p.provincia)} · grupo ${p.grupo}`,
+              })),
+          })),
+          {
+            clave: 'centroides',
+            nombre: 'Centro de cada grupo',
+            color: 'rgb(var(--ink))',
+            forma: 'cruz' as const,
+            radio: 7,
+            puntos: pca.centroides.map((c) => ({
+              x: c.x,
+              y: c.y,
+              titulo: `Centro del grupo ${c.grupo}`,
+            })),
+          },
+        ]}
+      />
+      <p className="mt-2 text-xs text-ink-faint">
+        Cada punto es un distrito y cada X, el centro de su grupo. El análisis de componentes
+        principales resume los 12 promedios mensuales de cada distrito (en logaritmo y
+        estandarizados, como en k-means) en dos ejes. La componente 1 explica el {formatPct(v1)} de
+        la varianza: los grupos se separan sobre todo por el nivel de consumo y casi nada por la
+        forma de su curva a lo largo del año. El eje vertical está ampliado; su rango es mucho menor
+        que el horizontal.
       </p>
     </Card>
   );
@@ -158,6 +236,7 @@ export function GruposView() {
           <div className="space-y-4">
             <Seleccion g={g} />
             <Perfiles grupos={g.grupos} />
+            <PlanoPCA pca={g.pca} />
             <div className="grid gap-4 lg:grid-cols-3">
               {g.grupos.map((x) => (
                 <TarjetaGrupo key={x.grupo} g={x} distritos={distritos.data ?? []} />
