@@ -60,13 +60,18 @@ test('grupos, atípicos y modelos cargan sus resultados', async ({ page }) => {
   await page.goto('/grupos');
   await expect(page.getByText('k = 3: 0,587')).toBeVisible();
   await expect(page.getByRole('link', { name: 'Salitral (Morropon)' })).toBeVisible();
+  await expect(page.getByText('Componente 1 (99,4 %)')).toBeVisible();
 
   await page.goto('/atipicos');
-  await expect(page.getByText('0,837')).toBeVisible();
+  await expect(page.getByText('0,837').first()).toBeVisible();
+  await expect(page.getByText('ε = 0,837')).toBeVisible();
+  await expect(page.getByText('Variación interanual (log × 100)')).toBeVisible();
   await expect(page.getByRole('row', { name: /Sapillica Ayabaca Feb 2025/ })).toBeVisible();
 
   await page.goto('/modelos');
   await expect(page.getByText('3,19 kWh').first()).toBeVisible();
+  await expect(page.getByText('Pronosticado (kWh)')).toBeVisible();
+  await expect(page.getByText('MAE 3,19 kWh; R² 0,986.', { exact: false })).toBeVisible();
   await page.getByRole('radio', { name: /Corrida 1 · prueba 2026/ }).click();
   await expect(
     page.getByRole('heading', { name: 'Nivel del consumo · prueba temporal 2026' }),

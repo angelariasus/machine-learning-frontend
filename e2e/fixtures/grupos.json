@@ -173,5 +173,639 @@
         "SECHURA": 1
       }
     }
-  ]
+  ],
+  "pca": {
+    "varianza": [0.9937270885181669, 0.0019848311448533557],
+    "puntos": [
+      {
+        "ubigeo": "200101",
+        "distrito": "PIURA",
+        "provincia": "PIURA",
+        "grupo": 3,
+        "x": 6.09302336478146,
+        "y": -0.05165445989447474
+      },
+      {
+        "ubigeo": "200104",
+        "distrito": "CASTILLA",
+        "provincia": "PIURA",
+        "grupo": 3,
+        "x": 4.998629490782741,
+        "y": -0.01794811682110822
+      },
+      {
+        "ubigeo": "200105",
+        "distrito": "CATACAOS",
+        "provincia": "PIURA",
+        "grupo": 3,
+        "x": 3.0607849378791823,
+        "y": 0.03282582380091703
+      },
+      {
+        "ubigeo": "200107",
+        "distrito": "CURA MORI",
+        "provincia": "PIURA",
+        "grupo": 2,
+        "x": -0.530878784130515,
+        "y": 0.16456283384501216
+      },
+      {
+        "ubigeo": "200108",
+        "distrito": "EL TALLAN",
+        "provincia": "PIURA",
+        "grupo": 2,
+        "x": -1.327458975644538,
+        "y": 0.18675272862097597
+      },
+      {
+        "ubigeo": "200109",
+        "distrito": "LA ARENA",
+        "provincia": "PIURA",
+        "grupo": 2,
+        "x": -1.1577001066536807,
+        "y": 0.18040789568959784
+      },
+      {
+        "ubigeo": "200110",
+        "distrito": "LA UNION",
+        "provincia": "PIURA",
+        "grupo": 2,
+        "x": 0.5966297430068198,
+        "y": 0.13732215078813945
+      },
+      {
+        "ubigeo": "200111",
+        "distrito": "LAS LOMAS",
+        "provincia": "PIURA",
+        "grupo": 2,
+        "x": -0.6815113524523619,
+        "y": 0.03708005810159165
+      },
+      {
+        "ubigeo": "200114",
+        "distrito": "TAMBOGRANDE",
+        "provincia": "PIURA",
+        "grupo": 2,
+        "x": 0.2013252946562613,
+        "y": 0.06101777434071124
+      },
+      {
+        "ubigeo": "200115",
+        "distrito": "26 DE OCTUBRE",
+        "provincia": "PIURA",
+        "grupo": 2,
+        "x": 2.056656125978798,
+        "y": 0.19954150368759693
+      },
+      {
+        "ubigeo": "200201",
+        "distrito": "AYABACA",
+        "provincia": "AYABACA",
+        "grupo": 1,
+        "x": -4.148462928855735,
+        "y": -0.15381260653606754
+      },
+      {
+        "ubigeo": "200202",
+        "distrito": "FRIAS",
+        "provincia": "AYABACA",
+        "grupo": 1,
+        "x": -5.7733947919252095,
+        "y": -0.1395767225309473
+      },
+      {
+        "ubigeo": "200203",
+        "distrito": "JILILI",
+        "provincia": "AYABACA",
+        "grupo": 2,
+        "x": -1.9764805479213614,
+        "y": -0.19427650771765992
+      },
+      {
+        "ubigeo": "200204",
+        "distrito": "LAGUNAS",
+        "provincia": "AYABACA",
+        "grupo": 1,
+        "x": -7.123727621088333,
+        "y": -0.000039180525682255214
+      },
+      {
+        "ubigeo": "200205",
+        "distrito": "MONTERO",
+        "provincia": "AYABACA",
+        "grupo": 1,
+        "x": -3.93750362387514,
+        "y": -0.11499281837592658
+      },
+      {
+        "ubigeo": "200206",
+        "distrito": "PACAIPAMPA",
+        "provincia": "AYABACA",
+        "grupo": 1,
+        "x": -5.722894180476609,
+        "y": 0.06565859630333605
+      },
+      {
+        "ubigeo": "200207",
+        "distrito": "PAIMAS",
+        "provincia": "AYABACA",
+        "grupo": 2,
+        "x": -1.6812628093534328,
+        "y": -0.13705133922298943
+      },
+      {
+        "ubigeo": "200208",
+        "distrito": "SAPILLICA",
+        "provincia": "AYABACA",
+        "grupo": 1,
+        "x": -5.855757748233412,
+        "y": 0.7793794705998994
+      },
+      {
+        "ubigeo": "200209",
+        "distrito": "SICCHEZ",
+        "provincia": "AYABACA",
+        "grupo": 1,
+        "x": -4.257200864847272,
+        "y": -0.12563999073017096
+      },
+      {
+        "ubigeo": "200210",
+        "distrito": "SUYO",
+        "provincia": "AYABACA",
+        "grupo": 2,
+        "x": -0.49568485161496634,
+        "y": -0.04435821680094331
+      },
+      {
+        "ubigeo": "200301",
+        "distrito": "HUANCABAMBA",
+        "provincia": "HUANCABAMBA",
+        "grupo": 2,
+        "x": -1.235068776910416,
+        "y": -0.22149968147532698
+      },
+      {
+        "ubigeo": "200302",
+        "distrito": "CANCHAQUE",
+        "provincia": "HUANCABAMBA",
+        "grupo": 1,
+        "x": -2.9085011734445296,
+        "y": -0.30042672302794365
+      },
+      {
+        "ubigeo": "200303",
+        "distrito": "EL CARMEN DE LA FRONTERA",
+        "provincia": "HUANCABAMBA",
+        "grupo": 1,
+        "x": -5.615425990620651,
+        "y": 0.017977371067791296
+      },
+      {
+        "ubigeo": "200304",
+        "distrito": "HUARMACA",
+        "provincia": "HUANCABAMBA",
+        "grupo": 1,
+        "x": -6.302315737467526,
+        "y": -0.08984171803498162
+      },
+      {
+        "ubigeo": "200305",
+        "distrito": "LALAQUIZ",
+        "provincia": "HUANCABAMBA",
+        "grupo": 1,
+        "x": -6.809162847986899,
+        "y": -0.015141542866612158
+      },
+      {
+        "ubigeo": "200306",
+        "distrito": "SAN MIGUEL DE EL FAIQUE",
+        "provincia": "HUANCABAMBA",
+        "grupo": 1,
+        "x": -3.862280855322506,
+        "y": -0.21772985827852073
+      },
+      {
+        "ubigeo": "200307",
+        "distrito": "SONDOR",
+        "provincia": "HUANCABAMBA",
+        "grupo": 1,
+        "x": -3.299887593189914,
+        "y": -0.2938791619981398
+      },
+      {
+        "ubigeo": "200308",
+        "distrito": "SONDORILLO",
+        "provincia": "HUANCABAMBA",
+        "grupo": 1,
+        "x": -5.179833331660303,
+        "y": 0.038098907438117
+      },
+      {
+        "ubigeo": "200401",
+        "distrito": "CHULUCANAS",
+        "provincia": "MORROPON",
+        "grupo": 2,
+        "x": 1.6752792427042522,
+        "y": -0.05950142956723512
+      },
+      {
+        "ubigeo": "200402",
+        "distrito": "BUENOS AIRES",
+        "provincia": "MORROPON",
+        "grupo": 2,
+        "x": -0.4494201035015696,
+        "y": 0.0799159636534231
+      },
+      {
+        "ubigeo": "200403",
+        "distrito": "CHALACO",
+        "provincia": "MORROPON",
+        "grupo": 1,
+        "x": -5.187878502917741,
+        "y": 0.032040022103720776
+      },
+      {
+        "ubigeo": "200404",
+        "distrito": "LA MATANZA",
+        "provincia": "MORROPON",
+        "grupo": 2,
+        "x": 0.22407385749263656,
+        "y": -0.036374776366521366
+      },
+      {
+        "ubigeo": "200405",
+        "distrito": "MORROPON",
+        "provincia": "MORROPON",
+        "grupo": 2,
+        "x": 1.4365475857079952,
+        "y": -0.06764539302838508
+      },
+      {
+        "ubigeo": "200406",
+        "distrito": "SALITRAL",
+        "provincia": "MORROPON",
+        "grupo": 2,
+        "x": -1.0982687690413864,
+        "y": -0.21271503134598557
+      },
+      {
+        "ubigeo": "200407",
+        "distrito": "SAN JUAN DE BIGOTE",
+        "provincia": "MORROPON",
+        "grupo": 1,
+        "x": -2.487926177415903,
+        "y": -0.17495019767553113
+      },
+      {
+        "ubigeo": "200408",
+        "distrito": "SANTA CATALINA DE MOSSA",
+        "provincia": "MORROPON",
+        "grupo": 1,
+        "x": -4.137744415313603,
+        "y": 0.05217297668809692
+      },
+      {
+        "ubigeo": "200409",
+        "distrito": "SANTO DOMINGO",
+        "provincia": "MORROPON",
+        "grupo": 1,
+        "x": -4.704485377120926,
+        "y": 0.06203054611850734
+      },
+      {
+        "ubigeo": "200410",
+        "distrito": "YAMANGO",
+        "provincia": "MORROPON",
+        "grupo": 1,
+        "x": -5.376765212845953,
+        "y": -0.10030938127739569
+      },
+      {
+        "ubigeo": "200501",
+        "distrito": "PAITA",
+        "provincia": "PAITA",
+        "grupo": 3,
+        "x": 3.4605161044268287,
+        "y": 0.011876154212779289
+      },
+      {
+        "ubigeo": "200502",
+        "distrito": "AMOTAPE",
+        "provincia": "PAITA",
+        "grupo": 2,
+        "x": -0.02811116670920205,
+        "y": 0.08667027180744374
+      },
+      {
+        "ubigeo": "200503",
+        "distrito": "ARENAL",
+        "provincia": "PAITA",
+        "grupo": 2,
+        "x": 0.09750020424697173,
+        "y": 0.2466317703162994
+      },
+      {
+        "ubigeo": "200504",
+        "distrito": "COLAN",
+        "provincia": "PAITA",
+        "grupo": 2,
+        "x": 2.0385815260558773,
+        "y": 0.3427340692371323
+      },
+      {
+        "ubigeo": "200505",
+        "distrito": "LA HUACA",
+        "provincia": "PAITA",
+        "grupo": 2,
+        "x": 0.7469728357076589,
+        "y": 0.06795867845636827
+      },
+      {
+        "ubigeo": "200506",
+        "distrito": "TAMARINDO",
+        "provincia": "PAITA",
+        "grupo": 2,
+        "x": 0.007080334820747152,
+        "y": 0.17525697071028945
+      },
+      {
+        "ubigeo": "200507",
+        "distrito": "VICHAYAL",
+        "provincia": "PAITA",
+        "grupo": 2,
+        "x": -1.1575727399615867,
+        "y": 0.1571497652039827
+      },
+      {
+        "ubigeo": "200601",
+        "distrito": "SULLANA",
+        "provincia": "SULLANA",
+        "grupo": 3,
+        "x": 4.1905688361599305,
+        "y": -0.09322548315850804
+      },
+      {
+        "ubigeo": "200602",
+        "distrito": "BELLAVISTA",
+        "provincia": "SULLANA",
+        "grupo": 3,
+        "x": 2.727688825454735,
+        "y": -0.16217139126980998
+      },
+      {
+        "ubigeo": "200603",
+        "distrito": "IGNACIO ESCUDERO",
+        "provincia": "SULLANA",
+        "grupo": 2,
+        "x": 0.6218212394496537,
+        "y": 0.15250921441377124
+      },
+      {
+        "ubigeo": "200604",
+        "distrito": "LANCONES",
+        "provincia": "SULLANA",
+        "grupo": 2,
+        "x": -1.0595460586577288,
+        "y": 0.031117741546989545
+      },
+      {
+        "ubigeo": "200605",
+        "distrito": "MARCAVELICA",
+        "provincia": "SULLANA",
+        "grupo": 2,
+        "x": 1.8181691882414477,
+        "y": 0.014631429496949367
+      },
+      {
+        "ubigeo": "200606",
+        "distrito": "MIGUEL CHECA",
+        "provincia": "SULLANA",
+        "grupo": 2,
+        "x": 1.1100716109008164,
+        "y": 0.18515736112628714
+      },
+      {
+        "ubigeo": "200607",
+        "distrito": "QUERECOTILLO",
+        "provincia": "SULLANA",
+        "grupo": 2,
+        "x": 0.09827025909525315,
+        "y": 0.1480492690777655
+      },
+      {
+        "ubigeo": "200608",
+        "distrito": "SALITRAL",
+        "provincia": "SULLANA",
+        "grupo": 2,
+        "x": 1.7784910831612601,
+        "y": 0.020129795662349365
+      },
+      {
+        "ubigeo": "200701",
+        "distrito": "PARINAS",
+        "provincia": "TALARA",
+        "grupo": 3,
+        "x": 4.144936984382452,
+        "y": 0.05215788540632115
+      },
+      {
+        "ubigeo": "200702",
+        "distrito": "EL ALTO",
+        "provincia": "TALARA",
+        "grupo": 3,
+        "x": 3.7689223583050446,
+        "y": -0.09792623958331068
+      },
+      {
+        "ubigeo": "200703",
+        "distrito": "LA BREA",
+        "provincia": "TALARA",
+        "grupo": 2,
+        "x": 2.2563929575586896,
+        "y": 0.10150012355895602
+      },
+      {
+        "ubigeo": "200704",
+        "distrito": "LOBITOS",
+        "provincia": "TALARA",
+        "grupo": 3,
+        "x": 4.669528746298645,
+        "y": 0.02282576504833456
+      },
+      {
+        "ubigeo": "200705",
+        "distrito": "LOS ORGANOS",
+        "provincia": "TALARA",
+        "grupo": 3,
+        "x": 5.572964090598371,
+        "y": 0.03245917675505661
+      },
+      {
+        "ubigeo": "200706",
+        "distrito": "MANCORA",
+        "provincia": "TALARA",
+        "grupo": 3,
+        "x": 8.04106494693693,
+        "y": 0.0008572095670815317
+      },
+      {
+        "ubigeo": "200801",
+        "distrito": "SECHURA",
+        "provincia": "SECHURA",
+        "grupo": 3,
+        "x": 3.6337247275449873,
+        "y": -0.017601180454415024
+      },
+      {
+        "ubigeo": "200802",
+        "distrito": "BELLAVISTA DE LA UNION",
+        "provincia": "SECHURA",
+        "grupo": 2,
+        "x": 0.6629665385365259,
+        "y": 0.06657421189785241
+      },
+      {
+        "ubigeo": "200803",
+        "distrito": "BERNAL",
+        "provincia": "SECHURA",
+        "grupo": 2,
+        "x": 0.7144263468233115,
+        "y": 0.006062706182162606
+      },
+      {
+        "ubigeo": "200804",
+        "distrito": "CRISTO NOS VALGA",
+        "provincia": "SECHURA",
+        "grupo": 2,
+        "x": -0.8789437368151533,
+        "y": 0.044641363055683024
+      },
+      {
+        "ubigeo": "200805",
+        "distrito": "VICE",
+        "provincia": "SECHURA",
+        "grupo": 2,
+        "x": 0.1415821345401922,
+        "y": 0.06656724675217546
+      },
+      {
+        "ubigeo": "200806",
+        "distrito": "RINCONADA LLICUAR",
+        "provincia": "SECHURA",
+        "grupo": 2,
+        "x": 0.7971871483096706,
+        "y": -0.026346276790113612
+      },
+      {
+        "ubigeo": "240101",
+        "distrito": "TUMBES",
+        "provincia": "TUMBES",
+        "grupo": 3,
+        "x": 4.79654731795666,
+        "y": -0.12313431158892826
+      },
+      {
+        "ubigeo": "240102",
+        "distrito": "CORRALES",
+        "provincia": "TUMBES",
+        "grupo": 2,
+        "x": 2.129162124867638,
+        "y": -0.045500637943850356
+      },
+      {
+        "ubigeo": "240103",
+        "distrito": "LA CRUZ",
+        "provincia": "TUMBES",
+        "grupo": 3,
+        "x": 2.993740537394603,
+        "y": -0.026916581483750944
+      },
+      {
+        "ubigeo": "240104",
+        "distrito": "PAMPAS DE HOSPITAL",
+        "provincia": "TUMBES",
+        "grupo": 2,
+        "x": 2.124880489885292,
+        "y": -0.11527480012610931
+      },
+      {
+        "ubigeo": "240105",
+        "distrito": "SAN JACINTO",
+        "provincia": "TUMBES",
+        "grupo": 2,
+        "x": 0.8409097426186486,
+        "y": -0.023824419470571543
+      },
+      {
+        "ubigeo": "240106",
+        "distrito": "SAN JUAN DE LA VIRGEN",
+        "provincia": "TUMBES",
+        "grupo": 2,
+        "x": 2.2050250204771347,
+        "y": -0.11443506133293484
+      },
+      {
+        "ubigeo": "240201",
+        "distrito": "ZORRITOS",
+        "provincia": "CONTRALMIRANTE VILLAR",
+        "grupo": 3,
+        "x": 5.308652187861447,
+        "y": 0.06489914067847467
+      },
+      {
+        "ubigeo": "240202",
+        "distrito": "CASITAS",
+        "provincia": "CONTRALMIRANTE VILLAR",
+        "grupo": 2,
+        "x": 0.47068149257187075,
+        "y": -0.1424644757860578
+      },
+      {
+        "ubigeo": "240203",
+        "distrito": "CANOAS DE PUNTA SAL",
+        "provincia": "CONTRALMIRANTE VILLAR",
+        "grupo": 3,
+        "x": 6.024589217974767,
+        "y": 0.0002031704755477992
+      },
+      {
+        "ubigeo": "240301",
+        "distrito": "ZARUMILLA",
+        "provincia": "ZARUMILLA",
+        "grupo": 3,
+        "x": 3.6039216218069106,
+        "y": -0.1565032347175465
+      },
+      {
+        "ubigeo": "240302",
+        "distrito": "AGUAS VERDES",
+        "provincia": "ZARUMILLA",
+        "grupo": 3,
+        "x": 2.656403569978724,
+        "y": -0.1352690166111832
+      },
+      {
+        "ubigeo": "240303",
+        "distrito": "MATAPALO",
+        "provincia": "ZARUMILLA",
+        "grupo": 2,
+        "x": -0.4061530232239318,
+        "y": -0.21976284825860615
+      },
+      {
+        "ubigeo": "240304",
+        "distrito": "PAPAYAL",
+        "provincia": "ZARUMILLA",
+        "grupo": 2,
+        "x": 0.2583187832601571,
+        "y": 0.04431569918075703
+      }
+    ],
+    "centroides": [
+      { "grupo": 1, "x": -4.878481524979376, "y": -0.035735895344128965 },
+      { "grupo": 2, "x": 0.31573027092887196, "y": 0.032761651248218844 },
+      { "grupo": 3, "x": 4.4303448814735775, "y": -0.03690253831325127 }
+    ]
+  }
 }

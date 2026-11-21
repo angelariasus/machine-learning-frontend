@@ -3,6 +3,7 @@ import { conteoMensual } from '@/components/atipicos/AtipicosView';
 import { filasSerie } from '@/components/distritos/DetalleDistrito';
 import { textoParametros } from '@/components/modelos/ModelosView';
 import {
+  formatConMenos,
   formatEntero,
   formatKwh,
   formatNumero,
@@ -44,6 +45,24 @@ describe('formato', () => {
     expect(nombrePropio('LAS LOMAS')).toBe('Las Lomas');
     expect(nombrePropio('26 DE OCTUBRE')).toBe('26 de Octubre');
     expect(sinTildes('Máncora')).toBe('mancora');
+  });
+});
+
+describe('ejes con negativos', () => {
+  it('usa el signo menos tipográfico y coma decimal', () => {
+    expect(formatConMenos(-0.2, 1)).toBe('−0,2');
+    expect(formatConMenos(4, 0)).toBe('4');
+    expect(formatConMenos(-0.04, 1)).toBe('0,0');
+  });
+});
+
+describe('puntos de DBSCAN', () => {
+  it('cada atípico de la tabla está entre los puntos marcados como ruido', () => {
+    const a = atipicos as Atipicos;
+    const ruido = new Set(a.puntos.filter((p) => p.ruido).map((p) => `${p.ubigeo}-${p.periodo}`));
+    expect(ruido.size).toBe(a.atipicos.length);
+    for (const x of a.atipicos) expect(ruido.has(`${x.ubigeo}-${x.periodo}`)).toBe(true);
+    expect(a.kdist).toHaveLength(a.evaluados);
   });
 });
 
