@@ -12,7 +12,14 @@ import { GrupoTiles } from '@/components/ui/Tile';
 import { useModelos } from '@/hooks/useDatos';
 import { cn } from '@/lib/cn';
 import { COLOR_GRUPO, MODELOS_INGENUOS, NOMBRE_GRUPO, NOMBRE_VARIABLE } from '@/lib/constants';
-import { formatEntero, formatNumero, formatPct, formatPeriodo, nombrePropio } from '@/lib/format';
+import {
+  formatConMenos,
+  formatEntero,
+  formatNumero,
+  formatPct,
+  formatPeriodo,
+  nombrePropio,
+} from '@/lib/format';
 import type { Corrida, Metrica, Modelos } from '@/types/api';
 
 type Clave = '1A' | '1B' | '2A' | '2B';
@@ -189,31 +196,84 @@ function RealPronostico({ m, metrica }: { m: Modelos; metrica?: Metrica }) {
   );
 }
 
+/** ¿El adoptado gana de verdad? Bootstrap por distrito de la diferencia de MAE en 2026. */
+function Bootstrap({ m }: { m: Modelos }) {
+  return (
+    <Card titulo={`¿El ${m.adoptado} es realmente mejor? Bootstrap por distrito`}>
+      <Tabla>
+        <thead>
+          <tr>
+            <th scope="col">Frente a</th>
+            <th scope="col" className="!text-right">
+              Diferencia de MAE
+            </th>
+            <th scope="col" className="!text-right">
+              Intervalo del 95 %
+            </th>
+            <th scope="col">Conclusión</th>
+          </tr>
+        </thead>
+        <tbody>
+          {m.comparacion_adoptado.map((c) => {
+            const empate = c.ic_inferior < 0 && c.ic_superior > 0;
+            return (
+              <tr key={c.modelo}>
+                <td className="text-ink">{c.modelo}</td>
+                <td className="num text-right text-ink">{formatConMenos(c.diferencia, 2)}</td>
+                <td className="num text-right text-ink-muted">
+                  {formatConMenos(c.ic_inferior, 2)} a {formatConMenos(c.ic_superior, 2)}
+                </td>
+                <td>
+                  {empate ? (
+                    <Badge tono="neutro">Empate</Badge>
+                  ) : c.diferencia < 0 ? (
+                    <Badge tono="exito">{m.adoptado} mejor</Badge>
+                  ) : (
+                    <Badge tono="peligro">{m.adoptado} peor</Badge>
+                  )}
+                </td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </Tabla>
+      <p className="mt-2 text-xs text-ink-faint">
+        MAE del {m.adoptado} menos MAE de cada modelo, en kWh (negativo: el {m.adoptado} se equivoca
+        menos). Se remuestrean 2000 veces los 78 distritos con sus diez meses de 2026. Si el
+        intervalo incluye el 0, la diferencia puede deberse al azar: el {m.adoptado} se adoptó por
+        tener el menor MAE, pero empata con los modelos marcados como empate.
+      </p>
+    </Card>
+  );
+}
+
 function Contenido({ m }: { m: Modelos }) {
   const [clave, setClave] = useState<Clave>('2B');
   const corrida = (k: Clave) => m.corridas.find((c) => `${c.corrida}${c.esquema}` === k) as Corrida;
   const c = corrida(clave);
   const c1b = corrida('1B');
   const c2b = corrida('2B');
-  const nombres = [
-    'Ingenuo (mes anterior)',
-    'Ingenuo estacional ajustado',
-    'Regresión lineal (gradiente descendiente)',
-    'Ridge',
-    'Random Forest',
-    'Gradient Boosting',
+  // Todos los modelos menos el ingenuo estacional simple (MAE 9) y la ecuación normal, que da lo
+  // mismo que el gradiente descendiente; ordenados de menor a mayor MAE en la corrida 2.
+  const omitidos = [
+    'Ingenuo estacional (mismo mes del año anterior)',
+    'Regresión lineal (ecuación normal)',
   ];
   const corto: Record<string, string> = {
-    'Ingenuo (mes anterior)': 'Ingenuo',
-    'Ingenuo estacional ajustado': 'Estac. ajust.',
-    'Regresión lineal (gradiente descendiente)': 'Lineal (GD)',
+    'Ingenuo (mes anterior)': 'Ingenuo (mes anterior)',
+    'Ingenuo estacional ajustado': 'Ingenuo estac. ajustado',
+    'Regresión lineal (gradiente descendiente)': 'Regresión lineal (GD)',
   };
   const mae = (co: Corrida, n: string) => co.prueba_metricas.find((x) => x.modelo === n)?.MAE ?? 0;
-  const comparacion = nombres.map((n) => ({
-    etiqueta: corto[n] ?? n,
-    c1: mae(c1b, n),
-    c2: mae(c2b, n),
-  }));
+  const comparacion = c2b.prueba_metricas
+    .map((x) => x.modelo)
+    .filter((n) => !omitidos.includes(n))
+    .sort((a, b) => mae(c2b, a) - mae(c2b, b))
+    .map((n) => ({
+      etiqueta: `${corto[n] ?? n}${n === m.adoptado ? ' ★' : ''}`,
+      c1: mae(c1b, n),
+      c2: mae(c2b, n),
+    }));
   const porMes = Object.entries(m.mae_por_periodo)
     .sort(([a], [b]) => a.localeCompare(b))
     .map(([p, v]) => ({
@@ -262,17 +322,21 @@ function Contenido({ m }: { m: Modelos }) {
       <Card titulo="MAE en la prueba temporal 2026: nivel frente a variación mensual" aparecer>
         <BarrasAgrupadas
           datos={comparacion}
+          horizontal
+          anchoEtiquetas={180}
           series={[
             { clave: 'c1', nombre: 'Corrida 1: nivel', color: 'rgb(var(--curva-5))' },
             { clave: 'c2', nombre: 'Corrida 2: variación mensual', color: 'rgb(var(--curva-1))' },
           ]}
+          referencia={{ valor: maeIngenuo, texto: 'Ingenuo' }}
           valores
-          alto={280}
+          alto={comparacion.length * 46 + 60}
         />
         <p className="mt-2 text-xs text-ink-faint">
-          Al pronosticar el nivel, ningún modelo supera al ingenuo en 2026 porque el consumo de 2026
-          subió frente a 2025. Al pronosticar la variación respecto del mes anterior, todos lo
-          superan.
+          Ordenados por el MAE de la corrida 2; ★ marca el modelo adoptado y la línea roja, el MAE
+          del ingenuo. Al pronosticar el nivel, ningún modelo supera al ingenuo en 2026 porque el
+          consumo de 2026 subió frente a 2025. Al pronosticar la variación respecto del mes
+          anterior, todos lo superan.
         </p>
       </Card>
 
@@ -320,13 +384,15 @@ function Contenido({ m }: { m: Modelos }) {
               </tbody>
             </Tabla>
             <p className="mt-2 text-xs text-ink-faint">
-              Promedio de las 5 particiones, con los hiperparámetros por defecto (Ridge con el α
-              elegido). Métricas en kWh.
+              Promedio de las 5 particiones, con los hiperparámetros por defecto (Ridge y Lasso con
+              el α elegido). Métricas en kWh.
             </p>
           </Card>
           <Gradiente c={c} />
         </div>
       </section>
+
+      <Bootstrap m={m} />
 
       <RealPronostico m={m} metrica={c2b.prueba_metricas.find((x) => x.modelo === m.adoptado)} />
 
@@ -363,9 +429,10 @@ export function ModelosView() {
   return (
     <UnPanel ancho="max-w-6xl">
       <Encabezado titulo="Modelos supervisados y validación">
-        Regresión lineal (ecuación normal y gradiente descendiente), Ridge, Random Forest y Gradient
-        Boosting frente a pronósticos ingenuos, con dos formulaciones del objetivo y dos esquemas de
-        validación.
+        Once modelos de regresión (regresión lineal por ecuación normal y por gradiente
+        descendiente, Ridge, Lasso, árbol de decisión, KNN, SVR, red neuronal, Random Forest,
+        Gradient Boosting y XGBoost) frente a pronósticos ingenuos, con dos formulaciones del
+        objetivo y dos esquemas de validación.
       </Encabezado>
       <Cargando consulta={modelos}>{(m) => <Contenido m={m} />}</Cargando>
     </UnPanel>
