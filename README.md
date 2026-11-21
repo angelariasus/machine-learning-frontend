@@ -11,14 +11,24 @@ consume su API REST.
 
 ## Vistas
 
-| Ruta         | Contenido                                                                                                                                                                                                                                                                                                                                                                 |
-| ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `/` Panorama | Cifras del conjunto de datos y del modelo adoptado; serie regional real frente al pronóstico de 2026; pasos del filtrado; mayores alzas y bajas pronosticadas para el mes siguiente                                                                                                                                                                                       |
-| `/distritos` | Búsqueda y filtro por grupo; para cada distrito, serie mensual con los meses atípicos, prueba temporal 2026 frente al ingenuo y pronóstico del mes siguiente con días facturados ajustables (`/distritos?ubigeo=200101`)                                                                                                                                                  |
-| `/grupos`    | k-means: codo, silueta, perfil mensual de cada grupo, distritos en el plano de componentes principales (PCA), contraste con el agrupamiento jerárquico (dendrograma y coincidencias) y sus distritos                                                                                                                                                                      |
-| `/atipicos`  | DBSCAN: parámetros, curva k-distancia, nube de distrito-meses con el ruido resaltado, atípicos por mes y tabla de distrito-meses marcados como ruido                                                                                                                                                                                                                      |
-| `/modelos`   | MAE de los once modelos de regresión y los ingenuos en las corridas 1 y 2 (prueba 2026); métricas, hiperparámetros y validación cruzada de cada corrida y esquema; gradiente descendiente frente a la ecuación normal; bootstrap del modelo adoptado (SVR) frente a los demás; consumo real frente a pronosticado; importancia por permutación; error por grupo y por mes |
-| `/acerca`    | Problema, datos y privacidad, algoritmos con su respaldo y referencias en APA 7                                                                                                                                                                                                                                                                                           |
+La navegación sigue el tipo de aprendizaje: primero lo que usa una persona (inicio y pronóstico) y
+después los datos, el aprendizaje no supervisado, el supervisado y el método. Las secciones con
+varias partes tienen pestañas.
+
+| Ruta                       | Contenido                                                                                                                                                                                                                |
+| -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `/` Inicio                 | Cifras clave, serie regional real frente al pronóstico de 2026, recorrido del proyecto y mayores alzas y bajas pronosticadas para el mes siguiente                                                                       |
+| `/distritos` Pronóstico    | Búsqueda y filtro por grupo; para cada distrito, serie mensual con los meses atípicos, prueba temporal 2026 frente al ingenuo y pronóstico del mes siguiente con días facturados ajustables (`/distritos?ubigeo=200101`) |
+| `/datos`                   | Fuente y privacidad, del recibo al panel (filtrado y atípicos de Tukey) y variables del modelo                                                                                                                           |
+| `/no-supervisado/grupos`   | k-means (codo, silueta, perfiles), PCA, contraste con el agrupamiento jerárquico y distritos de cada grupo                                                                                                               |
+| `/no-supervisado/atipicos` | DBSCAN: parámetros, curva k-distancia, nube de distrito-meses con el ruido resaltado, atípicos por mes y tabla                                                                                                           |
+| `/supervisado/comparacion` | MAE de los once modelos y los ingenuos en las corridas 1 y 2 (prueba 2026) y bootstrap del modelo adoptado frente a los demás                                                                                            |
+| `/supervisado/corridas`    | Métricas e hiperparámetros de cada corrida y esquema, validación cruzada y gradiente descendiente frente a la ecuación normal                                                                                            |
+| `/supervisado/modelo`      | Modelo adoptado (SVR): real frente a pronosticado, importancia por permutación y error por grupo y por mes                                                                                                               |
+| `/metodo`                  | Problema, algoritmos con su respaldo, pronóstico del mes siguiente y referencias en APA 7                                                                                                                                |
+
+Las direcciones de la primera versión (`/grupos`, `/atipicos`, `/modelos`, `/acerca`) redirigen a
+las nuevas (`next.config.js`).
 
 ## Requisitos e instalación
 
@@ -50,10 +60,10 @@ interfaz lo avisa.
 ```
 app/                 Rutas (App Router)
 components/
-  panorama/ distritos/ grupos/ atipicos/ modelos/   Vistas
+  panorama/ distritos/ datos/ grupos/ atipicos/ modelos/   Vistas
   graficos/          Serie mensual, barras, líneas y dispersión (Recharts) y dendrograma (SVG)
-  layout/ ui/ icons/ Shell, componentes base y glifos
-hooks/               useDatos (React Query), useServidorDespertando
+  layout/ ui/ icons/ Shell, navegación por secciones, componentes base y glifos
+hooks/               useDatos (React Query), useServidorDespertando, useActivaVisible
 lib/                 Cliente de la API, formato, constantes, estilos de gráficos y referencias
 types/api.ts         Contrato del backend
 tests/ e2e/          Pruebas
