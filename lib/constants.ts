@@ -50,6 +50,7 @@ export const NAVEGACION: readonly ItemNavegacion[] = [
     texto: 'Supervisado',
     secciones: [
       { href: '/supervisado/comparacion', texto: 'Comparación de modelos' },
+      { href: '/supervisado/cada-modelo', texto: 'Modelo por modelo' },
       { href: '/supervisado/corridas', texto: 'Corridas y validación' },
       { href: '/supervisado/modelo', texto: 'Modelo adoptado' },
     ],
