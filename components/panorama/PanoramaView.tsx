@@ -6,7 +6,6 @@ import { UnPanel } from '@/components/layout/Paneles';
 import { SerieMensual } from '@/components/graficos/SerieMensual';
 import { Card } from '@/components/ui/Card';
 import { Dato, Encabezado, Tabla } from '@/components/ui/Dato';
-import { Meter } from '@/components/ui/Meter';
 import { usePronosticos, useRegional, useResumen } from '@/hooks/useDatos';
 import {
   formatEntero,
@@ -66,34 +65,53 @@ function SerieRegional({ datos, modelo }: { datos: Regional; modelo: string }) {
   );
 }
 
-function Filtrado({ r }: { r: Resumen }) {
-  const total = r.registros_descargados;
+const RECORRIDO = [
+  {
+    href: '/datos',
+    titulo: 'Datos',
+    texto: 'De 19,7 millones de recibos al panel de consumo medio por distrito y mes.',
+  },
+  {
+    href: '/no-supervisado/grupos',
+    titulo: 'No supervisado',
+    texto: 'Grupos de distritos (k-means, jerárquico y PCA) y meses atípicos (DBSCAN).',
+  },
+  {
+    href: '/supervisado/comparacion',
+    titulo: 'Supervisado',
+    texto: 'Once modelos de regresión frente al pronóstico ingenuo y el modelo adoptado.',
+  },
+  {
+    href: '/distritos',
+    titulo: 'Pronóstico',
+    texto: 'El pronóstico del mes siguiente de cada distrito, con días facturados ajustables.',
+  },
+] as const;
+
+/** Las partes del proyecto, en el orden en que se hicieron. */
+function Recorrido() {
   return (
-    <Card titulo="Del recibo al panel" aparecer retraso={0.1}>
-      <ul className="space-y-3">
-        {r.filtrado.map((p, i) => (
-          <li key={p.paso}>
-            <div className="flex items-baseline justify-between gap-3 text-sm">
-              <span className="text-ink-muted">{p.paso}</span>
-              <span className="num font-medium text-ink">{formatEntero(p.registros)}</span>
-            </div>
-            <Meter
-              valor={p.registros}
-              max={total}
-              retraso={i * 0.03}
-              etiqueta={p.paso}
-              className="mt-1"
-            />
+    <Card titulo="Cómo se hizo" aparecer retraso={0.1}>
+      <ol className="space-y-2">
+        {RECORRIDO.map((r, i) => (
+          <li key={r.href}>
+            <Link
+              href={r.href}
+              className="group flex gap-3 rounded-md border border-border p-3 transition-colors duration-150 ease-salida hover:border-border-strong hover:bg-surface-sunken"
+            >
+              <span className="num flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full bg-accent-tint/60 text-xs font-semibold text-ink">
+                {i + 1}
+              </span>
+              <span>
+                <span className="block text-sm font-medium text-ink group-hover:underline">
+                  {r.titulo}
+                </span>
+                <span className="block text-xs text-ink-muted">{r.texto}</span>
+              </span>
+            </Link>
           </li>
         ))}
-      </ul>
-      <p className="mt-3 text-xs text-ink-faint">
-        Los atípicos se detectan con las cercas de Tukey (3 RIC) sobre el logaritmo del consumo:
-        fuera de {formatNumero(r.limites_tukey_kwh.inferior, 2)} a{' '}
-        {formatEntero(r.limites_tukey_kwh.superior)} kWh. Los recibos en cero (
-        {formatPct(r.proporcion_recibos_cero)}) cuentan para la proporción de recibos en cero, no
-        para el consumo medio.
-      </p>
+      </ol>
     </Card>
   );
 }
@@ -169,7 +187,7 @@ export function PanoramaView() {
           {(d) => <SerieRegional datos={d} modelo={resumen.data?.modelo_adoptado ?? 'Modelo'} />}
         </Cargando>
         <div className="grid gap-4 lg:grid-cols-2">
-          <Cargando consulta={resumen}>{(r) => <Filtrado r={r} />}</Cargando>
+          <Recorrido />
           <Cargando consulta={pronosticos}>{(p) => <ProximoMes datos={p} />}</Cargando>
         </div>
       </div>
