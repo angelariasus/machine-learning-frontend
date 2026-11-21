@@ -135,12 +135,32 @@ export interface ProyeccionPCA {
   centroides: { grupo: number; x: number; y: number }[];
 }
 
+export interface Jerarquico {
+  k: number;
+  silueta: Record<string, number>;
+  /** k con la mayor silueta media. */
+  k_silueta: number;
+  /** Índice de Rand ajustado frente a k-means. */
+  ari: number;
+  /** Distritos por grupo de k-means (fila) y grupo jerárquico (columna). */
+  coincidencias: Record<string, Record<string, number>>;
+  grupo: Record<string, number>;
+  altura_corte: number;
+  dendrograma: {
+    icoord: number[][];
+    dcoord: number[][];
+    hojas: string[];
+    nombres: string[];
+  };
+}
+
 export interface Grupos {
   k: number;
   silueta: Record<string, number>;
   codo: Record<string, number>;
   grupos: Grupo[];
   pca: ProyeccionPCA;
+  jerarquico: Jerarquico;
 }
 
 export interface Atipico {
@@ -223,6 +243,18 @@ export interface Modelos {
   mape: { modelo: number; ingenuo: number };
   /** Prueba temporal 2026 del modelo adoptado. */
   real_vs_pronostico: PuntoRealPronostico[];
+  /** Bootstrap por distrito de la diferencia de MAE del adoptado frente a cada modelo. */
+  comparacion_adoptado: ComparacionAdoptado[];
+}
+
+export interface ComparacionAdoptado {
+  modelo: string;
+  /** MAE del adoptado menos MAE del modelo (kWh). */
+  diferencia: number;
+  ic_inferior: number;
+  ic_superior: number;
+  /** Proporción de réplicas en que el adoptado tiene menor MAE. */
+  p_menor: number;
 }
 
 export interface PuntoRealPronostico {
