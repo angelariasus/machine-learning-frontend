@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { Cargando } from '@/components/Cargando';
 import { BarrasAgrupadas, BarrasHorizontales } from '@/components/graficos/Barras';
+import { Dispersion } from '@/components/graficos/Dispersion';
 import { UnPanel } from '@/components/layout/Paneles';
 import { Badge } from '@/components/ui/Badge';
 import { Card } from '@/components/ui/Card';
@@ -10,8 +11,8 @@ import { Dato, Encabezado, Tabla } from '@/components/ui/Dato';
 import { GrupoTiles } from '@/components/ui/Tile';
 import { useModelos } from '@/hooks/useDatos';
 import { cn } from '@/lib/cn';
-import { MODELOS_INGENUOS, NOMBRE_VARIABLE } from '@/lib/constants';
-import { formatEntero, formatNumero, formatPct, formatPeriodo } from '@/lib/format';
+import { COLOR_GRUPO, MODELOS_INGENUOS, NOMBRE_GRUPO, NOMBRE_VARIABLE } from '@/lib/constants';
+import { formatEntero, formatNumero, formatPct, formatPeriodo, nombrePropio } from '@/lib/format';
 import type { Corrida, Metrica, Modelos } from '@/types/api';
 
 type Clave = '1A' | '1B' | '2A' | '2B';
@@ -130,6 +131,59 @@ function Gradiente({ c }: { c: Corrida }) {
         {g.n_parametros} parámetros. Con α = 0,1 el costo llega a ese valor en la iteración{' '}
         {g['iter_converge_0.1'] === null ? '-' : formatEntero(g['iter_converge_0.1'])}; la mayor
         diferencia entre los parámetros de ambos métodos es {formatNumero(g.dif_max_theta, 4)}.
+      </p>
+    </Card>
+  );
+}
+
+/** Real frente a pronosticado en la prueba 2026: cuanto más cerca de la diagonal, mejor. */
+function RealPronostico({ m, metrica }: { m: Modelos; metrica?: Metrica }) {
+  const grupos = [...new Set(m.real_vs_pronostico.map((p) => p.grupo))].sort((a, b) => a - b);
+  const ticks = [20, 30, 50, 80, 120, 200, 300];
+  return (
+    <Card titulo={`Consumo real frente a pronosticado (${m.adoptado}, prueba 2026)`}>
+      <Dispersion
+        alto={380}
+        diagonal
+        ejeX={{
+          nombre: 'Real (kWh)',
+          log: true,
+          ticks,
+          dominio: [15, 300],
+          formato: (v) => formatNumero(v, 0),
+        }}
+        ejeY={{
+          nombre: 'Pronosticado (kWh)',
+          log: true,
+          ticks,
+          dominio: [15, 300],
+          formato: (v) => formatNumero(v, 0),
+        }}
+        formatoValor={(v) => `${formatNumero(v, 1)} kWh`}
+        series={grupos.map((g) => ({
+          clave: `g${g}`,
+          nombre: NOMBRE_GRUPO[g] ?? `Grupo ${g}`,
+          color: COLOR_GRUPO[g],
+          radio: 3,
+          opacidad: 0.7,
+          puntos: m.real_vs_pronostico
+            .filter((p) => p.grupo === g)
+            .map((p) => ({
+              x: p.real,
+              y: p.pronostico,
+              titulo: nombrePropio(p.distrito),
+              detalle: formatPeriodo(p.periodo, true),
+            })),
+        }))}
+      />
+      <p className="mt-2 text-xs text-ink-faint">
+        Cada punto es un distrito en un mes de enero a octubre de 2026 (
+        {formatEntero(m.real_vs_pronostico.length)} puntos), pronosticado sin haber visto 2026. Si
+        el pronóstico fuera perfecto, todos caerían sobre la diagonal.
+        {metrica
+          ? ` MAE ${formatNumero(metrica.MAE, 2)} kWh; R² ${formatNumero(metrica.R2, 3)}.`
+          : ''}{' '}
+        Ambos ejes en escala logarítmica.
       </p>
     </Card>
   );
@@ -273,6 +327,8 @@ function Contenido({ m }: { m: Modelos }) {
           <Gradiente c={c} />
         </div>
       </section>
+
+      <RealPronostico m={m} metrica={c2b.prueba_metricas.find((x) => x.modelo === m.adoptado)} />
 
       <div className="grid gap-4 lg:grid-cols-2">
         <Card titulo={`Importancia por permutación (${m.adoptado}, corrida 2)`}>
