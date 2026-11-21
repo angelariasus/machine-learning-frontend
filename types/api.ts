@@ -117,11 +117,30 @@ export interface Grupo {
   provincias: Record<string, number>;
 }
 
+export interface PuntoPCA {
+  ubigeo: string;
+  distrito: string;
+  provincia: string;
+  grupo: number;
+  /** Componente principal 1. */
+  x: number;
+  /** Componente principal 2. */
+  y: number;
+}
+
+export interface ProyeccionPCA {
+  /** Proporción de la varianza de cada componente. */
+  varianza: number[];
+  puntos: PuntoPCA[];
+  centroides: { grupo: number; x: number; y: number }[];
+}
+
 export interface Grupos {
   k: number;
   silueta: Record<string, number>;
   codo: Record<string, number>;
   grupos: Grupo[];
+  pca: ProyeccionPCA;
 }
 
 export interface Atipico {
@@ -138,6 +157,17 @@ export interface Atipico {
   grupo: number;
 }
 
+export interface PuntoDBSCAN {
+  ubigeo: string;
+  distrito: string;
+  periodo: string;
+  /** ln(y / y del mes anterior). */
+  log_mes: number;
+  /** ln(y / y del mismo mes del año anterior). */
+  log_anio: number;
+  ruido: boolean;
+}
+
 export interface Atipicos {
   eps: number;
   min_samples: number;
@@ -145,6 +175,9 @@ export interface Atipicos {
   clusters: number;
   atipicos: Atipico[];
   por_periodo: Record<string, number>;
+  /** Distancia de cada punto a su vecino min_samples-ésimo, ordenada. */
+  kdist: number[];
+  puntos: PuntoDBSCAN[];
 }
 
 export interface Metrica {
@@ -188,6 +221,17 @@ export interface Modelos {
   mae_por_grupo: Record<string, { modelo: number; ingenuo: number }>;
   mae_por_periodo: Record<string, { modelo: number; ingenuo: number }>;
   mape: { modelo: number; ingenuo: number };
+  /** Prueba temporal 2026 del modelo adoptado. */
+  real_vs_pronostico: PuntoRealPronostico[];
+}
+
+export interface PuntoRealPronostico {
+  ubigeo: string;
+  distrito: string;
+  periodo: string;
+  grupo: number;
+  real: number;
+  pronostico: number;
 }
 
 export interface PuntoRegional {
