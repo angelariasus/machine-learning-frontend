@@ -83,6 +83,51 @@ export interface PuntoPrueba {
   ingenuo: number;
 }
 
+/** Dato del distrito del que sale una entrada del modelo (kWh, días, suministros o proporción). */
+export interface ValorOrigen {
+  periodo: string;
+  valor: number;
+}
+
+export interface EntradaModelo {
+  /** Nombre de la variable en el modelo (dl_prev, dias_ratio, mes…). */
+  variable: string;
+  categorica: boolean;
+  /** Valor que recibe el modelo, antes de estandarizar o codificar one-hot. */
+  valor: number | string;
+  /** Datos del distrito de los que se calcula (vacío en las categóricas). */
+  origen: ValorOrigen[];
+  /** Aumento del MAE (kWh) al permutar la variable en la prueba 2026. */
+  importancia: number | null;
+}
+
+/** Cómo obtiene el modelo el pronóstico de un distrito. */
+export interface Explicacion {
+  modelo: string;
+  hiperparametros: Record<string, number | string>;
+  objetivo: string;
+  entradas: EntradaModelo[];
+  /** Salida del modelo: ln(consumo del mes / consumo del último mes). */
+  salida: number;
+  /** exp(salida): consumo = último consumo × factor. */
+  factor: number;
+  entrenamiento: { filas: number; distritos: number; desde: string; hasta: string };
+  /** Prueba temporal 2026: entrenado hasta 2025, evaluado en 2026. */
+  prueba: {
+    entrenamiento_filas: number;
+    entrenamiento_desde: string;
+    entrenamiento_hasta: string;
+    filas: number;
+    desde: string;
+    hasta: string;
+    mae_modelo: number;
+    mae_ingenuo: number;
+    mae_distrito: number | null;
+    mae_ingenuo_distrito: number | null;
+    meses_distrito: number;
+  };
+}
+
 export interface Pronostico {
   ubigeo: string;
   distrito: string;
@@ -95,6 +140,8 @@ export interface Pronostico {
   dias_ultimo: number;
   dias_supuestos: number;
   supuestos: string[];
+  /** Solo en el pronóstico de un distrito (null en la lista de todos o en un backend anterior). */
+  explicacion?: Explicacion | null;
 }
 
 export interface DistritoDetalle extends Distrito {
