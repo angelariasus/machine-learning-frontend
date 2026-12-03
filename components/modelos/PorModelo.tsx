@@ -4,9 +4,10 @@ import { useMemo, useState } from 'react';
 import { Cargando } from '@/components/Cargando';
 import { BarrasAgrupadas } from '@/components/graficos/Barras';
 import { Dispersion } from '@/components/graficos/Dispersion';
+import { FORMA_GRUPO } from '@/components/graficos/estilo';
 import { UnPanel } from '@/components/layout/Paneles';
 import { Card } from '@/components/ui/Card';
-import { Dato, Encabezado } from '@/components/ui/Dato';
+import { Chip, Dato, Encabezado, Pie } from '@/components/ui/Dato';
 import { usePredicciones } from '@/hooks/useDatos';
 import { cn } from '@/lib/cn';
 import { COLOR_GRUPO, NOMBRE_GRUPO } from '@/lib/constants';
@@ -58,7 +59,9 @@ function Contenido({ p }: { p: Predicciones }) {
   const esIngenuo = modelo === INGENUO;
   const series = [
     { clave: 'modelo', nombre: modelo, color: 'rgb(var(--curva-1))' },
-    ...(esIngenuo ? [] : [{ clave: 'ingenuo', nombre: INGENUO, color: 'rgb(var(--danger))' }]),
+    ...(esIngenuo
+      ? []
+      : [{ clave: 'ingenuo', nombre: INGENUO, color: 'rgb(var(--danger))', rayada: true }]),
   ];
   const grupos = [...new Set(p.filas.map((f) => f.grupo))].sort((a, b) => a - b);
   const ticks = [20, 30, 50, 80, 120, 200, 300];
@@ -80,37 +83,47 @@ function Contenido({ p }: { p: Predicciones }) {
             aria-pressed={modelo === o}
             onClick={() => setModelo(o)}
             className={cn(
-              'inline-flex h-8 items-center gap-1.5 rounded-full border px-3 text-xs font-medium transition-colors duration-150 ease-salida',
+              'inline-flex h-10 items-center gap-2 rounded-full border px-3.5 text-[15px] font-medium transition-colors duration-150 ease-salida',
               modelo === o
-                ? 'border-accent bg-accent-tint/40 text-ink'
-                : 'border-border text-ink-muted hover:border-border-strong hover:text-ink',
+                ? 'border-accent bg-accent-tint/40 text-ink ring-1 ring-accent'
+                : 'border-border-control text-ink-muted hover:border-ink-faint hover:text-ink',
             )}
           >
             {o === INGENUO ? o : `${i + 1}. ${o}`}
-            <span className="num text-ink-faint">{formatNumero(maeOpcion(o), 2)}</span>
+            <span className="num text-ink-muted">{formatNumero(maeOpcion(o), 2)}</span>
           </button>
         ))}
       </div>
 
       <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
-        <Dato etiqueta="MAE (prueba 2026)" valor={`${formatNumero(m.MAE, 2)} kWh`} />
-        <Dato etiqueta="RMSE" valor={`${formatNumero(m.RMSE, 2)} kWh`} />
-        <Dato etiqueta="R²" valor={formatNumero(m.R2, 4)} />
+        <Dato
+          etiqueta="MAE (prueba 2026)"
+          valor={formatNumero(m.MAE, 2)}
+          unidad="kWh"
+          destacado
+          info="Error absoluto medio en la prueba 2026."
+        />
+        <Dato
+          etiqueta="RMSE"
+          valor={formatNumero(m.RMSE, 2)}
+          unidad="kWh"
+          info="Raíz del error cuadrático medio: castiga más los errores grandes."
+        />
+        <Dato etiqueta="R²" valor={formatNumero(m.R2, 4)} nota="1 = ajuste perfecto" />
         <Dato
           etiqueta="Frente al ingenuo"
           valor={esIngenuo ? '—' : formatVariacion(m.MAE / mi.MAE - 1)}
-          nota={
-            esIngenuo
-              ? 'Es la referencia'
-              : `Cambio del MAE frente al ingenuo (${formatNumero(mi.MAE, 2)} kWh)`
-          }
+          destacado={!esIngenuo}
+          nota={esIngenuo ? 'Es la referencia' : <Chip>Ingenuo {formatNumero(mi.MAE, 2)} kWh</Chip>}
+          info="Cambio del MAE frente al ingenuo (repetir el mes anterior)."
         />
       </div>
 
       <Card titulo={`Consumo real frente a pronosticado: ${modelo}`}>
         <Dispersion
-          alto={380}
+          alto={420}
           diagonal
+          titulo={`Consumo real frente a pronosticado por ${modelo} en la prueba 2026`}
           ejeX={eje('Real (kWh)')}
           ejeY={eje('Pronosticado (kWh)')}
           formatoValor={(v) => `${formatNumero(v, 1)} kWh`}
@@ -118,8 +131,9 @@ function Contenido({ p }: { p: Predicciones }) {
             clave: `g${g}`,
             nombre: NOMBRE_GRUPO[g] ?? `Grupo ${g}`,
             color: COLOR_GRUPO[g],
-            radio: 3,
-            opacidad: 0.7,
+            forma: FORMA_GRUPO[g],
+            radio: 4,
+            opacidad: 0.75,
             puntos: p.filas
               .map((f, i) => ({ f, i }))
               .filter(({ f }) => f.grupo === g)
@@ -131,10 +145,12 @@ function Contenido({ p }: { p: Predicciones }) {
               })),
           }))}
         />
-        <p className="mt-2 text-xs text-ink-faint">
-          Los 780 distrito-meses de enero a octubre de 2026 (corrida 2, sin haber visto 2026 al
-          entrenar). Cuanto más cerca de la diagonal, mejor. Ambos ejes en escala logarítmica.
-        </p>
+        <Pie
+          etiqueta="Más información: real frente a pronosticado de cada modelo"
+          info="Los 780 distrito-meses de enero a octubre de 2026 (corrida 2, sin haber visto 2026 al entrenar). Ambos ejes en escala logarítmica."
+        >
+          Cerca de la diagonal = buen pronóstico
+        </Pie>
       </Card>
 
       <div className="grid gap-4 lg:grid-cols-2">
@@ -146,7 +162,9 @@ function Contenido({ p }: { p: Predicciones }) {
               ingenuo: porMesIng[k],
             }))}
             series={series}
-            alto={260}
+            comparar={!esIngenuo}
+            titulo={`MAE por mes de ${modelo} en la prueba 2026`}
+            alto={300}
           />
         </Card>
         <Card titulo="MAE por grupo k-means (prueba 2026)">
@@ -158,7 +176,9 @@ function Contenido({ p }: { p: Predicciones }) {
             }))}
             series={series}
             valores
-            alto={260}
+            comparar={!esIngenuo}
+            titulo={`MAE por grupo k-means de ${modelo} en la prueba 2026`}
+            alto={300}
           />
         </Card>
       </div>
@@ -170,9 +190,11 @@ export function PorModeloView() {
   const predicciones = usePredicciones();
   return (
     <UnPanel ancho="max-w-6xl">
-      <Encabezado titulo="Modelo por modelo">
-        Elige uno de los once modelos (ordenados de menor a mayor error) o el pronóstico ingenuo
-        para ver cómo pronosticó cada distrito y mes de 2026 en la corrida 2.
+      <Encabezado
+        titulo="Modelo por modelo"
+        info="Los once modelos, ordenados de menor a mayor error, o el pronóstico ingenuo: cómo pronosticó cada distrito y mes de 2026 en la corrida 2."
+      >
+        Elige un modelo para ver su pronóstico de 2026
       </Encabezado>
       <Cargando consulta={predicciones}>{(p) => <Contenido p={p} />}</Cargando>
     </UnPanel>
