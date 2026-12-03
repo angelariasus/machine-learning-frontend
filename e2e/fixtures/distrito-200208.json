@@ -424,6 +424,131 @@
     "supuestos": [
       "Los días facturados del mes pronosticado son los indicados o, si no se indican, los del último mes.",
       "El número de suministros del mes pronosticado es el del último mes."
-    ]
+    ],
+    "explicacion": {
+      "modelo": "SVR",
+      "hiperparametros": {
+        "kernel": "rbf",
+        "C": 1,
+        "epsilon": 0.1
+      },
+      "objetivo": "ln(consumo del mes / consumo del mes anterior)",
+      "entradas": [
+        {
+          "variable": "dl_prev",
+          "categorica": false,
+          "valor": 0.11765694351466315,
+          "origen": [
+            {
+              "periodo": "202609",
+              "valor": 27.020274299344067
+            },
+            {
+              "periodo": "202610",
+              "valor": 30.393975903614457
+            }
+          ],
+          "importancia": 0.1906219724338953
+        },
+        {
+          "variable": "dl_seas",
+          "categorica": false,
+          "valor": 0.022582952035357366,
+          "origen": [
+            {
+              "periodo": "202510",
+              "valor": 23.06573033707865
+            },
+            {
+              "periodo": "202511",
+              "valor": 23.592548787699585
+            }
+          ],
+          "importancia": 0.38633664589678796
+        },
+        {
+          "variable": "dias_ratio",
+          "categorica": false,
+          "valor": 1.0,
+          "origen": [
+            {
+              "periodo": "202610",
+              "valor": 29.01675442795596
+            },
+            {
+              "periodo": "202611",
+              "valor": 29.01675442795596
+            }
+          ],
+          "importancia": 1.4084694839682426
+        },
+        {
+          "variable": "log_n",
+          "categorica": false,
+          "valor": 7.644440761556566,
+          "origen": [
+            {
+              "periodo": "202610",
+              "valor": 2089.0
+            }
+          ],
+          "importancia": 0.057914524299691975
+        },
+        {
+          "variable": "p_cero_lag1",
+          "categorica": false,
+          "valor": 0.20536141694590712,
+          "origen": [
+            {
+              "periodo": "202610",
+              "valor": 0.20536141694590712
+            }
+          ],
+          "importancia": 0.026494756046908718
+        },
+        {
+          "variable": "mes",
+          "categorica": true,
+          "valor": 11,
+          "origen": [],
+          "importancia": 0.26668435674845886
+        },
+        {
+          "variable": "PROV_N",
+          "categorica": true,
+          "valor": "AYABACA",
+          "origen": [],
+          "importancia": -0.005395304241049925
+        },
+        {
+          "variable": "grupo",
+          "categorica": true,
+          "valor": 1,
+          "origen": [],
+          "importancia": 0.044908670591710796
+        }
+      ],
+      "salida": 0.009278261004368536,
+      "factor": 1.009321437498952,
+      "entrenamiento": {
+        "filas": 1638,
+        "distritos": 78,
+        "desde": "202502",
+        "hasta": "202610"
+      },
+      "prueba": {
+        "entrenamiento_filas": 858,
+        "entrenamiento_desde": "202502",
+        "entrenamiento_hasta": "202512",
+        "filas": 780,
+        "desde": "202601",
+        "hasta": "202610",
+        "mae_modelo": 3.154596220689023,
+        "mae_ingenuo": 4.292709056828281,
+        "mae_distrito": 1.7839369276369983,
+        "mae_ingenuo_distrito": 1.5271152080908188,
+        "meses_distrito": 10
+      }
+    }
   }
 }

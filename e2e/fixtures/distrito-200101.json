@@ -424,6 +424,131 @@
     "supuestos": [
       "Los días facturados del mes pronosticado son los indicados o, si no se indican, los del último mes.",
       "El número de suministros del mes pronosticado es el del último mes."
-    ]
+    ],
+    "explicacion": {
+      "modelo": "SVR",
+      "hiperparametros": {
+        "kernel": "rbf",
+        "C": 1,
+        "epsilon": 0.1
+      },
+      "objetivo": "ln(consumo del mes / consumo del mes anterior)",
+      "entradas": [
+        {
+          "variable": "dl_prev",
+          "categorica": false,
+          "valor": 0.08409401983311346,
+          "origen": [
+            {
+              "periodo": "202609",
+              "valor": 174.02530879382704
+            },
+            {
+              "periodo": "202610",
+              "valor": 189.29275053436223
+            }
+          ],
+          "importancia": 0.1906219724338953
+        },
+        {
+          "variable": "dl_seas",
+          "categorica": false,
+          "valor": -0.01273409321115617,
+          "origen": [
+            {
+              "periodo": "202510",
+              "valor": 153.33298468488593
+            },
+            {
+              "periodo": "202511",
+              "valor": 151.39280758133026
+            }
+          ],
+          "importancia": 0.38633664589678796
+        },
+        {
+          "variable": "dias_ratio",
+          "categorica": false,
+          "valor": 1.0,
+          "origen": [
+            {
+              "periodo": "202610",
+              "valor": 30.395605271851185
+            },
+            {
+              "periodo": "202611",
+              "valor": 30.395605271851185
+            }
+          ],
+          "importancia": 1.4084694839682426
+        },
+        {
+          "variable": "log_n",
+          "categorica": false,
+          "valor": 11.382668704879363,
+          "origen": [
+            {
+              "periodo": "202610",
+              "valor": 87787.0
+            }
+          ],
+          "importancia": 0.057914524299691975
+        },
+        {
+          "variable": "p_cero_lag1",
+          "categorica": false,
+          "valor": 0.056489001788419695,
+          "origen": [
+            {
+              "periodo": "202610",
+              "valor": 0.056489001788419695
+            }
+          ],
+          "importancia": 0.026494756046908718
+        },
+        {
+          "variable": "mes",
+          "categorica": true,
+          "valor": 11,
+          "origen": [],
+          "importancia": 0.26668435674845886
+        },
+        {
+          "variable": "PROV_N",
+          "categorica": true,
+          "valor": "PIURA",
+          "origen": [],
+          "importancia": -0.005395304241049925
+        },
+        {
+          "variable": "grupo",
+          "categorica": true,
+          "valor": 3,
+          "origen": [],
+          "importancia": 0.044908670591710796
+        }
+      ],
+      "salida": 0.002918257612005443,
+      "factor": 1.0029225198708651,
+      "entrenamiento": {
+        "filas": 1638,
+        "distritos": 78,
+        "desde": "202502",
+        "hasta": "202610"
+      },
+      "prueba": {
+        "entrenamiento_filas": 858,
+        "entrenamiento_desde": "202502",
+        "entrenamiento_hasta": "202512",
+        "filas": 780,
+        "desde": "202601",
+        "hasta": "202610",
+        "mae_modelo": 3.154596220689023,
+        "mae_ingenuo": 4.292709056828281,
+        "mae_distrito": 5.469637944604824,
+        "mae_ingenuo_distrito": 7.650991644783014,
+        "meses_distrito": 10
+      }
+    }
   }
 }
