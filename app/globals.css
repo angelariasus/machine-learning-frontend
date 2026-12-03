@@ -15,6 +15,8 @@
     --surface-sunken: 231 238 243;
     --border: 210 221 230;
     --border-strong: 167 186 202;
+    /* Borde de campos de formulario: contraste ≥ 3:1 con la superficie (WCAG 1.4.11). */
+    --control: 116 138 155;
     --ink: 16 34 47;
     --ink-muted: 64 88 106;
     --ink-faint: 88 110 127;
@@ -30,11 +32,17 @@
     --nivel-3: 179 143 36;
     --nivel-4: 178 86 29;
     --nivel-5: 126 42 39;
-    --curva-1: 43 123 185;
+    --curva-1: 36 112 170;
     --curva-2: 176 58 125;
-    --curva-3: 63 138 79;
+    --curva-3: 50 120 66;
     --curva-4: 107 79 176;
     --curva-5: 85 105 122;
+    /* Mapa: escala secuencial de 5 clases (de menos a más consumo). */
+    --mapa-1: 222 236 246;
+    --mapa-2: 170 205 230;
+    --mapa-3: 104 163 207;
+    --mapa-4: 44 116 174;
+    --mapa-5: 20 66 110;
   }
 
   .dark {
@@ -44,6 +52,7 @@
     --surface-sunken: 8 17 26;
     --border: 31 53 71;
     --border-strong: 53 83 107;
+    --control: 98 128 151;
     --ink: 230 241 248;
     --ink-muted: 166 191 207;
     --ink-faint: 138 163 181;
@@ -64,6 +73,12 @@
     --curva-3: 120 197 138;
     --curva-4: 167 148 232;
     --curva-5: 169 185 198;
+    /* En el tema oscuro, más consumo = más luz. */
+    --mapa-1: 33 63 87;
+    --mapa-2: 42 95 133;
+    --mapa-3: 62 135 184;
+    --mapa-4: 110 176 224;
+    --mapa-5: 184 221 247;
   }
 
   html,
@@ -224,5 +239,17 @@
     animation: none;
     transform: none;
     width: 100%;
+  }
+}
+
+/* Pulso alrededor de la marca del distrito elegido en el mapa. */
+@keyframes mapa-pulso {
+  from {
+    transform: scale(1);
+    opacity: 0.6;
+  }
+  to {
+    transform: scale(3);
+    opacity: 0;
   }
 }

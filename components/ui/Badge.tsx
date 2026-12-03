@@ -21,22 +21,31 @@ const PUNTO: Record<Tono, string> = {
 /** Badge con fondo suave, texto ink y un punto de color. El estado nunca se comunica solo con color. */
 export function Badge({
   tono = 'neutro',
+  grande = false,
+  punto = true,
   children,
   className,
 }: {
   tono?: Tono;
+  /** Letra de 15 px para estados que deben leerse desde lejos. */
+  grande?: boolean;
+  /** Sin punto de color cuando el badge ya lleva una ilustración. */
+  punto?: boolean;
   children: ReactNode;
   className?: string;
 }) {
   return (
     <span
       className={cn(
-        'inline-flex items-center gap-2 whitespace-nowrap rounded-full border border-border px-2.5 py-0.5 text-xs font-medium text-ink',
+        'inline-flex items-center gap-2 whitespace-nowrap rounded-full border border-border font-medium text-ink',
+        grande ? 'px-3 py-1 text-[15px]' : 'px-2.5 py-0.5 text-xs',
         FONDO[tono],
         className,
       )}
     >
-      <span aria-hidden="true" className={cn('h-2 w-2 rounded-full', PUNTO[tono])} />
+      {punto ? (
+        <span aria-hidden="true" className={cn('h-2 w-2 rounded-full', PUNTO[tono])} />
+      ) : null}
       {children}
     </span>
   );

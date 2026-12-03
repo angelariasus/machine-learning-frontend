@@ -131,8 +131,8 @@ export function Select({ etiqueta, valor, opciones, onChange, className }: Selec
         onKeyDown={alTeclear}
         className={cn(
           'flex h-10 w-full items-center justify-between gap-2 rounded-md border bg-surface-sunken px-3 text-sm text-ink',
-          'transition-colors duration-150 ease-salida hover:border-border-strong',
-          abierto ? 'border-accent' : 'border-border',
+          'transition-colors duration-150 ease-salida hover:border-ink-faint',
+          abierto ? 'border-accent' : 'border-border-control',
         )}
       >
         <span className="truncate">{seleccionada?.etiqueta}</span>

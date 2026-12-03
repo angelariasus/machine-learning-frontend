@@ -36,7 +36,7 @@ export function Card({
     <>
       {titulo || acciones ? (
         <header className="mb-3 flex items-start justify-between gap-3">
-          {titulo ? <h2 className="text-sm font-semibold text-ink">{titulo}</h2> : <span />}
+          {titulo ? <h2 className="text-base font-semibold text-ink">{titulo}</h2> : <span />}
           {acciones}
         </header>
       ) : null}

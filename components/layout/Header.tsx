@@ -35,7 +35,7 @@ export function Header() {
                 href={item.href}
                 aria-current={activa ? 'page' : undefined}
                 className={cn(
-                  'inline-flex h-10 items-center whitespace-nowrap rounded-md px-3 text-sm transition-colors duration-150 ease-salida',
+                  'inline-flex h-10 items-center whitespace-nowrap rounded-md px-3 text-[15px] transition-colors duration-150 ease-salida',
                   activa
                     ? 'bg-accent-tint/50 font-medium text-ink'
                     : 'text-ink-muted hover:bg-surface-sunken hover:text-ink',
@@ -73,7 +73,7 @@ export function Header() {
               href={item.href}
               aria-current={activa ? 'page' : undefined}
               className={cn(
-                'inline-flex h-10 items-center whitespace-nowrap rounded-md px-3 text-sm transition-colors duration-150 ease-salida',
+                'inline-flex h-10 items-center whitespace-nowrap rounded-md px-3 text-[15px] transition-colors duration-150 ease-salida',
                 activa ? 'font-medium text-ink' : 'text-ink-muted hover:text-ink',
               )}
             >

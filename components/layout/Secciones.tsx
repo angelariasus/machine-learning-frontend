@@ -31,7 +31,7 @@ export function Secciones({ base, children }: { base: string; children: ReactNod
               href={s.href}
               aria-current={activa ? 'page' : undefined}
               className={cn(
-                '-mb-px inline-flex h-11 items-center whitespace-nowrap border-b-2 px-3 text-sm transition-colors duration-150 ease-salida',
+                '-mb-px inline-flex h-11 items-center whitespace-nowrap border-b-2 px-3 text-[15px] transition-colors duration-150 ease-salida',
                 activa
                   ? 'border-accent font-medium text-ink'
                   : 'border-transparent text-ink-muted hover:border-border-strong hover:text-ink',
