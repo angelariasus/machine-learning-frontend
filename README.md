@@ -15,18 +15,18 @@ La navegación sigue el tipo de aprendizaje: primero lo que usa una persona (ini
 después los datos, el aprendizaje no supervisado, el supervisado y el método. Las secciones con
 varias partes tienen pestañas.
 
-| Ruta                       | Contenido                                                                                                                                                                                                                |
-| -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `/` Inicio                 | Cifras clave, serie regional real frente al pronóstico de 2026, recorrido del proyecto y mayores alzas y bajas pronosticadas para el mes siguiente                                                                       |
-| `/distritos` Pronóstico    | Búsqueda y filtro por grupo; para cada distrito, serie mensual con los meses atípicos, prueba temporal 2026 frente al ingenuo y pronóstico del mes siguiente con días facturados ajustables (`/distritos?ubigeo=200101`) |
-| `/datos`                   | Fuente y privacidad, del recibo al panel (filtrado y atípicos de Tukey) y variables del modelo                                                                                                                           |
-| `/no-supervisado/grupos`   | k-means (codo, silueta, perfiles), PCA, contraste con el agrupamiento jerárquico y distritos de cada grupo                                                                                                               |
-| `/no-supervisado/atipicos` | DBSCAN: parámetros, curva k-distancia, nube de distrito-meses con el ruido resaltado, atípicos por mes y tabla                                                                                                           |
-| `/supervisado/comparacion` | MAE de los once modelos y los ingenuos en las corridas 1 y 2 (prueba 2026) y bootstrap del modelo adoptado frente a los demás                                                                                            |
-| `/supervisado/cada-modelo` | Selector de los once modelos y el ingenuo: métricas, real frente a pronosticado y error por mes y por grupo en la prueba 2026                                                                                            |
-| `/supervisado/corridas`    | Métricas e hiperparámetros de cada corrida y esquema, validación cruzada y gradiente descendiente frente a la ecuación normal                                                                                            |
-| `/supervisado/modelo`      | Modelo adoptado (SVR): real frente a pronosticado, importancia por permutación y error por grupo y por mes                                                                                                               |
-| `/metodo`                  | Problema, algoritmos con su respaldo, pronóstico del mes siguiente y referencias en APA 7                                                                                                                                |
+| Ruta                       | Contenido                                                                                                                                                                                                                                                                                                |
+| -------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `/` Inicio                 | Cifras clave, serie regional real frente al pronóstico de 2026, recorrido del proyecto y mayores alzas y bajas pronosticadas para el mes siguiente                                                                                                                                                       |
+| `/distritos` Pronóstico    | Mapa de los 78 distritos coloreado por pronóstico o grupo k-means (o lista con búsqueda y filtro por grupo); para cada distrito, serie mensual con los meses atípicos, prueba temporal 2026 frente al ingenuo y pronóstico del mes siguiente con días facturados ajustables (`/distritos?ubigeo=200101`) |
+| `/datos`                   | Fuente y privacidad, del recibo al panel (filtrado y atípicos de Tukey) y variables del modelo                                                                                                                                                                                                           |
+| `/no-supervisado/grupos`   | k-means (codo, silueta, perfiles), PCA, contraste con el agrupamiento jerárquico y distritos de cada grupo                                                                                                                                                                                               |
+| `/no-supervisado/atipicos` | DBSCAN: parámetros, curva k-distancia, nube de distrito-meses con el ruido resaltado, atípicos por mes y tabla                                                                                                                                                                                           |
+| `/supervisado/comparacion` | MAE de los once modelos y los ingenuos en las corridas 1 y 2 (prueba 2026) y bootstrap del modelo adoptado frente a los demás                                                                                                                                                                            |
+| `/supervisado/cada-modelo` | Selector de los once modelos y el ingenuo: métricas, real frente a pronosticado y error por mes y por grupo en la prueba 2026                                                                                                                                                                            |
+| `/supervisado/corridas`    | Métricas e hiperparámetros de cada corrida y esquema, validación cruzada y gradiente descendiente frente a la ecuación normal                                                                                                                                                                            |
+| `/supervisado/modelo`      | Modelo adoptado (SVR): real frente a pronosticado, importancia por permutación y error por grupo y por mes                                                                                                                                                                                               |
+| `/metodo`                  | Problema, algoritmos con su respaldo, pronóstico del mes siguiente y referencias en APA 7                                                                                                                                                                                                                |
 
 Las direcciones de la primera versión (`/grupos`, `/atipicos`, `/modelos`, `/acerca`) redirigen a
 las nuevas (`next.config.js`).
@@ -83,6 +83,11 @@ Las cifras provienen del conjunto de datos _Consumo energético de clientes Enos
 de la Plataforma Nacional de Datos Abiertos (licencia ODbL), procesado por el backend. La interfaz
 solo recibe cifras agregadas por distrito; no maneja datos personales. Los nombres de los distritos
 llegan normalizados en mayúsculas y sin tildes; la interfaz solo cambia la caja.
+
+Los límites del mapa (`public/mapa/piura-tumbes.json`, 204 KB) son los límites distritales
+referenciales del INEI (2025), tomados de la capa _Distritos_INEI_2025_IDE_2024_ publicada por el
+PNUD, y se simplifican conservando los bordes compartidos con
+`node scripts/mapa/preparar_mapa.mjs <distritos.geojson>` (usa mapshaper con npx, sin instalarlo).
 
 ## Licencia
 

@@ -13,6 +13,7 @@ import {
   obtenerRegional,
   obtenerResumen,
 } from '@/lib/api';
+import type { GeometriaMapa } from '@/lib/mapa';
 
 /**
  * Los resultados del backend son fijos (salen de las corridas del informe): se piden una vez por
@@ -67,5 +68,17 @@ export const usePronostico = (ubigeo: string | null, dias: number | undefined) =
     queryFn: ({ signal }) => obtenerPronostico(ubigeo as string, dias, signal),
     enabled: ubigeo !== null,
     placeholderData: keepPreviousData,
+    ...FIJO,
+  });
+
+/** Límites de los distritos (archivo estático de public/mapa, no del backend). */
+export const useGeometriaMapa = () =>
+  useQuery({
+    queryKey: ['geometria-mapa'],
+    queryFn: async ({ signal }): Promise<GeometriaMapa> => {
+      const r = await fetch('/mapa/piura-tumbes.json', { signal });
+      if (!r.ok) throw new Error(`No se pudo cargar el mapa (error ${r.status})`);
+      return (await r.json()) as GeometriaMapa;
+    },
     ...FIJO,
   });
